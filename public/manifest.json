@@ -1,0 +1,26 @@
+{
+  "background_color": "#F8F9FA",
+  "categories": ["health", "fitness", "lifestyle"],
+  "description": "Settable — modern workout tracker and daily meal/macro log",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/brand/settable-icon-brand.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/settable-icon-light.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "Settable",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "Settable",
+  "start_url": "/",
+  "theme_color": "#1B7A5E"
+}
