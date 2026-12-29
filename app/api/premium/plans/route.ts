@@ -196,10 +196,8 @@ function detectUserRegion(request: NextRequest): string {
     }
   }
 
-  // Default
-  console.log("🏷️ => Région par défaut: EU");
-  console.log("=========================\n");
-  return "EU";
+  // Default to US (USD primary market)
+  return "US";
 }
 
 /**

@@ -3,32 +3,28 @@ import { Metadata } from "next";
 import { PremiumUpgradeCard } from "@/features/premium/ui/premium-upgrade-card";
 
 export const metadata: Metadata = {
-  title: "Premium Plans - Train freely, support the mission",
+  title: "Pricing — Settable",
   description:
-    "Join thousands of fitness enthusiasts who believe in open-source training freedom. Support our mission while unlocking advanced features.",
-  keywords: ["premium", "fitness", "workout", "open-source", "subscription", "training"],
+    "Unlimited workout logging, free barcode macro tracking, and Strong/Hevy/FitNotes CSV import are free forever. Settable Pro ($7.99/mo or $49/yr) launches soon.",
+  keywords: ["pricing", "settable", "fitness tracker", "free barcode scanner", "macro tracker", "workout log"],
   openGraph: {
-    title: "Premium Plans - Support the Settable Mission 💪",
-    description: "For passionate fitness enthusiasts who believe in open-source and training freedom. Core features always free!",
+    title: "Settable Free & Pro Pricing",
+    description: "Core workout logs, progress charts, barcode scanning, and CSV import/export stay free forever.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Premium Plans - Settable",
-    description: "Train freely, support the mission. Join the passionate fitness community!",
+    title: "Settable Pricing",
+    description: "Train and track macros without paywalls. Settable Pro ($7.99/mo or $49/yr) launches soon.",
   },
 };
 
 export default function PremiumPage() {
   return (
-    <div className="bg-white dark:bg-gray-950">
-      {/* Main Content */}
+    <div className="bg-[#F8F9FA] dark:bg-[#111315]">
       <div className="relative" data-section="pricing">
         <PremiumUpgradeCard />
       </div>
-
-      {/* Mobile Sticky CTA */}
-      {/* <MobileStickyCard /> */}
     </div>
   );
 }

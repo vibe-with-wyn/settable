@@ -33,6 +33,10 @@ export const env = createEnv({
     STRIPE_SECRET_KEY: z.string().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().optional(),
 
+    // Polar.sh Merchant of Record configuration (planned web checkout)
+    POLAR_ACCESS_TOKEN: z.string().optional(),
+    POLAR_WEBHOOK_SECRET: z.string().optional(),
+
     // RevenueCat configuration
     REVENUECAT_SECRET_KEY: z.string().optional(),
     REVENUECAT_WEBHOOK_SECRET: z.string().optional(),
@@ -61,6 +65,8 @@ export const env = createEnv({
     NEXT_PUBLIC_STRIPE_PRICE_MONTHLY_CN: z.string().optional(),
     NEXT_PUBLIC_STRIPE_PRICE_YEARLY_CN: z.string().optional(),
     NEXT_PUBLIC_SHOW_ADS: booleanString.optional(),
+    // Launch v1 100% free during Early Access; flip to "true" when Polar.sh Pro checkout goes live.
+    NEXT_PUBLIC_PRO_CHECKOUT_ENABLED: booleanString.default("false"),
     // Seasonal decorations (Christmas snow + hat). On by default in season; "false" turns them off.
     NEXT_PUBLIC_SEASONAL_THEME: booleanString.optional(),
     NEXT_PUBLIC_AD_CLIENT: z.string().optional(),
@@ -152,6 +158,7 @@ export const env = createEnv({
     NEXT_PUBLIC_STRIPE_PRICE_MONTHLY_CN: process.env.NEXT_PUBLIC_STRIPE_PRICE_MONTHLY_CN,
     NEXT_PUBLIC_STRIPE_PRICE_YEARLY_CN: process.env.NEXT_PUBLIC_STRIPE_PRICE_YEARLY_CN,
     NEXT_PUBLIC_SHOW_ADS: process.env.NEXT_PUBLIC_SHOW_ADS,
+    NEXT_PUBLIC_PRO_CHECKOUT_ENABLED: process.env.NEXT_PUBLIC_PRO_CHECKOUT_ENABLED,
     NEXT_PUBLIC_SEASONAL_THEME: process.env.NEXT_PUBLIC_SEASONAL_THEME,
     NEXT_PUBLIC_AD_CLIENT: process.env.NEXT_PUBLIC_AD_CLIENT,
     NEXT_PUBLIC_VERTICAL_LEFT_BANNER_AD_SLOT: process.env.NEXT_PUBLIC_VERTICAL_LEFT_BANNER_AD_SLOT,

@@ -313,13 +313,11 @@ export const ExercisesBrowser = () => {
       <div>
         <div className="max-w-2xl mx-auto space-y-6">
           {/* Header */}
-          {isPremium && (
-            <div>
-              <button className="btn btn-primary w-full mb-6" onClick={openExerciseSelection}>
-                {t("statistics.select_exercise")}
-              </button>
-            </div>
-          )}
+          <div>
+            <button className="btn btn-primary w-full mb-6" onClick={openExerciseSelection}>
+              {t("statistics.select_exercise")}
+            </button>
+          </div>
 
           {/* Selected Exercise Info */}
           {selectedExercise && (
@@ -376,7 +374,7 @@ export const ExercisesBrowser = () => {
                   <WeightProgressionChart data={[]} height={250} unit="kg" />
                   <OneRepMaxChart data={[]} formula="Lombardi" formulaDescription="Classic 1RM estimation formula" height={250} unit="kg" />
                   <VolumeChart data={[]} height={250} />
-                  <StatisticsPreviewOverlay isVisible={!isPremium} onUpgrade={handleUpgrade} />
+                  <StatisticsPreviewOverlay isVisible={false} onUpgrade={handleUpgrade} />
                 </div>
               )}
             </div>
