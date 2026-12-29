@@ -56,11 +56,13 @@ Thumbs.db
 Desktop.ini
 .idea/
 .zed/
-.vscode/*
-!.vscode/extensions.json
+.vscode/
 *.code-workspace
 
 # AI / Knowledge Graph / Local Scratch
+.agents/
+docs/superpowers/
+AGENTS.md
 graphify-out/
 .superpowers/
 .claude/

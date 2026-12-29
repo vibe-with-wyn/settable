@@ -8,6 +8,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["app/**/*.test.ts", "src/**/*.test.{ts,tsx}"],
+    include: ["app/**/*.test.ts", "src/**/*.test.{ts,tsx}", "scripts/import-free-exercise-db.test.ts"],
   },
 });

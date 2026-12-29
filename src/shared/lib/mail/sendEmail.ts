@@ -1,39 +1,28 @@
-import nodemailer from "nodemailer";
 import { render } from "@react-email/components";
 
-import { env } from "@/env";
+import { sendBrevoEmail } from "./brevo";
 
-type EmailPayload = {
+interface EmailPayload {
   from?: string;
   to: string;
   subject: string;
   text: string;
   react?: React.ReactElement;
-};
-
-const transporter = nodemailer.createTransport({
-  host: env.SMTP_HOST,
-  port: env.SMTP_PORT,
-  secure: env.SMTP_SECURE,
-  auth:
-    env.SMTP_USER && env.SMTP_PASS
-      ? {
-          user: env.SMTP_USER,
-          pass: env.SMTP_PASS,
-        }
-      : undefined,
-});
+}
 
 export const sendEmail = async ({ from, to, subject, text, react }: EmailPayload) => {
-  try {
-    return transporter.sendMail({
-      from: from ?? env.SMTP_FROM,
-      to,
-      subject,
-      text,
-      html: react ? await render(react) : undefined,
-    });
-  } catch (error) {
-    console.error(error);
+  const html = react ? await render(react) : `<p>${text}</p>`;
+  const result = await sendBrevoEmail({
+    from,
+    to,
+    subject,
+    text,
+    html,
+  });
+
+  if (!result.ok) {
+    console.error("[Settable Mail]", result.error);
   }
+
+  return result;
 };

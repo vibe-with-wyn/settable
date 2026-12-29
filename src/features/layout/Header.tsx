@@ -1,6 +1,7 @@
 "use client";
 
-import { LogIn, UserPlus, LogOut, User, Crown, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { LogIn, UserPlus, LogOut, User, Crown, Sparkles, Upload } from "lucide-react";
 import { useI18n } from "locales/client";
 
 import { LanguageSelector } from "@/widgets/language-selector/language-selector";
@@ -10,6 +11,7 @@ import { ReleaseNotesDialog } from "@/features/release-notes";
 import WorkoutStreakHeader from "@/features/layout/workout-streak-header";
 import { useLogout } from "@/features/auth/model/useLogout";
 import { useSession } from "@/features/auth/lib/auth-client";
+import { WorkoutImportModal } from "@/features/workout-import/ui/WorkoutImportModal";
 import { env } from "@/env";
 import { Link } from "@/components/ui/link";
 import { RemoveAdsText } from "@/components/premium/RemoveAdsText";
@@ -20,6 +22,7 @@ export const Header = () => {
   const logout = useLogout();
   const t = useI18n();
   const { data: premiumStatus } = usePremiumStatus();
+  const [importOpen, setImportOpen] = useState(false);
 
   // Get user initials for avatar
   const userAvatar = session.data?.user?.email?.substring(0, 2).toUpperCase() || "";
@@ -89,6 +92,16 @@ export const Header = () => {
                   <User className="w-4 h-4 text-gray-700 dark:text-gray-300" />
                   {t("commons.profile")}
                 </Link>
+              </li>
+              <li>
+                <button
+                  className="flex items-center gap-2 text-base text-gray-700 dark:text-gray-300 hover:bg-slate-200 dark:hover:bg-gray-800 rounded-lg px-3 py-2 transition-colors"
+                  onClick={() => setImportOpen(true)}
+                  type="button"
+                >
+                  <Upload className="w-4 h-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+                  Import CSV
+                </button>
               </li>
 
               {/* Subscription Menu Item */}
@@ -163,6 +176,7 @@ export const Header = () => {
           </div>
         </div>
       </div>
+      <WorkoutImportModal onClose={() => setImportOpen(false)} open={importOpen} />
     </>
   );
 };
