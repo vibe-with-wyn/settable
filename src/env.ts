@@ -47,7 +47,7 @@ export const env = createEnv({
   client: {
     NEXT_PUBLIC_OPENPANEL_CLIENT_ID: z.string().optional(),
     NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string().optional(),
-    NEXT_PUBLIC_APP_URL: z.string().url(),
+    NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
     NEXT_PUBLIC_STRIPE_PRICE_MONTHLY_EU: z.string().optional(),
     NEXT_PUBLIC_STRIPE_PRICE_YEARLY_EU: z.string().optional(),
     NEXT_PUBLIC_STRIPE_PRICE_MONTHLY_US: z.string().optional(),
