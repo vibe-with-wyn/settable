@@ -1,0 +1,84 @@
+name: Discord Issue Notification
+
+on:
+  issues:
+    types: [opened, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number"
+        required: true
+        type: string
+
+permissions:
+  issues: read
+
+jobs:
+  Discord:
+    runs-on: ubuntu-latest
+    name: Discord Issue Notifier
+    steps:
+      # Security: issue titles, labels and logins are attacker-controlled. They are never
+      # interpolated with ${{ }} inside `run:` (the shell would execute `$(...)` in them).
+      # Everything is read by jq from the event file or from `gh --json`, and the payload is
+      # built by jq, so user text only ever exists as data.
+      - name: Build and send Discord notification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          INPUT_ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
+          REPO: ${{ github.repository }}
+          WEBHOOK: ${{ secrets.DISCORD_ISSUES_WEBHOOK }}
+        run: |
+          set -euo pipefail
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            case "$INPUT_ISSUE_NUMBER" in
+              ''|*[!0-9]*) echo "issue_number must be numeric" >&2; exit 1 ;;
+            esac
+            gh issue view "$INPUT_ISSUE_NUMBER" --repo "$REPO" \
+              --json number,title,url,author,state,labels,createdAt \
+              --jq '{number, title, url, login: .author.login, state, labels: ([.labels[].name] | join(", ")), created_at: .createdAt}' \
+              > issue.json
+            ACTION=$(jq -r '.state | ascii_downcase' issue.json)
+          else
+            jq '.issue | {number, title, url: .html_url, login: .user.login, state, labels: ([.labels[].name] | join(", ")), created_at}' \
+              "$GITHUB_EVENT_PATH" > issue.json
+            ACTION="$EVENT_ACTION"
+          fi
+
+          case "$ACTION" in
+            opened|open)  COLOR=15158332; EMOJI="🔴"; TEXT="Opened" ;;
+            reopened)     COLOR=16776960; EMOJI="🟡"; TEXT="Reopened" ;;
+            *)            COLOR=5763719;  EMOJI="🟢"; TEXT="Closed" ;;
+          esac
+
+          GITHUB_LOGO="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+
+          jq -n \
+            --slurpfile issue issue.json \
+            --arg emoji "$EMOJI" --arg text "$TEXT" --argjson color "$COLOR" \
+            --arg repo "$REPO" --arg logo "$GITHUB_LOGO" \
+            '$issue[0] as $i | {
+              avatar_url: $logo,
+              embeds: [{
+                title: "\($emoji) Issue \($text): #\($i.number)",
+                description: $i.title,
+                url: $i.url,
+                color: $color,
+                thumbnail: { url: $logo },
+                fields: [
+                  { name: "📋 Issue #", value: "`#\($i.number)`", inline: true },
+                  { name: "👤 Author", value: "[\($i.login)](https://github.com/\($i.login))", inline: true },
+                  { name: "📁 Repository", value: "[\($repo)](https://github.com/\($repo))", inline: true },
+                  { name: "🏷️ Labels", value: (if $i.labels == "" then "None" else $i.labels end), inline: true },
+                  { name: "📊 State", value: "`\($i.state)`", inline: true },
+                  { name: "🔗 View Issue", value: "[Issue Page](\($i.url))", inline: true }
+                ],
+                timestamp: $i.created_at,
+                footer: { text: "Workout Cool • Issue \($text)", icon_url: $logo }
+              }]
+            }' > discord_payload.json
+
+          curl -fsS --max-time 20 -H "Content-Type: application/json" -d @discord_payload.json "$WEBHOOK"

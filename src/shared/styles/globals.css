@@ -1,0 +1,487 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+@import "./additional-styles/utility-patterns.css";
+@import "./additional-styles/highlights.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@plugin "daisyui";
+
+/* Google AdSense Styles - Prevent "No slot size for availableWidth=0" error */
+
+:root {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5715;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-base--letter-spacing: -0.01em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-lg--letter-spacing: -0.01em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-xl--letter-spacing: -0.01em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.415;
+  --text-2xl--letter-spacing: -0.01em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.333;
+  --text-3xl--letter-spacing: -0.01em;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.277;
+  --text-4xl--letter-spacing: -0.01em;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.01em;
+  --text-6xl: 3.5rem;
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.01em;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-7xl--letter-spacing: -0.01em;
+
+  /* Settable 60/30/10 Brand Tokens (Light) */
+  --color-primary: #1b7a5e;
+  --color-accent: #1b7a5e;
+  --color-accent-hover: #15634c;
+  --color-accent-soft: #e6f4ef;
+  --color-accent-pink: #ff7eb6;
+  --color-accent-orange: #ffedd5;
+  --color-accent-red: #cf0026;
+
+  /* 60% Dominant & 30% Structure (Light) */
+  --color-base-100: #ffffff;
+  --color-base-200: #f8f9fa;
+  --color-base-300: #edf0f2;
+  --color-base-content: #161a1d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #edf0f2;
+  --color-secondary-content: #161a1d;
+  --color-accent-content: #ffffff;
+  --color-neutral: #edf0f2;
+  --color-neutral-content: #161a1d;
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+}
+
+:root:has(:is(.modal-open, .modal:target, .modal-toggle:checked + .modal, .modal[open])) {
+  scrollbar-gutter: auto !important;
+}
+
+.modal-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+}
+
+/* Fix pour mobile : éviter le gap à droite sur les petits écrans */
+@media (max-width: 768px) {
+  :root:has(:is(.modal-open, .modal:target, .modal-toggle:checked + .modal, .modal[open])) {
+    scrollbar-gutter: auto !important;
+  }
+
+  /* Forcer le backdrop à prendre toute la largeur */
+  .modal-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+  }
+}
+
+/* Hide Ezoic privacy center gear icon */
+#ezPrivacyCenter {
+  display: none !important;
+}
+
+/* Prevent ad scripts (AdSense/Ezoic) from blocking scroll in the main card */
+[data-ezoic-incontent-sticky] {
+  overflow: auto !important;
+  overflow-y: auto !important;
+}
+
+/* Prevent ad scripts (AdSense/Ezoic) from blocking scroll in the main card */
+.card.max-h-\[90vh\] > .overflow-y-auto {
+  overflow-y: auto !important;
+}
+
+.dark {
+  /* Settable 60/30/10 Brand Tokens (Dark) */
+  --color-base-100: #1a1e22;
+  --color-base-200: #111315;
+  --color-base-300: #282e34;
+  --color-base-content: #f1f3f5;
+  --color-primary: #22a07b;
+  --color-primary-content: #0b1411;
+  --color-secondary: #1a1e22;
+  --color-secondary-content: #f1f3f5;
+  --color-accent: #22a07b;
+  --color-accent-content: #0b1411;
+  --color-neutral: #1a1e22;
+  --color-neutral-content: #f1f3f5;
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+}
+
+@layer components {
+  /* Muscle illustration styles */
+  .muscle-enabled {
+    @apply fill-blue-300 stroke-blue-500 cursor-pointer;
+  }
+
+  .muscle-enabled:hover {
+    @apply fill-blue-400 stroke-blue-600;
+  }
+
+  .muscle-active {
+    @apply fill-emerald-400 stroke-emerald-600;
+    stroke-width: 1 !important;
+  }
+
+  .muscle-active:hover {
+    @apply fill-emerald-500 stroke-emerald-700;
+  }
+
+  .muscle-hover {
+    @apply fill-slate-300 stroke-slate-600;
+  }
+
+  .muscle-loading {
+    @apply opacity-50 animate-pulse;
+  }
+}
+
+.skeleton {
+  @apply animate-pulse bg-gray-200 dark:bg-gray-700;
+}
+
+.dark code {
+  @apply text-black;
+}
+
+:where(.\!modal[open], .modal-open, .modal-toggle:checked + .\!modal):not(.modal-start, .modal-end) {
+  scrollbar-gutter: auto !important;
+}
+
+@layer components {
+  .sidebar .nav-link {
+    @apply mx-[2px] mt-1 flex items-center gap-2.5 border border-transparent px-5 py-2.5 text-sm font-medium leading-tight text-gray transition hover:text-black dark:text-gray-500 dark:hover:text-white;
+    @apply hover:rounded-lg hover:bg-gray-400;
+  }
+  .nav-item.sub-menu-active {
+    @apply bg-light-theme !text-primary dark:bg-[#818CF8]/[6%] dark:!text-[#6683F8];
+  }
+  .nav-item.active {
+    @apply !text-black dark:!text-white;
+  }
+
+  .sidebar .submenu > li > a {
+    @apply flex rounded-lg px-2 py-1 font-medium text-gray-700 transition hover:bg-light-theme hover:text-primary dark:text-gray-600 dark:hover:bg-[#818CF8]/[6%] dark:hover:text-[#6683F8];
+  }
+  .sidebar.closed {
+    @apply w-[260px] lg:w-[60px];
+  }
+  .sidebar.closed h3 {
+    @apply rounded-none;
+  }
+  .sidebar.closed h3 > span {
+    @apply lg:hidden;
+  }
+  .sidebar.closed h3 > svg {
+    @apply lg:block;
+  }
+  .sidebar.closed .submenu {
+    @apply lg:hidden;
+  }
+  .sidebar .nav-link span {
+    @apply whitespace-nowrap transition-all;
+  }
+  .sidebar.closed .nav-link span {
+    @apply lg:invisible lg:w-0;
+  }
+  .sidebar.closed .sidemenu {
+    @apply px-2.5 lg:px-0;
+  }
+  .sidebar.closed .upgrade-menu {
+    @apply hidden;
+  }
+  .sidebar.open {
+    @apply ltr:left-0 rtl:right-0;
+  }
+  #overlay.open {
+    @apply block;
+  }
+
+  /* Documentation page */
+  .header-menu.open {
+    @apply right-0;
+  }
+  .gradient-bar {
+    background: linear-gradient(
+      133deg,
+      rgba(236, 196, 64, 0.2) 0%,
+      rgba(255, 250, 138, 0.2) 33%,
+      rgba(221, 172, 23, 0.2) 68%,
+      rgba(255, 255, 149, 0.2) 100%
+    );
+  }
+  .gradient-border {
+    background: linear-gradient(133deg, #ecc440 0%, #fffa8a 33%, #ddac17 68%, #ffff95 100%);
+  }
+
+  /* Horizontal layout */
+  .horizontal header .sidebar {
+    @apply lg:flex;
+  }
+  .horizontal #sidebar {
+    @apply ltr:lg:-left-full rtl:lg:-right-full;
+  }
+  .horizontal #main-content {
+    @apply lg:mt-[122px] ltr:ml-0 rtl:mr-0;
+  }
+
+  .link {
+    @apply text-base font-medium transition-colors duration-200;
+  }
+
+  .link:hover {
+    @apply underline decoration-2 underline-offset-4;
+  }
+
+  .link-nav {
+    @apply text-base text-base-content/80 hover:text-base-content;
+  }
+
+  .link-footer {
+    @apply text-base/40 text-base-content/50 hover:text-base-content;
+  }
+}
+
+.ratio-dynamic {
+  position: relative;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* Optionnel: arrondis, bordures, etc. */
+  border-radius: 2rem;
+  overflow: hidden;
+  background: white;
+  border: 10px solid black;
+  padding: 0.5rem;
+  /* Pour l'effet responsive: */
+  width: 100vw;
+  height: calc(100vw / (9 / 18));
+  max-width: 400px; /* ou ce que tu veux */
+  max-height: 80vh;
+}
+
+@media (min-aspect-ratio: 9/18) {
+  .ratio-dynamic {
+    width: calc(100vh * (9 / 18));
+    height: 100vh;
+  }
+}
+
+.horizontal header .sidebar {
+  scrollbar-width: thin;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+/* Boxed layout */
+.box-layout .main-content,
+.box-layout header {
+  @apply mx-auto w-full max-w-[1400px];
+}
+.box-layout .sidebar {
+  @apply ltr:lg:left-auto rtl:lg:right-auto;
+}
+
+/* Collapsible layout */
+.collapsible #main-content {
+  @apply ltr:lg:ml-[60px] rtl:lg:mr-[60px];
+}
+
+.bg-hero-light {
+  background-color: #f8f9fa;
+  background-image: radial-gradient(circle at 88% 8%, rgba(27, 122, 94, 0.06) 0%, transparent 45%);
+}
+
+.bg-hero-dark {
+  background-color: #111315;
+  background-image: radial-gradient(circle at 88% 8%, rgba(34, 160, 123, 0.08) 0%, transparent 45%);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%) translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
+}
+
+@keyframes colon-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-colon-blink {
+  animation: colon-blink 1s infinite ease-in-out;
+}
+
+/* Smooth focus styles pour l'accessibilité */
+.equipment-card:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Heart Rate Zones Gamification Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 2s linear infinite;
+}
+
+/* Delay classes for staggered animations */
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+/* Seasonal snowfall (src/features/seasonal). transform/opacity only, compositor-friendly. */
+.wc-flake {
+  position: absolute;
+  top: -24px;
+  /* Ice blue in light mode: white flakes vanish on the pale background and the white card. */
+  color: #7aa7d6;
+  line-height: 1;
+  will-change: transform;
+  animation-name: wc-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.dark .wc-flake {
+  color: #fff;
+  text-shadow: 0 0 2px rgb(100 116 139 / 0.6);
+}
+
+@keyframes wc-snowfall {
+  to {
+    transform: translate3d(var(--wc-drift, 0), calc(100vh + 48px), 0) rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-snow {
+    display: none;
+  }
+}
