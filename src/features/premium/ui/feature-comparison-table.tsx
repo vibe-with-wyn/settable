@@ -1,203 +1,107 @@
 "use client";
 
-import { Check, X, Star, Target } from "lucide-react";
-import { useI18n } from "locales/client";
+import { Check, Minus } from "lucide-react";
 
-interface Feature {
+interface FeatureRow {
   name: string;
   free: boolean | string;
-  premium: boolean | string;
+  pro: boolean | string;
 }
 
 interface FeatureCategory {
   name: string;
-  features: Feature[];
+  features: FeatureRow[];
+}
+
+const CATEGORIES: FeatureCategory[] = [
+  {
+    name: "Training & Workout Logs",
+    features: [
+      { name: "Exercise library (800+ exercises)", free: true, pro: true },
+      { name: "Unlimited workout history & custom exercises", free: true, pro: true },
+      { name: "Weight progression, 1RM & volume charts", free: true, pro: true },
+      { name: "1-click Strong, Hevy & FitNotes CSV import", free: true, pro: true },
+      { name: "Full data export anytime", free: true, pro: true },
+    ],
+  },
+  {
+    name: "Nutrition & Macro Tracking",
+    features: [
+      { name: "Camera barcode scanner (Open Food Facts)", free: true, pro: true },
+      { name: "Whole-food search (USDA FoodData Central)", free: true, pro: true },
+      { name: "Daily calorie & macro tracking", free: true, pro: true },
+      { name: "AI plain-text meal logging", free: "Bring your own key", pro: "Unlimited hosted" },
+      { name: "Weekly adaptive calorie & macro targets", free: false, pro: true },
+    ],
+  },
+  {
+    name: "Programs & Coaching Intelligence",
+    features: [
+      { name: "Structured multi-week training programs", free: "Starter", pro: "Full library" },
+      { name: "Auto-progression & muscle balance insights", free: false, pro: true },
+      { name: "Ad-free web & installable PWA experience", free: true, pro: true },
+      { name: "Priority email support", free: false, pro: true },
+    ],
+  },
+];
+
+function renderValue(value: boolean | string, emphasize = false) {
+  if (value === true) {
+    return <Check className="mx-auto h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />;
+  }
+  if (value === false) {
+    return <Minus className="mx-auto h-4 w-4 text-[#9AA4AE] dark:text-[#5C6670]" />;
+  }
+  return (
+    <span
+      className={`text-xs font-semibold ${
+        emphasize ? "text-[#1B7A5E] dark:text-[#22A07B]" : "text-[#161A1D] dark:text-[#F1F3F5]"
+      }`}
+    >
+      {value}
+    </span>
+  );
 }
 
 export function FeatureComparisonTable() {
-  const t = useI18n();
-
-  const categories: FeatureCategory[] = [
-    {
-      name: t("premium.comparison.categories.equipment"),
-      features: [
-        {
-          name: t("premium.comparison.features.exercise_library"),
-          free: t("premium.comparison.values.basic"),
-          premium: t("premium.comparison.values.complete"),
-        },
-        {
-          name: t("premium.comparison.features.custom_exercise"),
-          free: false,
-          premium: t("premium.comparison.values.unlimited"),
-        },
-      ],
-    },
-    {
-      name: t("premium.comparison.categories.tracking"),
-      features: [
-        {
-          name: t("premium.comparison.features.workout_history"),
-          free: t("premium.comparison.values.six_months"),
-          premium: t("premium.comparison.values.unlimited"),
-        },
-        {
-          name: t("premium.comparison.features.progress_statistics"),
-          free: false,
-          premium: true,
-        },
-        {
-          name: t("premium.comparison.features.personal_records"),
-          free: false,
-          premium: true,
-        },
-        {
-          name: t("premium.comparison.features.volume_analytics"),
-          free: false,
-          premium: true,
-        },
-      ],
-    },
-    {
-      name: t("premium.comparison.categories.programs"),
-      features: [
-        {
-          name: t("premium.comparison.features.predesigned_programs"),
-          free: t("premium.comparison.values.limited"),
-          premium: t("premium.comparison.values.all_programs"),
-        },
-        {
-          name: t("premium.comparison.features.personalized_recommendations"),
-          free: false,
-          premium: true,
-        },
-        {
-          name: t("premium.comparison.features.pro_templates"),
-          free: false,
-          premium: t("premium.comparison.values.soon"),
-        },
-      ],
-    },
-    {
-      name: t("premium.comparison.categories.community"),
-      features: [
-        {
-          name: t("premium.comparison.features.community_access"),
-          free: t("premium.comparison.values.public"),
-          premium: t("premium.comparison.values.vip_access"),
-        },
-        {
-          name: t("premium.comparison.features.private_chat"),
-          free: false,
-          premium: true,
-        },
-      ],
-    },
-    {
-      name: t("premium.comparison.categories.support"),
-      features: [
-        {
-          name: t("premium.comparison.features.community_support"),
-          free: true,
-          premium: true,
-        },
-        {
-          name: t("premium.comparison.features.priority_support"),
-          free: false,
-          premium: true,
-        },
-        {
-          name: t("premium.comparison.features.early_access"),
-          free: false,
-          premium: true,
-        },
-        {
-          name: t("premium.comparison.features.beta_testing"),
-          free: false,
-          premium: true,
-        },
-      ],
-    },
-  ];
-
-  const renderFeatureValue = (value: boolean | string) => {
-    if (value === true) {
-      return <Check className="w-5 h-5 text-[#22C55E] mx-auto" />;
-    }
-    if (value === false) {
-      return <X className="w-5 h-5 text-gray-400 mx-auto" />;
-    }
-    if (value === t("premium.comparison.values.unlimited")) {
-      return (
-        <div className="flex items-center justify-center gap-1">
-          <span className="text-xs font-medium text-[#00D4AA]">∞ {t("premium.comparison.values.unlimited")}</span>
-        </div>
-      );
-    }
-    if (typeof value === "string" && value.includes("templates")) {
-      return (
-        <div className="flex items-center justify-center gap-1">
-          <Star className="w-4 h-4 text-[#F59E0B]" />
-          <span className="text-xs font-medium text-gray-700 dark:text-gray-300">{value}</span>
-        </div>
-      );
-    }
-    if (typeof value === "string" && (value.includes("Early") || value.includes("Beta"))) {
-      return (
-        <div className="flex items-center justify-center gap-1">
-          <Target className="w-4 h-4 text-[#FF6B35]" />
-          <span className="text-xs font-medium text-[#FF6B35]">{t("premium.comparison.values.early_access")}</span>
-        </div>
-      );
-    }
-    return <span className="text-center text-xs font-medium text-gray-700 dark:text-gray-300">{value}</span>;
-  };
-
   return (
-    <section className="py-16 bg-gray-50 dark:bg-gray-900/50">
-      <div className="container mx-auto px-2 sm:px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">{t("premium.comparison.title")}</h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">{t("premium.comparison.subtitle")}</p>
+    <section className="border-t border-[#DCE2E6] bg-[#EDF0F2]/60 py-14 dark:border-[#282E34] dark:bg-[#1A1E22]/50">
+      <div className="container mx-auto px-4">
+        <div className="mb-10 text-center">
+          <h2 className="text-2xl font-bold text-[#161A1D] dark:text-[#F1F3F5] md:text-3xl">Free vs. Pro Breakdown</h2>
+          <p className="mt-2 text-sm text-[#5C6670] dark:text-[#9AA4AE] md:text-base">
+            Core logging, barcode scanning, progress charts, and CSV migration stay free forever.
+          </p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl overflow-hidden">
-            {/* Sticky Header */}
-            <div className="sticky top-0 z-10 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
-              <div className="grid grid-cols-3 gap-4 p-6">
-                <div className="font-semibold text-gray-900 dark:text-white">{t("premium.comparison.features_label")}</div>
-                <div className="text-center">
-                  <div className="font-bold text-gray-900 dark:text-white">{t("premium.plans.free.name")}</div>
-                  <div className="text-sm text-gray-500">{t("premium.plans.free.price_label")}</div>
-                </div>
-                <div className="text-center bg-[#00D4AA]/5 dark:bg-[#00D4AA]/10 rounded-lg p-2 -m-2">
-                  <div className="font-bold text-[#00D4AA]">{t("premium.plans.premium.name")}</div>
-                  <div className="text-sm text-gray-500">{t("premium.plans.premium.price_label")}</div>
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#DCE2E6] bg-white dark:border-[#282E34] dark:bg-[#1A1E22]">
+          <div className="grid grid-cols-3 border-b border-[#DCE2E6] bg-[#F8F9FA] px-4 py-4 dark:border-[#282E34] dark:bg-[#111315] sm:px-6">
+            <div className="text-xs font-semibold uppercase tracking-wide text-[#5C6670] dark:text-[#9AA4AE]">Feature</div>
+            <div className="text-center">
+              <div className="text-sm font-bold text-[#161A1D] dark:text-[#F1F3F5]">Free</div>
+              <div className="text-xs text-[#5C6670] dark:text-[#9AA4AE] tabular-nums">$0 forever</div>
+            </div>
+            <div className="text-center">
+              <div className="text-sm font-bold text-[#1B7A5E] dark:text-[#22A07B]">Pro</div>
+              <div className="text-xs text-[#5C6670] dark:text-[#9AA4AE] tabular-nums">$7.99/mo · $49/yr</div>
+            </div>
+          </div>
+
+          <div className="divide-y divide-[#DCE2E6] dark:divide-[#282E34]">
+            {CATEGORIES.map((category) => (
+              <div className="px-4 py-5 sm:px-6" key={category.name}>
+                <h3 className="mb-3 text-sm font-bold text-[#161A1D] dark:text-[#F1F3F5]">{category.name}</h3>
+                <div className="divide-y divide-[#EDF0F2] dark:divide-[#282E34]/60">
+                  {category.features.map((feature) => (
+                    <div className="grid grid-cols-3 items-center gap-3 py-2.5" key={feature.name}>
+                      <div className="text-xs text-[#161A1D] dark:text-[#F1F3F5] sm:text-sm">{feature.name}</div>
+                      <div className="text-center">{renderValue(feature.free)}</div>
+                      <div className="text-center">{renderValue(feature.pro, true)}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
-
-            {/* Categories */}
-            <div className="divide-y divide-gray-200 dark:divide-gray-700">
-              {categories.map((category, categoryIndex) => (
-                <div className="p-3 sm:p-6" key={categoryIndex}>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">{category.name}</h3>
-
-                  <div className="space-y-3">
-                    {category.features.map((feature, featureIndex) => (
-                      <div className="grid grid-cols-3 gap-4 items-center py-2" key={featureIndex}>
-                        <div className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">{feature.name}</div>
-                        <div className="text-center">{renderFeatureValue(feature.free)}</div>
-                        <div className="text-center bg-[#00D4AA]/5 dark:bg-[#00D4AA]/10 rounded-lg py-1">
-                          {renderFeatureValue(feature.premium)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </div>

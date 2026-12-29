@@ -137,8 +137,8 @@ export const Header = () => {
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-purple-500" />
-                      {t("commons.remove_ads")}
+                      <Sparkles className="w-4 h-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+                      Settable Pro
                     </>
                   )}
                 </Link>
