@@ -5,29 +5,35 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@/shared/lib/utils";
 
 const buttonVariants = cva(
-  "hover:scale-[0.98] inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-center text-xs/4 font-medium outline-none transition duration-300 disabled:pointer-events-none disabled:opacity-30 disabled:hover:cursor-not-allowed [&>svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-center text-sm font-semibold outline-none transition-[transform,background-color,border-color,color,opacity] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#22A07B]/45 dark:focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-45 disabled:active:scale-100 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-white hover:bg-primary/90", // Simplified hover
-        destructive: "bg-red-600 text-white hover:bg-red-600/90", // Destructive variant
-        secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700", // Secondary variant
-        ghost: "hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-gray-100", // Ghost variant
-        link: "text-primary underline-offset-4 hover:underline", // Link variant
-        black: "bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90", // Adjusted hover for black
-        outline: "border border-primary bg-transparent text-primary shadow-sm hover:bg-primary/5", // Adjusted outline
+        default:
+          "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]",
+        destructive:
+          "bg-red-600 text-white shadow-sm hover:bg-red-700 dark:bg-red-500 dark:text-white dark:hover:bg-red-600",
+        secondary:
+          "bg-[#F2F4F7] text-[#111518] hover:bg-[#E6EAEF] dark:bg-[#1A1D22] dark:text-[#F5F7F9] dark:hover:bg-[#232830]",
+        ghost:
+          "bg-transparent text-[#5C6670] hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F7F9]",
+        link: "bg-transparent px-0 text-[#1B7A5E] underline-offset-4 hover:underline dark:text-[#22A07B]",
+        black:
+          "bg-[#111518] text-white hover:bg-[#1E2329] dark:bg-[#F5F7F9] dark:text-[#0B0D0F] dark:hover:bg-white",
+        outline:
+          "border border-[#1B7A5E]/40 bg-transparent text-[#1B7A5E] hover:bg-[#1B7A5E]/[0.07] dark:border-[#22A07B]/45 dark:text-[#22A07B] dark:hover:bg-[#22A07B]/[0.12]",
         "outline-black":
-          "border border-black bg-transparent text-black shadow-sm hover:bg-black/5 dark:border-white dark:text-white dark:hover:bg-white/5", // Adjusted outline-black
+          "border border-black/20 bg-transparent text-[#111518] hover:bg-black/[0.04] dark:border-white/25 dark:text-[#F5F7F9] dark:hover:bg-white/[0.08]",
         "outline-general":
-          "border border-gray-300 bg-transparent text-black shadow-sm hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800", // Adjusted outline-general
+          "border border-black/[0.10] bg-white text-[#111518] hover:bg-[#F2F4F7] dark:border-white/[0.12] dark:bg-[#121417] dark:text-[#F5F7F9] dark:hover:bg-[#1A1D22]",
       },
       size: {
-        extraSmall: "rounded-md p-1 text-xs",
-        small: "rounded-md px-2 text-xs",
-        default: "text-md p-1 px-3",
-        large: "text-md px-3 py-2",
-        extralarge: "text-md rounded-[10px] px-3.5 py-[11px] font-semibold [&>svg]:size-[18px]",
-        icon: "h-10 w-10",
+        extraSmall: "min-h-[30px] rounded-lg px-2 py-1 text-xs",
+        small: "min-h-[36px] rounded-lg px-3 py-1.5 text-xs",
+        default: "min-h-[42px] rounded-xl px-4 py-2 text-sm",
+        large: "min-h-[46px] rounded-xl px-5 py-2.5 text-sm",
+        extralarge: "min-h-[50px] rounded-2xl px-6 py-3 text-base font-semibold [&>svg]:size-[18px]",
+        icon: "h-10 w-10 rounded-full p-0",
       },
     },
     defaultVariants: {

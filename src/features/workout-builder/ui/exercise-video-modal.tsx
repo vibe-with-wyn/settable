@@ -75,11 +75,11 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
-      <DialogContent className="max-w-2xl p-0 max-h-[80vh]">
-        <DialogHeader className="flex flex-row items-center justify-between px-4 pt-4 pb-2">
-          <DialogTitle className="text-lg md:text-xl font-bold flex flex-col gap-2">
-            <span className="text-slate-700 dark:text-slate-200 pr-10 text-left">{title}</span>
-            <div className="flex flex-wrap gap-2 mt-2">
+      <DialogContent className="max-h-[86dvh] max-w-2xl gap-0 overflow-y-auto p-0">
+        <DialogHeader className="border-b border-black/[0.06] px-6 py-5 dark:border-white/[0.08]">
+          <DialogTitle className="flex flex-col gap-2.5 text-left">
+            <span className="pr-8">{title}</span>
+            <div className="flex flex-wrap gap-1.5">
               {type.map((type) => renderBadge(type, badgeColors.TYPE))}
               {pMuscles.map((pMuscle) => renderBadge(pMuscle, badgeColors.PRIMARY_MUSCLE))}
               {sMuscles.map((sMuscle) => renderBadge(sMuscle, badgeColors.SECONDARY_MUSCLE))}
@@ -90,64 +90,72 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
         </DialogHeader>
         {/* @ts-expect-error Tabs shadcn */}
         <Tabs className="flex-1" onValueChange={setActiveTab} value={activeTab}>
-          <TabsList className="grid w-full grid-cols-2 mx-4" style={{ width: "calc(100% - 2rem)" }}>
-            <TabsTrigger className="flex items-center gap-2" value="video">
-              <Play size={16} />
-              {t("statistics.tabs.video")}
-            </TabsTrigger>
-            <TabsTrigger className="flex items-center gap-2" value="statistics">
-              <BarChart3 size={16} />
-              {t("statistics.title") || "Statistics"}
-            </TabsTrigger>
-          </TabsList>
+          <div className="px-6 pt-4">
+            <TabsList className="grid w-full grid-cols-2 rounded-xl bg-[#F2F4F7] p-1 dark:bg-black">
+              <TabsTrigger
+                className="flex min-h-[38px] items-center justify-center gap-2 rounded-lg text-xs font-semibold data-[state=active]:bg-white data-[state=active]:text-[#1B7A5E] data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#1A1D22] dark:data-[state=active]:text-[#22A07B]"
+                value="video"
+              >
+                <Play size={15} />
+                {t("statistics.tabs.video")}
+              </TabsTrigger>
+              <TabsTrigger
+                className="flex min-h-[38px] items-center justify-center gap-2 rounded-lg text-xs font-semibold data-[state=active]:bg-white data-[state=active]:text-[#1B7A5E] data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#1A1D22] dark:data-[state=active]:text-[#22A07B]"
+                value="statistics"
+              >
+                <BarChart3 size={15} />
+                {t("statistics.title") || "Statistics"}
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
-          <TabsContent className="mt-0" value="video">
+          <TabsContent className="mt-4" value="video">
             {/* Introduction */}
             {introduction && (
               <div
-                className="px-6 pt-2 pb-2 text-slate-700 dark:text-slate-200 text-sm md:text-base prose dark:prose-invert max-w-none"
+                className="prose prose-sm max-w-none px-6 pb-3 text-[#5C6670] dark:prose-invert dark:text-[#9CA6B0]"
                 dangerouslySetInnerHTML={{ __html: introduction }}
               />
             )}
 
-            {/* Vidéo */}
-            <div className="w-full aspect-video bg-black flex items-center justify-center">
+            {/* Video */}
+            <div className="flex aspect-video w-full items-center justify-center bg-black">
               {videoUrl ? (
                 youTubeEmbedUrl ? (
                   <iframe
                     allow="autoplay; encrypted-media"
                     allowFullScreen
-                    className="w-full h-full border-0"
+                    className="h-full w-full border-0"
                     referrerPolicy="strict-origin-when-cross-origin"
                     src={youTubeEmbedUrl}
                     title={title ?? ""}
                   />
                 ) : (
-                  <video autoPlay className="w-full h-full object-contain bg-black" controls poster="" src={videoUrl} />
+                  <video autoPlay className="h-full w-full bg-black object-contain" controls poster="" src={videoUrl} />
                 )
               ) : (
-                <div className="text-white text-center p-8">{t("workout_builder.exercise.no_video_available")}</div>
+                <div className="p-8 text-center text-sm text-white/75">{t("workout_builder.exercise.no_video_available")}</div>
               )}
             </div>
 
             {/* Instructions (description) */}
             {description && (
               <div
-                className="px-6 pt-4 pb-6 text-slate-700 dark:text-slate-200 text-sm md:text-base prose dark:prose-invert max-w-none border-t border-slate-200 dark:border-slate-800 mt-2"
+                className="prose prose-sm mt-2 max-w-none border-t border-black/[0.06] px-6 pb-6 pt-4 text-[#5C6670] dark:prose-invert dark:border-white/[0.08] dark:text-[#9CA6B0]"
                 dangerouslySetInnerHTML={{ __html: description }}
               />
             )}
           </TabsContent>
 
           <TabsContent className="mt-0" value="statistics">
-            <div className="space-y-5 px-3 md:px-6 pt-4 pb-6">
+            <div className="space-y-4 px-5 pb-6 pt-4 sm:px-6">
               {/* Header — title + timeframe aligned */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center shrink-0">
-                    <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/12 text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
+                    <BarChart3 className="h-4 w-4" />
                   </div>
-                  <h3 className="text-base md:text-lg font-semibold text-slate-800 dark:text-slate-200 truncate">
+                  <h3 className="truncate font-display text-base font-bold text-[#111518] dark:text-white sm:text-lg">
                     {t("statistics.performance_over_time")}
                   </h3>
                 </div>
@@ -155,7 +163,7 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
               </div>
 
               {/* Charts in card — lazy-mounted only when statistics tab is active */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-700/50 bg-white dark:bg-slate-800/30 p-3 md:p-4">
+              <div className="rounded-2xl border border-black/[0.06] bg-[#F2F4F7]/60 p-3 dark:border-white/[0.08] dark:bg-black/50 sm:p-4">
                 {activeTab === "statistics" && <ExerciseCharts exerciseId={exercise.id} timeframe={selectedTimeframe} />}
               </div>
             </div>

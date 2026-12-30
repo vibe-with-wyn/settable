@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useI18n } from "locales/client";
 import { ProgramLevel, ExerciseAttributeValueEnum } from "@prisma/client";
 
 import { updateProgram } from "../actions/update-program.action";
 
 import { allEquipmentValues, getEquipmentTranslation } from "@/shared/lib/workout-session/equipments";
+import { Loader } from "@/components/ui/loader";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 
 interface EditProgramModalProps {
@@ -119,19 +122,19 @@ export function EditProgramModal({ program, open, onOpenChange }: EditProgramMod
     setFormData({ ...formData, coaches: newCoaches });
   };
 
-  if (!open) return null;
-
   return (
-    <div className="modal modal-open modal-middle !mt-0">
-      <div className="modal-box max-w-4xl overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-lg">Éditer le programme</h3>
-          <button className="btn btn-sm btn-circle btn-ghost" onClick={handleClose}>
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) handleClose();
+      }}
+      open={open}
+    >
+      <DialogContent className="flex max-h-[90dvh] max-w-4xl flex-col gap-5 overflow-hidden">
+        <DialogHeader>
+          <DialogTitle>Éditer le programme</DialogTitle>
+        </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain pr-1">
           {/* Language Tabs */}
           <div className="tabs tabs-boxed">
             <button className={`tab ${activeTab === "fr" ? "tab-active" : ""}`} onClick={() => setActiveTab("fr")} type="button">
@@ -526,22 +529,22 @@ export function EditProgramModal({ program, open, onOpenChange }: EditProgramMod
           </div>
         </div>
 
-        <div className="modal-action">
-          <button className="btn btn-ghost" disabled={isSaving} onClick={handleClose}>
+        <DialogFooter>
+          <Button disabled={isSaving} onClick={handleClose} type="button" variant="secondary">
             Annuler
-          </button>
-          <button className="btn btn-primary" disabled={isSaving} onClick={handleSave}>
+          </Button>
+          <Button disabled={isSaving} onClick={handleSave} type="button">
             {isSaving ? (
               <>
-                <span className="loading loading-spinner loading-sm"></span>
-                Sauvegarde...
+                <Loader size={16} />
+                <span>Sauvegarde...</span>
               </>
             ) : (
               "Sauvegarder"
             )}
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

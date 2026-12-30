@@ -4,7 +4,9 @@ import * as LabelPrimitive from "@radix-ui/react-label";
 
 import { cn } from "@/shared/lib/utils";
 
-const labelVariants = cva("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70");
+const labelVariants = cva(
+  "inline-block text-xs font-semibold tracking-wide text-[#5C6670] dark:text-[#8E98A3] peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
+);
 
 const Label = React.forwardRef<
   React.ElementRef<typeof LabelPrimitive.Root>,

@@ -4,6 +4,7 @@ import { SeasonalLayer } from "@/features/seasonal";
 import { Header } from "@/features/layout/Header";
 import { Footer } from "@/features/layout/Footer";
 import { BottomNavigation } from "@/features/layout/BottomNavigation";
+import { env } from "@/env";
 
 interface RootLayoutProps {
   params: Promise<{ locale: string }>;
@@ -22,10 +23,10 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <div className="mx-auto w-full max-w-5xl flex-1 flex flex-col px-4 sm:px-6 lg:px-8">{children}</div>
       </main>
       <Footer />
-      {/* Clears the mobile-only fixed BottomNavigation (h-16 + safe area) */}
-      <div aria-hidden className="h-20 shrink-0 md:hidden" />
+      {/* Clears the fixed BottomNavigation dock on both mobile and desktop */}
+      <div aria-hidden className="h-20 shrink-0 md:h-24" />
       <BottomNavigation />
-      <SeasonalLayer />
+      {env.NEXT_PUBLIC_SEASONAL_THEME === true && <SeasonalLayer />}
     </div>
   );
 }

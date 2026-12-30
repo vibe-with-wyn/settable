@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useAction } from "next-safe-action/hooks";
-import { Check, Languages } from "lucide-react";
+import { Check } from "lucide-react";
 import { useChangeLocale, useCurrentLocale, languages, useI18n } from "locales/client";
 
 import { updateUserAction } from "@/entities/user/model/update-user.action";
+import { GlobeIcon } from "@/components/icons/iconoir";
 
 const LANGUAGE_META: Record<string, { label: string; code: string }> = {
   en: { label: "English", code: "EN" },
@@ -59,7 +60,7 @@ export function LanguageSelector() {
         onClick={() => setOpen((prev) => !prev)}
         type="button"
       >
-        <Languages className="h-[18px] w-[18px]" />
+        <GlobeIcon className="h-[18px] w-[18px]" />
       </button>
 
       {open && (

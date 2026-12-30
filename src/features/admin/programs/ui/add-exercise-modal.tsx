@@ -12,6 +12,9 @@ import { ExerciseWithAttributes } from "../types/program.types";
 import { addExerciseToSession, getExercises } from "../actions/add-exercise.action";
 
 import { CreateSuggestedSetData, SUGGESTED_SET_TEMPLATES } from "@/features/programs/lib/suggested-sets-helpers";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const exerciseSchema = z.object({
   exerciseId: z.string().min(1, "Veuillez sélectionner un exercice"),
@@ -162,53 +165,50 @@ export function AddExerciseModal({ open, onOpenChange, sessionId, nextOrder }: A
   const timedTemplate = () => getTemplate("timed");
 
   return (
-    <>
-      {open && (
-        <div className="modal modal-open">
-          <div className="modal-box w-11/12 max-w-4xl h-full max-h-[90vh] flex flex-col">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-lg">Ajouter un exercice</h3>
-              <button className="btn btn-sm btn-circle btn-ghost" onClick={handleClose}>
-                ✕
-              </button>
-            </div>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) handleClose();
+      }}
+      open={open}
+    >
+      <DialogContent className="flex max-h-[90dvh] max-w-4xl flex-col gap-5 overflow-hidden">
+        <DialogHeader>
+          <DialogTitle>Ajouter un exercice</DialogTitle>
+        </DialogHeader>
 
-            <div className="flex-1 overflow-y-auto space-y-6 h-full">
-              {/* Exercise Selection */}
-              {!selectedExercise && (
-                <div className="card bg-base-100 h-full">
-                  <div className="card-body">
-                    <h2 className="card-title">Sélectionner un exercice</h2>
-                    <div className="space-y-4 h-full">
-                      <div className="relative">
-                        <Search className="absolute left-3 top-3 h-4 w-4 text-base-content/60" />
-                        <input
-                          className="input input-bordered w-full pl-10"
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          placeholder="Rechercher un exercice..."
-                          value={searchTerm}
-                        />
-                      </div>
+        <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain pr-1">
+          {/* Exercise Selection */}
+          {!selectedExercise && (
+            <div className="space-y-4">
+              <h2 className="font-display text-base font-bold text-[#111518] dark:text-white">Sélectionner un exercice</h2>
+              <Input
+                aria-label="Rechercher un exercice"
+                iconLeft={<Search className="h-4 w-4" />}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Rechercher un exercice..."
+                type="search"
+                value={searchTerm}
+              />
 
-                      <div className="grid gap-2  overflow-y-auto">
-                        {exercises.map((exercise) => (
-                          <div
-                            className="flex items-center justify-between p-3 border border-base-300 rounded-lg cursor-pointer hover:bg-base-200"
-                            key={exercise.id}
-                            onClick={() => selectExercise(exercise)}
-                          >
-                            <div>
-                              <h4 className="font-medium">{exercise.name}</h4>
-                              <p className="text-sm text-base-content/60">{exercise.nameEn}</p>
-                            </div>
-                            <button className="btn btn-sm btn-primary">Sélectionner</button>
-                          </div>
-                        ))}
-                      </div>
+              <div className="grid gap-2 overflow-y-auto">
+                {exercises.map((exercise) => (
+                  <div
+                    className="flex cursor-pointer items-center justify-between rounded-xl border border-black/[0.08] bg-[#F2F4F7]/50 p-3 transition-colors hover:bg-[#F2F4F7] dark:border-white/[0.09] dark:bg-black/50 dark:hover:bg-white/[0.06]"
+                    key={exercise.id}
+                    onClick={() => selectExercise(exercise)}
+                  >
+                    <div>
+                      <h4 className="font-medium text-[#111518] dark:text-white">{exercise.name}</h4>
+                      <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">{exercise.nameEn}</p>
                     </div>
+                    <Button size="small" type="button">
+                      Sélectionner
+                    </Button>
                   </div>
-                </div>
-              )}
+                ))}
+              </div>
+            </div>
+          )}
 
               {/* Selected Exercise & Configuration */}
               {selectedExercise && (
@@ -432,20 +432,18 @@ export function AddExerciseModal({ open, onOpenChange, sessionId, nextOrder }: A
                     </div>
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-4">
-                    <button className="btn btn-outline" onClick={handleClose} type="button">
+                  <DialogFooter className="pt-4">
+                    <Button onClick={handleClose} type="button" variant="secondary">
                       Annuler
-                    </button>
-                    <button className="btn btn-primary" disabled={isLoading} type="submit">
+                    </Button>
+                    <Button disabled={isLoading} type="submit">
                       {isLoading ? "Ajout..." : "Ajouter l'exercice"}
-                    </button>
-                  </div>
+                    </Button>
+                  </DialogFooter>
                 </form>
               )}
-            </div>
-          </div>
         </div>
-      )}
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }

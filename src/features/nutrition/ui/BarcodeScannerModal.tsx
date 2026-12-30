@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Camera, Search, X } from "lucide-react";
+import { Camera, Search } from "lucide-react";
 
 import type { NormalizedFood } from "../lib/food-lookup";
+
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 interface BarcodeScannerModalProps {
   open: boolean;
@@ -64,7 +68,13 @@ export function BarcodeScannerModal({ open, onClose, onFoodFound }: BarcodeScann
       return;
     }
 
-    const BarcodeDetectorCtor = (window as unknown as { BarcodeDetector?: new (opts?: { formats?: string[] }) => { detect: (el: HTMLVideoElement) => Promise<Array<{ rawValue: string }>> } }).BarcodeDetector;
+    const BarcodeDetectorCtor = (
+      window as unknown as {
+        BarcodeDetector?: new (opts?: { formats?: string[] }) => {
+          detect: (el: HTMLVideoElement) => Promise<Array<{ rawValue: string }>>;
+        };
+      }
+    ).BarcodeDetector;
     if (!BarcodeDetectorCtor) {
       setStatus("Live camera barcode detection isn't supported in this browser — type the barcode digits below.");
       return;
@@ -106,47 +116,39 @@ export function BarcodeScannerModal({ open, onClose, onFoodFound }: BarcodeScann
     }
   };
 
-  if (!open) return null;
-
   return (
-    <div className="fixed inset-0 z-modal flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#FFFFFF] dark:bg-[#1A1E22] p-6 shadow-xl">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-bold text-[#161A1D] dark:text-[#F1F3F5]">Free Barcode Lookup</h3>
-          <button
-            aria-label="Close"
-            className="rounded-lg p-1.5 text-[#5C6670] hover:bg-[#EDF0F2] dark:hover:bg-[#282E34]"
-            onClick={onClose}
-            type="button"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <p className="text-sm text-[#5C6670] dark:text-[#94A0AB] mb-4">
-          Scan any packaged food barcode or type the EAN/UPC digits — powered by Open Food Facts, always free.
-        </p>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      open={open}
+    >
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle>Free Barcode Lookup</DialogTitle>
+          <DialogDescription>
+            Scan any packaged food barcode or type the EAN/UPC digits — powered by Open Food Facts, always free.
+          </DialogDescription>
+        </DialogHeader>
 
         {cameraActive ? (
-          <div className="relative mb-4 overflow-hidden rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-black">
+          <div className="relative overflow-hidden rounded-2xl border border-black/[0.08] bg-black dark:border-white/[0.10]">
             <video className="h-52 w-full object-cover" muted playsInline ref={videoRef} />
-            <button
-              className="absolute right-2 top-2 rounded-lg bg-black/70 px-2.5 py-1 text-xs font-medium text-white"
+            <Button
+              className="absolute right-2.5 top-2.5 bg-black/75 text-white hover:bg-black/90"
               onClick={stopCamera}
+              size="small"
               type="button"
+              variant="ghost"
             >
               Stop camera
-            </button>
+            </Button>
           </div>
         ) : (
-          <button
-            className="mb-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#EDF0F2] dark:bg-[#111315] px-4 py-3 text-sm font-semibold text-[#161A1D] dark:text-[#F1F3F5] hover:border-[#1B7A5E] transition-colors"
-            onClick={startCameraScan}
-            type="button"
-          >
+          <Button className="w-full" onClick={startCameraScan} size="large" type="button" variant="secondary">
             <Camera className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
             Scan with camera
-          </button>
+          </Button>
         )}
 
         <form
@@ -156,25 +158,28 @@ export function BarcodeScannerModal({ open, onClose, onFoodFound }: BarcodeScann
             void lookupCode(barcode);
           }}
         >
-          <input
-            className="flex-1 rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#F8F9FA] dark:bg-[#111315] px-3.5 py-2.5 text-sm text-[#161A1D] dark:text-[#F1F3F5] tabular-nums focus:border-[#1B7A5E] focus:outline-none"
+          <Input
+            aria-label="Barcode number"
+            autoComplete="off"
+            className="tabular-nums"
+            inputMode="numeric"
             onChange={(e) => setBarcode(e.target.value)}
             placeholder="e.g. 3017620422003"
             type="text"
             value={barcode}
           />
-          <button
-            className="flex items-center gap-1.5 rounded-xl bg-[#1B7A5E] dark:bg-[#22A07B] px-4 py-2.5 text-sm font-semibold text-white dark:text-[#0B1411] hover:bg-[#15634C] disabled:opacity-50"
-            disabled={loading || !barcode.trim()}
-            type="submit"
-          >
+          <Button className="shrink-0" disabled={loading || !barcode.trim()} type="submit">
             <Search className="h-4 w-4" />
             {loading ? "Finding..." : "Lookup"}
-          </button>
+          </Button>
         </form>
 
-        {status && <p className="mt-3 text-xs text-[#5C6670] dark:text-[#94A0AB]">{status}</p>}
-      </div>
-    </div>
+        {status && (
+          <p aria-live="polite" className="text-xs text-[#5C6670] dark:text-[#8E98A3]" role="status">
+            {status}
+          </p>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

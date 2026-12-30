@@ -1,4 +1,4 @@
-import { Barlow_Semi_Condensed, Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "app/[locale]/providers";
 
 import { Suspense, type ReactNode } from "react";
@@ -197,17 +197,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Awwwards-featured self-hosted variable font pairing (ITF / Fontshare):
+// Cabinet Grotesk (sculpted athletic display) + Satoshi (crisp modernist UI sans).
+const satoshi = localFont({
+  src: "../fonts/Satoshi-Variable.woff2",
   variable: "--font-sans",
+  weight: "300 900",
   display: "swap",
 });
 
-const barlowSemiCondensed = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const cabinetGrotesk = localFont({
+  src: "../fonts/CabinetGrotesk-Variable.woff2",
   variable: "--font-display",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -239,7 +241,7 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
   return (
     <>
       <html
-        className={cn("h-full", instrumentSans.variable, barlowSemiCondensed.variable)}
+        className={cn("h-full", satoshi.variable, cabinetGrotesk.variable)}
         dir="ltr"
         lang={locale}
         suppressHydrationWarning

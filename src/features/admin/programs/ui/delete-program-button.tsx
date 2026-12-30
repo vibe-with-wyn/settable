@@ -2,9 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Trash2 } from "lucide-react";
+import { AlertTriangle, Trash2 } from "lucide-react";
 
 import { deleteProgram } from "../actions/delete-program.action";
+
+import { Loader } from "@/components/ui/loader";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 interface DeleteProgramButtonProps {
   programId: string;
@@ -32,49 +36,54 @@ export function DeleteProgramButton({ programId, programTitle }: DeleteProgramBu
 
   return (
     <>
-      <button className="btn btn-outline btn-sm px-2" onClick={() => setIsModalOpen(true)}>
-        <Trash2 className="h-4 w-4 text-error" />
-      </button>
+      <Button
+        aria-label={`Delete ${programTitle}`}
+        className="text-red-600 hover:bg-red-500/10 hover:text-red-600 dark:text-red-400"
+        onClick={() => setIsModalOpen(true)}
+        size="small"
+        type="button"
+        variant="outline-general"
+      >
+        <Trash2 className="h-4 w-4" />
+      </Button>
 
-      {isModalOpen && (
-        <div className="modal modal-open">
-          <div className="modal-box">
-            <h3 className="font-bold text-lg">Confirmer la suppression</h3>
-            <p className="py-4">
-              Êtes-vous sûr de vouloir supprimer le programme <strong>{programTitle}</strong> ? Cette action est irréversible. Au bout de 30
-              jours, tu ne pourras plus accéder à ton compte, ni à tes données. Tu devras créer un nouveau compte si tu veux continuer à
-              utiliser l&apos;application.
-            </p>
-            {/* Warning if program has enrollments */}
-            <div className="alert alert-warning">
-              <svg className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                />
-              </svg>
-              <span>Cette action supprimera toutes les semaines, séances et exercices associés.</span>
-            </div>
-            <div className="modal-action">
-              <button className="btn btn-outline" disabled={isDeleting} onClick={() => setIsModalOpen(false)}>
-                Annuler
-              </button>
-              <button className="btn btn-error" disabled={isDeleting} onClick={handleDelete}>
-                {isDeleting ? (
-                  <>
-                    <span className="loading loading-spinner loading-sm"></span>
-                    Suppression...
-                  </>
-                ) : (
-                  "Supprimer"
-                )}
-              </button>
-            </div>
+      <Dialog onOpenChange={setIsModalOpen} open={isModalOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/12 text-red-600 dark:bg-red-500/15 dark:text-red-400">
+                <AlertTriangle className="h-4 w-4" />
+              </span>
+              <span>Confirmer la suppression</span>
+            </DialogTitle>
+            <DialogDescription className="pt-1">
+              Êtes-vous sûr de vouloir supprimer le programme <strong className="text-[#111518] dark:text-white">{programTitle}</strong> ?
+              Cette action est irréversible.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-3.5 text-xs text-amber-800 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>Cette action supprimera toutes les semaines, séances et exercices associés.</span>
           </div>
-        </div>
-      )}
+
+          <DialogFooter>
+            <Button disabled={isDeleting} onClick={() => setIsModalOpen(false)} type="button" variant="secondary">
+              Annuler
+            </Button>
+            <Button disabled={isDeleting} onClick={handleDelete} type="button" variant="destructive">
+              {isDeleting ? (
+                <>
+                  <Loader size={16} />
+                  <span>Suppression...</span>
+                </>
+              ) : (
+                "Supprimer"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

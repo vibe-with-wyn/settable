@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Plus, Minus, Trash2 } from "lucide-react";
+import { Plus, Minus, Trash2 } from "lucide-react";
 import { ProgramSessionExercise, ProgramSuggestedSet } from "@prisma/client";
 
 import { updateExerciseSets } from "../actions/update-exercise-sets.action";
@@ -10,6 +10,9 @@ import { updateExerciseSets } from "../actions/update-exercise-sets.action";
 import { AVAILABLE_WORKOUT_SET_TYPES, MAX_WORKOUT_SET_COLUMNS, WORKOUT_SET_UNITS_TUPLE } from "@/shared/constants/workout-set-types";
 import { asJsonArray } from "@/shared/lib/json-array";
 import { WorkoutSetType, WorkoutSetUnit } from "@/features/workout-session/types/workout-set";
+import { Loader } from "@/components/ui/loader";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 
 interface EditSetsModalProps {
@@ -231,21 +234,14 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
     return labels[type];
   };
 
-  if (!open) return null;
-
   return (
-    <div className="modal modal-open">
-      <div className="modal-box max-w-6xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-lg">
-            Éditer les séries - {exercise.exercise.name}
-          </h3>
-          <button className="btn btn-sm btn-circle btn-ghost" onClick={() => onOpenChange(false)}>
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Dialog onOpenChange={onOpenChange} open={open}>
+      <DialogContent className="flex max-h-[90dvh] max-w-5xl flex-col gap-5 overflow-hidden">
+        <DialogHeader>
+          <DialogTitle>Éditer les séries - {exercise.exercise.name}</DialogTitle>
+        </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain pr-1">
           {sets.map((set, setIndex) => (
             <div className="card bg-base-200 shadow-sm" key={set.id || setIndex}>
               <div className="card-body p-4">
@@ -314,36 +310,28 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
             </div>
           ))}
 
-          <button className="btn btn-outline w-full" onClick={addSet}>
-            <Plus className="h-4 w-4 mr-2" />
+          <Button className="w-full" onClick={addSet} type="button" variant="outline-general">
+            <Plus className="h-4 w-4" />
             Ajouter une série
-          </button>
+          </Button>
         </div>
 
-        <div className="modal-action">
-          <button 
-            className="btn btn-ghost" 
-            disabled={isSaving}
-            onClick={() => onOpenChange(false)}
-          >
+        <DialogFooter>
+          <Button disabled={isSaving} onClick={() => onOpenChange(false)} type="button" variant="secondary">
             Annuler
-          </button>
-          <button 
-            className="btn btn-primary" 
-            disabled={isSaving}
-            onClick={handleSave}
-          >
+          </Button>
+          <Button disabled={isSaving} onClick={handleSave} type="button">
             {isSaving ? (
               <>
-                <span className="loading loading-spinner loading-sm"></span>
-                Sauvegarde...
+                <Loader size={16} />
+                <span>Sauvegarde...</span>
               </>
             ) : (
               "Sauvegarder"
             )}
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

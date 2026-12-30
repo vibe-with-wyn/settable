@@ -158,8 +158,8 @@ export function PremiumUpgradeCard() {
 
       {!proCheckoutEnabled && (
         <div className="mx-auto max-w-3xl rounded-2xl border border-black/[0.06] bg-white px-4 py-3 text-center text-sm text-[#111518] shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:text-[#F3F5F7] dark:shadow-none">
-          <span className="font-semibold text-[#1B7A5E] dark:text-[#22A07B]">v1 Early Access:</span> All current Settable
-          workouts, stats, barcode macro tracking, and CSV imports are <strong>100% free</strong> — no card required.
+          <span className="font-semibold text-[#1B7A5E] dark:text-[#22A07B]">v1 Early Access:</span> Workouts, stats, barcode
+          macro tracking, and CSV imports are <strong>free right now</strong> with no card required.
         </div>
       )}
 
@@ -295,9 +295,8 @@ export function PremiumUpgradeCard() {
 
                 {earlyAccessNotice && !proCheckoutEnabled ? (
                   <div className="mt-3 rounded-xl border border-[#1B7A5E]/30 bg-[#1B7A5E]/10 p-3 text-left text-xs text-[#161A1D] dark:border-[#22A07B]/30 dark:bg-[#22A07B]/15 dark:text-[#F1F3F5]">
-                    You don&apos;t need to pay anything yet. Every feature live in Settable v1 — including workouts, progress
-                    charts, barcode macro tracking, and CSV import — is free during Early Access. Pro web checkout will be
-                    powered by Polar.sh when Pro features ship.
+                    Nothing to pay yet. Workouts, progress charts, barcode macro tracking, and CSV import are all free during
+                    Early Access. Pro web checkout will run through Polar.sh when Pro features ship.
                     <div className="mt-2">
                       <Link className="font-semibold text-[#1B7A5E] underline dark:text-[#22A07B]" href="/nutrition">
                         Open Nutrition Tracker →

@@ -5,6 +5,8 @@ import { CheckCircle } from "lucide-react";
 
 import { CreateProgramForm } from "./create-program-form";
 
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
 interface CreateProgramModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -24,8 +26,6 @@ export function CreateProgramModal({ open, onOpenChange }: CreateProgramModalPro
     if (!completedSteps.includes(step)) {
       setCompletedSteps([...completedSteps, step]);
     }
-    
-    // Move to next step if not last
     if (step < STEPS.length) {
       setCurrentStep(step + 1);
     }
@@ -39,74 +39,68 @@ export function CreateProgramModal({ open, onOpenChange }: CreateProgramModalPro
 
   const handleSuccess = () => {
     handleClose();
-    // Refresh the page to show the new program
     window.location.reload();
   };
 
   return (
-    <>
-      {open && (
-        <div className="modal modal-open">
-          <div className="modal-box w-11/12 max-w-4xl h-full max-h-[90vh] flex flex-col">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-lg">Créer un nouveau programme</h3>
-              <button 
-                className="btn btn-sm btn-circle btn-ghost"
-                onClick={handleClose}
-              >
-                ✕
-              </button>
-            </div>
-            
-            {/* Steps indicator */}
-            <div className="flex items-center justify-between mb-6 px-4">
-              {STEPS.map((step, index) => (
-                <div className="flex items-center" key={step.id}>
-                  <div className="flex flex-col items-center">
-                    <div
-                      className={`flex items-center justify-center w-10 h-10 rounded-full border-2 transition-colors ${
-                        completedSteps.includes(step.id)
-                          ? "bg-success border-success text-white"
-                          : currentStep === step.id
-                          ? "bg-primary border-primary text-white"
-                          : "border-base-300 text-base-content/50"
-                      }`}
-                    >
-                      {completedSteps.includes(step.id) ? (
-                        <CheckCircle className="w-5 h-5" />
-                      ) : (
-                        <span className="text-sm font-semibold">{step.id}</span>
-                      )}
-                    </div>
-                    <div className="mt-2 text-center">
-                      <div className="text-sm font-medium">{step.title}</div>
-                      <div className="text-xs text-base-content/60">{step.description}</div>
-                    </div>
-                  </div>
-                  
-                  {index < STEPS.length - 1 && (
-                    <div
-                      className={`w-20 h-0.5 mx-4 ${
-                        completedSteps.includes(step.id) ? "bg-success" : "bg-base-300"
-                      }`}
-                    />
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) handleClose();
+      }}
+      open={open}
+    >
+      <DialogContent className="flex max-h-[90dvh] max-w-4xl flex-col gap-5 overflow-hidden">
+        <DialogHeader>
+          <DialogTitle>Créer un nouveau programme</DialogTitle>
+        </DialogHeader>
+
+        {/* Steps indicator */}
+        <div className="flex items-center justify-between px-2">
+          {STEPS.map((step, index) => (
+            <div className="flex items-center" key={step.id}>
+              <div className="flex flex-col items-center">
+                <div
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition-colors ${
+                    completedSteps.includes(step.id)
+                      ? "border-[#1B7A5E] bg-[#1B7A5E] text-white dark:border-[#22A07B] dark:bg-[#22A07B] dark:text-[#05130e]"
+                      : currentStep === step.id
+                        ? "border-[#1B7A5E] bg-[#1B7A5E]/12 text-[#1B7A5E] dark:border-[#22A07B] dark:bg-[#22A07B]/20 dark:text-[#22A07B]"
+                        : "border-black/[0.12] text-[#5C6670] dark:border-white/[0.14] dark:text-[#8E98A3]"
+                  }`}
+                >
+                  {completedSteps.includes(step.id) ? (
+                    <CheckCircle className="h-4 w-4" />
+                  ) : (
+                    <span className="text-sm font-semibold">{step.id}</span>
                   )}
                 </div>
-              ))}
-            </div>
+                <div className="mt-2 text-center">
+                  <div className="text-xs font-semibold text-[#111518] dark:text-white">{step.title}</div>
+                  <div className="text-[11px] text-[#5C6670] dark:text-[#8E98A3]">{step.description}</div>
+                </div>
+              </div>
 
-            {/* Form content */}
-            <div className="flex-1 overflow-y-auto">
-              <CreateProgramForm
-                currentStep={currentStep}
-                onCancel={handleClose}
-                onStepComplete={handleStepComplete}
-                onSuccess={handleSuccess}
-              />
+              {index < STEPS.length - 1 && (
+                <div
+                  className={`mx-4 h-0.5 w-16 rounded-full ${
+                    completedSteps.includes(step.id) ? "bg-[#1B7A5E] dark:bg-[#22A07B]" : "bg-black/[0.08] dark:bg-white/[0.10]"
+                  }`}
+                />
+              )}
             </div>
-          </div>
+          ))}
         </div>
-      )}
-    </>
+
+        {/* Form content */}
+        <div className="flex-1 overflow-y-auto overscroll-contain pr-1">
+          <CreateProgramForm
+            currentStep={currentStep}
+            onCancel={handleClose}
+            onStepComplete={handleStepComplete}
+            onSuccess={handleSuccess}
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
