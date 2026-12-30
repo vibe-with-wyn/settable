@@ -1,73 +1,68 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Metadata } from "next";
-import { CalculatorIcon, ScaleIcon, HeartIcon, DumbbellIcon, RepeatIcon, SyringeIcon } from "lucide-react";
+import { Activity, Calculator, ChevronRight, Dumbbell, Heart, Scale, Syringe } from "lucide-react";
 import { getI18n } from "locales/server";
-
-import { env } from "@/env";
-import { HorizontalBottomBanner, HorizontalTopBanner } from "@/components/ads";
 
 interface FitnessTool {
   id: string;
-  icon: React.ReactNode;
-  emoji: string;
-  gradientFrom: string;
-  gradientTo: string;
+  icon: React.ComponentType<{ className?: string }>;
+  iconBg: string;
   href: string;
-  coming_soon?: boolean;
+  comingSoon?: boolean;
+  liveOverride?: {
+    title: string;
+    description: string;
+    cta: string;
+  };
 }
 
-const fitnessTools: FitnessTool[] = [
+const FITNESS_TOOLS: FitnessTool[] = [
   {
     id: "calorie-calculator",
-    icon: <CalculatorIcon className="w-8 h-8" />,
-    emoji: "/brand/settable-mark.svg",
-    gradientFrom: "from-[#4F8EF7]",
-    gradientTo: "to-[#238BE6]",
+    icon: Calculator,
+    iconBg: "bg-[#3B82F6]/15 text-[#2563EB] dark:bg-[#3B82F6]/20 dark:text-[#60A5FA]",
     href: "/tools/calorie-calculator",
   },
   {
     id: "bmi-calculator",
-    icon: <HeartIcon className="w-8 h-8" />,
-    emoji: "/brand/settable-mark.svg",
-    gradientFrom: "from-[#FF5722]",
-    gradientTo: "to-[#EF4444]",
+    icon: Heart,
+    iconBg: "bg-[#EF4444]/15 text-[#DC2626] dark:bg-[#EF4444]/20 dark:text-[#F87171]",
     href: "/tools/bmi-calculator",
   },
   {
     id: "macro-calculator",
-    icon: <ScaleIcon className="w-8 h-8" />,
-    emoji: "/brand/settable-mark.svg",
-    gradientFrom: "from-[#25CB78]",
-    gradientTo: "to-[#22C55E]",
-    href: "/tools/macro-calculator",
-    coming_soon: true,
+    icon: Scale,
+    iconBg: "bg-[#1B7A5E]/15 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]",
+    href: "/nutrition",
+    liveOverride: {
+      title: "Macro & Barcode Tracker",
+      description: "Scan food barcodes, search USDA & Open Food Facts, and log daily calories and macros free.",
+      cta: "Open Tracker",
+    },
   },
   {
     id: "heart-rate-calculator",
-    icon: <HeartIcon className="w-8 h-8" />,
-    emoji: "/brand/settable-mark.svg",
-    gradientFrom: "from-[#8B5CF6]",
-    gradientTo: "to-[#7C3AED]",
+    icon: Activity,
+    iconBg: "bg-[#8B5CF6]/15 text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#A78BFA]",
     href: "/tools/heart-rate-zones",
   },
   {
     id: "peptide-calculator",
-    icon: <SyringeIcon className="w-8 h-8" />,
-    emoji: "/brand/settable-mark.svg",
-    gradientFrom: "from-[#06B6D4]",
-    gradientTo: "to-[#0891B2]",
+    icon: Syringe,
+    iconBg: "bg-[#06B6D4]/15 text-[#0891B2] dark:bg-[#06B6D4]/20 dark:text-[#22D3EE]",
     href: "/tools/peptide-calculator",
   },
   {
     id: "one-rep-max",
-    icon: <DumbbellIcon className="w-8 h-8" />,
-    emoji: "/brand/settable-mark.svg",
-    gradientFrom: "from-[#F59E0B]",
-    gradientTo: "to-[#EF4444]",
-    href: "/tools/one-rep-max",
-    coming_soon: true,
+    icon: Dumbbell,
+    iconBg: "bg-[#F59E0B]/15 text-[#D97706] dark:bg-[#F59E0B]/20 dark:text-[#FBBF24]",
+    href: "/statistics",
+    liveOverride: {
+      title: "1RM & Volume Analytics",
+      description: "Track estimated 1-rep max progression and weekly lifting volume automatically from your workouts.",
+      cta: "View Analytics",
+    },
   },
 ];
 
@@ -85,171 +80,43 @@ export default async function ToolsPage() {
   const t = await getI18n();
 
   return (
-    <div className="light:bg-white dark:bg-base-200">
-      {(env.NEXT_PUBLIC_TOP_TOOLS_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_TOP_TOOLS_PLACEMENT_ID) && (
-        <HorizontalTopBanner
-          adSlot={env.NEXT_PUBLIC_TOP_TOOLS_BANNER_AD_SLOT}
-          ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_TOP_TOOLS_PLACEMENT_ID}
-        />
-      )}
-      <div className="container mx-auto px-4 py-8 sm:py-12">
-        <div className="mb-8 sm:mb-12 text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-[#4F8EF7] to-[#25CB78] bg-clip-text text-transparent">
-            {t("tools.title")}
-          </h1>
-          <p className="text-lg sm:text-xl text-base-content/70 max-w-2xl mx-auto">{t("tools.subtitle")}</p>
-        </div>
+    <div className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <header className="space-y-1.5">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">{t("tools.title")}</h1>
+        <p className="text-sm text-[#5C6670] dark:text-[#8E98A3]">{t("tools.subtitle")}</p>
+      </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {fitnessTools.map((tool) => {
-            const sharedClassName = `group relative overflow-hidden rounded-2xl border backdrop-blur-sm transition-all duration-300 ${
-              tool.coming_soon
-                ? "border-base-content/20 bg-base-200/30 cursor-not-allowed opacity-60 dark:border-base-content/10 dark:bg-base-200/20"
-                : "border-base-content bg-base-200/50 hover:scale-[1.02] hover:border-primary/50 dark:border-base-content/10 dark:bg-base-200/50"
-            }`;
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {FITNESS_TOOLS.map((tool) => {
+          const Icon = tool.icon;
+          const title = tool.liveOverride?.title ?? t(`tools.${tool.id}.title` as keyof typeof t);
+          const description = tool.liveOverride?.description ?? t(`tools.${tool.id}.description` as keyof typeof t);
+          const cta = tool.liveOverride?.cta ?? t("tools.try_now");
 
-            if (tool.coming_soon) {
-              return (
-                <div className={sharedClassName} key={tool.id}>
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${tool.gradientFrom} ${tool.gradientTo} ${
-                      tool.coming_soon ? "opacity-5" : "opacity-0 transition-opacity duration-300 group-hover:opacity-10"
-                    }`}
-                  />
-
-                  <div className="relative p-6 sm:p-8">
-                    <div className="flex items-start justify-between mb-4">
-                      <div
-                        className={`p-3 rounded-xl bg-gradient-to-br ${tool.gradientFrom} ${tool.gradientTo} text-white ${
-                          tool.coming_soon ? "opacity-50" : ""
-                        }`}
-                      >
-                        {tool.icon}
-                      </div>
-                      <div
-                        className={`relative w-12 h-12 transition-opacity ${
-                          tool.coming_soon ? "opacity-30" : "opacity-80 group-hover:opacity-100"
-                        }`}
-                      >
-                        <Image
-                          alt="Workout Cool Emoji"
-                          className="object-contain"
-                          height={48}
-                          src={`/brand/settable-mark.svg`}
-                          width={48}
-                        />
-                      </div>
-                    </div>
-
-                    <h3 className={`text-xl sm:text-2xl font-bold mb-2 ${tool.coming_soon ? "text-base-content/50" : "text-base-content"}`}>
-                      {t(`tools.${tool.id}.title` as keyof typeof t)}
-                    </h3>
-                    <p className={`text-sm sm:text-base ${tool.coming_soon ? "text-base-content/40" : "text-base-content/70"}`}>
-                      {t(`tools.${tool.id}.description` as keyof typeof t)}
-                    </p>
-
-                    {tool.coming_soon && (
-                      <div className="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-base-content/10 text-xs font-medium text-base-content/60">
-                        {t("commons.coming_soon")}
-                      </div>
-                    )}
-
-                    {!tool.coming_soon && (
-                      <div className="mt-4 flex items-center gap-2 text-primary">
-                        <span className="text-sm font-medium">{t("tools.try_now")}</span>
-                        <svg
-                          className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
-                        </svg>
-                      </div>
-                    )}
+          return (
+            <Link
+              className="group flex flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-colors duration-150 hover:border-[#1B7A5E]/40 dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none dark:hover:border-[#22A07B]/45 !no-underline"
+              href={tool.href}
+              key={tool.id}
+            >
+              <div>
+                <div className="mb-4 flex items-center justify-between">
+                  <div className={`flex h-11 w-11 items-center justify-center rounded-2xl ${tool.iconBg}`}>
+                    <Icon className="h-5 w-5" />
                   </div>
+                  <ChevronRight className="h-4 w-4 text-[#8E98A3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#1B7A5E] dark:group-hover:text-[#22A07B]" />
                 </div>
-              );
-            }
 
-            return (
-              <Link className={sharedClassName} href={tool.href} key={tool.id}>
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${tool.gradientFrom} ${tool.gradientTo} ${
-                    tool.coming_soon ? "opacity-5" : "opacity-0 transition-opacity duration-300 group-hover:opacity-10"
-                  }`}
-                />
+                <h2 className="text-lg font-bold tracking-tight text-[#111518] dark:text-white">{title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{description}</p>
+              </div>
 
-                <div className="relative p-6 sm:p-8">
-                  <div className="flex items-start justify-between mb-4">
-                    <div
-                      className={`p-3 rounded-xl bg-gradient-to-br ${tool.gradientFrom} ${tool.gradientTo} text-white ${
-                        tool.coming_soon ? "opacity-50" : ""
-                      }`}
-                    >
-                      {tool.icon}
-                    </div>
-                    <div
-                      className={`relative w-12 h-12 transition-opacity ${
-                        tool.coming_soon ? "opacity-30" : "opacity-80 group-hover:opacity-100"
-                      }`}
-                    >
-                      <Image
-                        alt="Workout Cool Emoji"
-                        className="object-contain"
-                        height={48}
-                        src={`/brand/settable-mark.svg`}
-                        width={48}
-                      />
-                    </div>
-                  </div>
-
-                  <h3 className={`text-xl sm:text-2xl font-bold mb-2 ${tool.coming_soon ? "text-base-content/50" : "text-base-content"}`}>
-                    {t(`tools.${tool.id}.title` as keyof typeof t)}
-                  </h3>
-                  <p className={`text-sm sm:text-base ${tool.coming_soon ? "text-base-content/40" : "text-base-content/70"}`}>
-                    {t(`tools.${tool.id}.description` as keyof typeof t)}
-                  </p>
-
-                  {tool.coming_soon && (
-                    <div className="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-base-content/10 text-xs font-medium text-base-content/60">
-                      {t("commons.coming_soon")}
-                    </div>
-                  )}
-
-                  {!tool.coming_soon && (
-                    <div className="mt-4 flex items-center gap-2 text-primary">
-                      <span className="text-sm font-medium">{t("tools.try_now")}</span>
-                      <svg
-                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
-                      </svg>
-                    </div>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        {(env.NEXT_PUBLIC_BOTTOM_TOOLS_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_TOOLS_PLACEMENT_ID) && (
-          <div className="mt-12">
-            <HorizontalBottomBanner
-              adSlot={env.NEXT_PUBLIC_BOTTOM_TOOLS_BANNER_AD_SLOT}
-              ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_BOTTOM_TOOLS_PLACEMENT_ID}
-            />
-          </div>
-        )}
-        <div className="mt-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-base-200/50 backdrop-blur-sm border border-base-content/10">
-            <RepeatIcon className="w-5 h-5 text-primary" />
-            <span className="text-sm text-base-content/70">{t("tools.moreComingSoon")}</span>
-          </div>
-        </div>
+              <div className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B]">
+                <span>{cta}</span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

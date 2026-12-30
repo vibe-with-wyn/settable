@@ -10,7 +10,6 @@ import { OneRepMaxPoint } from "@/shared/types/statistics.types";
 import { cn } from "@/shared/lib/utils";
 import { formatDate } from "@/shared/lib/date";
 
-
 interface OneRepMaxChartProps {
   data: OneRepMaxPoint[];
   formula: string;
@@ -21,11 +20,22 @@ interface OneRepMaxChartProps {
   className?: string;
 }
 
+const EMPTY_1RM_CURVE = [
+  { formattedDate: "W1", estimatedOneRepMax: 52 },
+  { formattedDate: "W2", estimatedOneRepMax: 56 },
+  { formattedDate: "W3", estimatedOneRepMax: 58 },
+  { formattedDate: "W4", estimatedOneRepMax: 61 },
+  { formattedDate: "W5", estimatedOneRepMax: 64 },
+  { formattedDate: "W6", estimatedOneRepMax: 66 },
+  { formattedDate: "W7", estimatedOneRepMax: 69 },
+  { formattedDate: "W8", estimatedOneRepMax: 72 },
+];
+
 export function OneRepMaxChart({
   data,
   formula,
   formulaDescription: _formulaDescription,
-  height = 300,
+  height = 280,
   unit = "kg",
   className,
 }: OneRepMaxChartProps) {
@@ -33,51 +43,32 @@ export function OneRepMaxChart({
   const locale = useCurrentLocale();
   const { colors } = useChartTheme();
 
-  // Format date for display
-  const formatChartDate = (dateString: string) => {
-    return formatDate(dateString, locale, "MMM D");
-  };
+  const formatChartDate = (dateString: string) => formatDate(dateString, locale, "MMM D");
 
-  // Generate skeleton data for empty state
-  const generateSkeletonData = () => {
-    const now = new Date();
-    const skeletonData = [];
-    for (let i = 11; i >= 0; i--) {
-      const date = new Date(now);
-      date.setDate(date.getDate() - i * 7);
-      skeletonData.push({
-        date: date.toISOString(),
-        estimatedOneRepMax: 30 + Math.random() * 40, // Random 1RM between 30-70
-        formattedDate: formatChartDate(date.toISOString()),
-      });
-    }
-    return skeletonData;
-  };
-
-  // Use real data or skeleton data
   const hasData = data.length > 0;
   const chartData = hasData
     ? data.map((point) => ({
         ...point,
         formattedDate: formatChartDate(point.date),
       }))
-    : generateSkeletonData();
+    : EMPTY_1RM_CURVE;
 
-  // Custom tooltip
+  const latest1RM = hasData ? data[data.length - 1]?.estimatedOneRepMax : null;
+
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length && hasData) {
       return (
         <div
-          className="p-3 rounded-lg shadow-lg border"
+          className="rounded-xl border px-3 py-2 text-xs shadow-lg"
           style={{
             backgroundColor: colors.tooltipBackground,
             borderColor: colors.tooltipBorder,
             color: colors.text,
           }}
         >
-          <p className="font-medium">{label}</p>
-          <p className="text-purple-600">
-            1RM: {payload[0].value.toFixed(1)} {unit}
+          <p className="font-medium opacity-70">{label}</p>
+          <p className="mt-0.5 text-sm font-bold tabular-nums text-[#3B82F6] dark:text-[#60A5FA]">
+            1RM: {Number(payload[0].value).toFixed(1)} {unit}
           </p>
         </div>
       );
@@ -88,49 +79,47 @@ export function OneRepMaxChart({
   return (
     <div
       aria-label={t("statistics.one_rep_max_chart")}
-      className={cn("rounded-lg p-4 shadow-sm relative border border-gray-400 dark:border-gray-600", className)}
+      className={cn(
+        "relative rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none",
+        className,
+      )}
       role="img"
-      style={{ backgroundColor: colors.cardBackground }}
     >
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-lg font-semibold" style={{ color: colors.text }}>
-          {t("statistics.estimated_1rm")}
-        </h3>
-        <div className="tooltip tooltip-left z-[1]" data-tip={`${formula} Formula: 1RM = Weight × (1 + (Reps ÷ 30))`}>
-          <button aria-label={t("statistics.1rm_formula_info")} className="rounded-full p-1 hover:bg-gray-100 transition-colors">
-            <Info className="h-4 w-4" style={{ color: colors.textSecondary }} />
-          </button>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h3 className="text-base font-bold text-[#111518] dark:text-white">{t("statistics.estimated_1rm")}</h3>
+          <span
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#5C6670] dark:text-[#8E98A3]"
+            title={`${formula} Formula: 1RM = Weight × (1 + (Reps ÷ 30))`}
+          >
+            <Info className="h-3.5 w-3.5" />
+          </span>
         </div>
+        {latest1RM !== null && (
+          <span className="text-sm font-bold tabular-nums text-[#3B82F6] dark:text-[#60A5FA]">
+            {latest1RM.toFixed(1)} {unit}
+          </span>
+        )}
       </div>
 
-      <div style={{ opacity: hasData ? 1 : 0.2 }}>
+      <div style={{ opacity: hasData ? 1 : 0.22 }}>
         <ResponsiveContainer height={height} width="100%">
-          <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-            <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" />
+          <LineChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+            <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
             <XAxis
-              axisLine={{ stroke: colors.border }}
+              axisLine={false}
               dataKey="formattedDate"
-              tick={{ fontSize: 12, fill: colors.textMuted }}
-              tickLine={{ stroke: colors.border }}
+              tick={{ fontSize: 11, fill: colors.textMuted }}
+              tickLine={false}
             />
-            <YAxis
-              axisLine={{ stroke: colors.border }}
-              label={{
-                value: `1RM (${unit})`,
-                angle: -90,
-                position: "insideLeft",
-                style: { textAnchor: "middle", fill: colors.text },
-              }}
-              tick={{ fontSize: 12, fill: colors.textMuted }}
-              tickLine={{ stroke: colors.border }}
-            />
+            <YAxis axisLine={false} tick={{ fontSize: 11, fill: colors.textMuted }} tickLine={false} width={38} />
             <Tooltip content={<CustomTooltip />} />
             <Line
-              activeDot={{ r: 6, fill: "#8B5CF6" }}
+              activeDot={{ r: 6, fill: "#60A5FA" }}
               dataKey="estimatedOneRepMax"
-              dot={{ fill: "#8B5CF6", strokeWidth: 2, r: 4 }}
-              stroke="#8B5CF6"
-              strokeWidth={2}
+              dot={{ fill: "#60A5FA", strokeWidth: 0, r: 3.5 }}
+              stroke="#60A5FA"
+              strokeWidth={2.5}
               type="monotone"
             />
           </LineChart>
@@ -138,14 +127,10 @@ export function OneRepMaxChart({
       </div>
 
       {!hasData && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <p className="text-lg font-semibold" style={{ color: colors.text }}>
-              {t("statistics.no_1rm_data")}
-            </p>
-            <p className="mt-2 text-sm" style={{ color: colors.textSecondary }}>
-              {t("statistics.complete_sets_with_weight")}
-            </p>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="rounded-2xl bg-white/85 px-5 py-3 text-center backdrop-blur-sm dark:bg-[#121417]/85">
+            <p className="text-sm font-semibold text-[#111518] dark:text-white">{t("statistics.no_1rm_data")}</p>
+            <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.complete_sets_with_weight")}</p>
           </div>
         </div>
       )}

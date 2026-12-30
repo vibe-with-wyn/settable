@@ -55,7 +55,7 @@ export function BottomNavigation() {
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="fixed inset-x-0 bottom-0 z-nav border-t border-black/[0.07] bg-[#F2F4F7]/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0B0D0F]/85 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-nav border-t border-black/[0.07] bg-[#F2F4F7]/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl dark:border-white/[0.08] dark:bg-black/90 md:hidden"
     >
       <div className="mx-auto flex h-16 max-w-lg items-center justify-around px-2">
         {tabs.map((tab) => {

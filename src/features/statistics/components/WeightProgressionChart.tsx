@@ -9,7 +9,6 @@ import { WeightProgressionPoint } from "@/shared/types/statistics.types";
 import { cn } from "@/shared/lib/utils";
 import { formatDate } from "@/shared/lib/date";
 
-
 interface WeightProgressionChartProps {
   data: WeightProgressionPoint[];
   width?: number;
@@ -18,56 +17,49 @@ interface WeightProgressionChartProps {
   className?: string;
 }
 
-export function WeightProgressionChart({ data, height = 300, unit = "kg", className }: WeightProgressionChartProps) {
+// Deterministic preview curve so SSR and client hydration always match cleanly.
+const EMPTY_CURVE = [
+  { formattedDate: "W1", weight: 40 },
+  { formattedDate: "W2", weight: 45 },
+  { formattedDate: "W3", weight: 45 },
+  { formattedDate: "W4", weight: 50 },
+  { formattedDate: "W5", weight: 52.5 },
+  { formattedDate: "W6", weight: 55 },
+  { formattedDate: "W7", weight: 57.5 },
+  { formattedDate: "W8", weight: 60 },
+];
+
+export function WeightProgressionChart({ data, height = 280, unit = "kg", className }: WeightProgressionChartProps) {
   const t = useI18n();
   const locale = useCurrentLocale();
   const { colors } = useChartTheme();
 
-  // Format date for display
-  const formatChartDate = (dateString: string) => {
-    return formatDate(dateString, locale, "MMM D");
-  };
+  const formatChartDate = (dateString: string) => formatDate(dateString, locale, "MMM D");
 
-  // Generate skeleton data for empty state
-  const generateSkeletonData = () => {
-    const now = new Date();
-    const skeletonData = [];
-    for (let i = 11; i >= 0; i--) {
-      const date = new Date(now);
-      date.setDate(date.getDate() - i * 7);
-      skeletonData.push({
-        date: date.toISOString(),
-        weight: 30 + Math.random() * 40, // Random weight between 30-70
-        formattedDate: formatChartDate(date.toISOString()),
-      });
-    }
-    return skeletonData;
-  };
-
-  // Use real data or skeleton data
   const hasData = data.length > 0;
   const chartData = hasData
     ? data.map((point) => ({
         ...point,
         formattedDate: formatChartDate(point.date),
       }))
-    : generateSkeletonData();
+    : EMPTY_CURVE;
 
-  // Custom tooltip
+  const latestWeight = hasData ? data[data.length - 1]?.weight : null;
+
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length && hasData) {
       return (
         <div
-          className="p-3 rounded-lg shadow-lg border"
+          className="rounded-xl border px-3 py-2 text-xs shadow-lg"
           style={{
             backgroundColor: colors.tooltipBackground,
             borderColor: colors.tooltipBorder,
             color: colors.text,
           }}
         >
-          <p className="font-medium">{label}</p>
-          <p className="text-blue-600">
-            {t("statistics.weight")}: {payload[0].value} {unit}
+          <p className="font-medium opacity-70">{label}</p>
+          <p className="mt-0.5 text-sm font-bold tabular-nums" style={{ color: colors.accent }}>
+            {payload[0].value} {unit}
           </p>
         </div>
       );
@@ -78,42 +70,39 @@ export function WeightProgressionChart({ data, height = 300, unit = "kg", classN
   return (
     <div
       aria-label={t("statistics.weight_progression_chart")}
-      className={cn("rounded-lg p-4 shadow-sm relative border border-gray-400 dark:border-gray-600", className)}
+      className={cn(
+        "relative rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none",
+        className,
+      )}
       role="img"
-      style={{ backgroundColor: colors.cardBackground }}
     >
-      <h3 className="mb-4 text-lg font-semibold" style={{ color: colors.text }}>
-        {t("statistics.weight_progression")}
-      </h3>
+      <div className="mb-4 flex items-baseline justify-between gap-2">
+        <h3 className="text-base font-bold text-[#111518] dark:text-white">{t("statistics.weight_progression")}</h3>
+        {latestWeight !== null && (
+          <span className="text-sm font-bold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">
+            {latestWeight} {unit}
+          </span>
+        )}
+      </div>
 
-      <div style={{ opacity: hasData ? 1 : 0.2 }}>
+      <div style={{ opacity: hasData ? 1 : 0.22 }}>
         <ResponsiveContainer height={height} width="100%">
-          <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-            <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" />
+          <LineChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+            <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
             <XAxis
-              axisLine={{ stroke: colors.border }}
+              axisLine={false}
               dataKey="formattedDate"
-              tick={{ fontSize: 12, fill: colors.textMuted }}
-              tickLine={{ stroke: colors.border }}
+              tick={{ fontSize: 11, fill: colors.textMuted }}
+              tickLine={false}
             />
-            <YAxis
-              axisLine={{ stroke: colors.border }}
-              label={{
-                value: `${t("statistics.weight")} (${unit})`,
-                angle: -90,
-                position: "insideLeft",
-                style: { textAnchor: "middle", fill: colors.text },
-              }}
-              tick={{ fontSize: 12, fill: colors.textMuted }}
-              tickLine={{ stroke: colors.border }}
-            />
+            <YAxis axisLine={false} tick={{ fontSize: 11, fill: colors.textMuted }} tickLine={false} width={38} />
             <Tooltip content={<CustomTooltip />} />
             <Line
-              activeDot={{ r: 6, fill: "#3B82F6" }}
+              activeDot={{ r: 6, fill: colors.accent }}
               dataKey="weight"
-              dot={{ fill: "#3B82F6", strokeWidth: 2, r: 4 }}
-              stroke="#3B82F6"
-              strokeWidth={2}
+              dot={{ fill: colors.accent, strokeWidth: 0, r: 3.5 }}
+              stroke={colors.accent}
+              strokeWidth={2.5}
               type="monotone"
             />
           </LineChart>
@@ -121,14 +110,10 @@ export function WeightProgressionChart({ data, height = 300, unit = "kg", classN
       </div>
 
       {!hasData && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <p className="text-lg font-semibold" style={{ color: colors.text }}>
-              {t("statistics.no_data_yet")}
-            </p>
-            <p className="mt-2 text-sm" style={{ color: colors.textSecondary }}>
-              {t("statistics.start_tracking")}
-            </p>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="rounded-2xl bg-white/85 px-5 py-3 text-center backdrop-blur-sm dark:bg-[#121417]/85">
+            <p className="text-sm font-semibold text-[#111518] dark:text-white">{t("statistics.no_data_yet")}</p>
+            <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.start_tracking")}</p>
           </div>
         </div>
       )}

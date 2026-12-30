@@ -23,8 +23,10 @@ const config: Config = {
       "2xl": "1472px",
     },
     fontFamily: {
-      sans: ["var(--font-sans)"],
-      "permanent-marker": ["var(--font-permanent-marker)"],
+      sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+      mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      "permanent-marker": ["var(--font-display)", "var(--font-sans)", "sans-serif"],
     },
     extend: {
       // App-level layers, lowest to highest. Use these for anything fixed, sticky or laid over

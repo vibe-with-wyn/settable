@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Barcode, Plus, Search, Sparkles, Trash2 } from "lucide-react";
+import { Barcode, ChevronLeft, ChevronRight, Plus, Search, Sparkles, Trash2 } from "lucide-react";
 
 import type { NormalizedFood } from "../lib/food-lookup";
 import { BarcodeScannerModal } from "./BarcodeScannerModal";
@@ -35,6 +35,23 @@ const MEAL_TABS: Array<{ key: MealTypeKey; label: string }> = [
 
 function todayKey(): string {
   return new Date().toISOString().slice(0, 10);
+}
+
+function shiftDateKey(isoDate: string, deltaDays: number): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, (m || 1) - 1, (d || 1) + deltaDays));
+  return dt.toISOString().slice(0, 10);
+}
+
+function formatFriendlyDate(isoDate: string): string {
+  const today = todayKey();
+  if (isoDate === today) return "Today";
+  if (isoDate === shiftDateKey(today, -1)) return "Yesterday";
+  if (isoDate === shiftDateKey(today, 1)) return "Tomorrow";
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(
+    new Date(Date.UTC(y, (m || 1) - 1, d || 1)),
+  );
 }
 
 export function NutritionDashboard() {
@@ -237,15 +254,36 @@ export function NutritionDashboard() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <input
-            aria-label="Log date"
-            className="min-h-[42px] rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-sm font-medium text-[#111518] tabular-nums dark:border-white/[0.08] dark:bg-[#15181C] dark:text-[#F3F5F7]"
-            onChange={(e) => setDate(e.target.value)}
-            type="date"
-            value={date}
-          />
+          {/* Custom Apple HIG Date Stepper (zero native <input type="date">) */}
+          <div className="inline-flex min-h-[42px] items-center gap-1 rounded-full border border-black/[0.08] bg-white p-1 dark:border-white/[0.09] dark:bg-[#121417]">
+            <button
+              aria-label="Previous day"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-[#5C6670] transition-colors hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-white"
+              onClick={() => setDate((prev) => shiftDateKey(prev, -1))}
+              type="button"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              aria-label="Jump to today"
+              className="min-w-[84px] rounded-full px-2.5 py-1 text-center text-xs font-semibold tabular-nums text-[#111518] transition-colors hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.06]"
+              onClick={() => setDate(todayKey())}
+              type="button"
+            >
+              {formatFriendlyDate(date)}
+            </button>
+            <button
+              aria-label="Next day"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-[#5C6670] transition-colors hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-white"
+              onClick={() => setDate((prev) => shiftDateKey(prev, 1))}
+              type="button"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+
           <button
-            className="flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#1B7A5E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:scale-[0.98] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
+            className="flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#1B7A5E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:scale-[0.98] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
             onClick={() => setScannerOpen(true)}
             type="button"
           >
@@ -255,11 +293,11 @@ export function NutritionDashboard() {
         </div>
       </div>
 
-      {/* Daily Macro Summary Card (Apple HIG Grouped Inset) */}
-      <section className="rounded-[22px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none">
+      {/* Daily Macro Summary Card (SmartGym OLED / Apple Health) */}
+      <section className="rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
         <div className="mb-4 flex items-baseline justify-between gap-2">
           <div>
-            <span className="text-3xl font-bold tabular-nums text-[#111518] dark:text-[#F3F5F7]">
+            <span className="font-display text-4xl font-bold tabular-nums text-[#111518] dark:text-white">
               {Math.round(totals.calories)}
             </span>
             <span className="ml-1.5 text-sm tabular-nums text-[#5C6670] dark:text-[#8E98A3]">

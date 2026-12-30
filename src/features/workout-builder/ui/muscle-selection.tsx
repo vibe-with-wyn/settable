@@ -1227,7 +1227,7 @@ export function MuscleSelection({ onToggleMuscle, selectedMuscles }: MuscleSelec
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4">
-      <div className="rounded-[24px] border border-black/[0.06] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none sm:px-8 sm:py-6">
+      <div className="rounded-[24px] border border-black/[0.06] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:px-8 sm:py-6">
         <p className="mb-4 text-center text-xs font-medium text-[#5C6670] dark:text-[#8E98A3] sm:text-sm">
           {t("workout_builder.selection.muscle_selection_description")}
         </p>
