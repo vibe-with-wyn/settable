@@ -12,6 +12,7 @@ import { ExerciseWithAttributes } from "../types/program.types";
 import { addExerciseToSession, getExercises } from "../actions/add-exercise.action";
 
 import { CreateSuggestedSetData, SUGGESTED_SET_TEMPLATES } from "@/features/programs/lib/suggested-sets-helpers";
+import { SimpleSelect } from "@/components/ui/simple-select";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -295,24 +296,25 @@ export function AddExerciseModal({ open, onOpenChange, sessionId, nextOrder }: A
                                 <label className="label">
                                   <span className="label-text text-xs">Type</span>
                                 </label>
-                                <select
-                                  className="select select-bordered select-sm"
-                                  onChange={(e) => {
-                                    const type = e.target.value;
+                                <SimpleSelect
+                                  aria-label="Type de série"
+                                  className="min-h-[36px] py-1.5 text-xs"
+                                  onValueChange={(type) => {
                                     if (type === WorkoutSetType.WEIGHT) {
                                       updateSet(index, "types", [WorkoutSetType.WEIGHT, WorkoutSetType.REPS]);
                                     } else {
                                       updateSet(index, "types", [type]);
                                     }
                                   }}
+                                  options={[
+                                    { value: WorkoutSetType.WEIGHT, label: "Poids + Reps" },
+                                    { value: WorkoutSetType.REPS, label: "Répétitions seules" },
+                                    { value: WorkoutSetType.TIME, label: "Temps" },
+                                    { value: WorkoutSetType.BODYWEIGHT, label: "Poids du corps" },
+                                  ]}
+                                  placeholder="Sélectionner"
                                   value={set.types?.[0] || ""}
-                                >
-                                  <option value="">Sélectionner</option>
-                                  <option value={WorkoutSetType.WEIGHT}>Poids + Reps</option>
-                                  <option value={WorkoutSetType.REPS}>Répétitions seules</option>
-                                  <option value={WorkoutSetType.TIME}>Temps</option>
-                                  <option value={WorkoutSetType.BODYWEIGHT}>Poids du corps</option>
-                                </select>
+                                />
                               </div>
                               
                               {/* Poids field - only show if WEIGHT type is selected */}
@@ -401,15 +403,17 @@ export function AddExerciseModal({ open, onOpenChange, sessionId, nextOrder }: A
                                   <label className="label">
                                     <span className="label-text text-xs">Unité</span>
                                   </label>
-                                  <select
-                                    className="select select-bordered select-sm"
-                                    onChange={(e) => updateSet(index, "units", [e.target.value])}
+                                  <SimpleSelect
+                                    aria-label="Unité"
+                                    className="min-h-[36px] py-1.5 text-xs"
+                                    onValueChange={(value) => updateSet(index, "units", [value])}
+                                    options={[
+                                      { value: WorkoutSetUnit.kg, label: "kg" },
+                                      { value: WorkoutSetUnit.lbs, label: "lbs" },
+                                    ]}
+                                    placeholder="Sélectionner"
                                     value={set.units?.[0] || ""}
-                                  >
-                                    <option value="">Sélectionner</option>
-                                    <option value={WorkoutSetUnit.kg}>kg</option>
-                                    <option value={WorkoutSetUnit.lbs}>lbs</option>
-                                  </select>
+                                  />
                                 </div>
                               )}
                             </div>

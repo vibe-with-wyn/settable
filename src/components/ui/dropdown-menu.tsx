@@ -45,7 +45,7 @@ const DropdownMenuSubContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.SubContent
     className={cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      "settable-scroll z-[1100] min-w-[10rem] overflow-hidden rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-white/[0.11] dark:bg-[#121417]/95 dark:text-[#F5F7F9]",
       className,
     )}
     ref={ref}
@@ -57,11 +57,11 @@ DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayNam
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 6, ...props }, ref) => (
+>(({ className, sideOffset = 8, ...props }, ref) => (
   <DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
       className={cn(
-        "z-50 min-w-[300px] space-y-1.5 overflow-y-auto rounded-b-lg bg-white p-1.5 text-gray-700 shadow-3xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border dark:border-white/10 dark:bg-black-dark dark:text-gray-500 dark:shadow-sm",
+        "settable-scroll z-[1100] max-h-[min(24rem,70dvh)] min-w-[220px] space-y-0.5 overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-white/[0.11] dark:bg-[#121417]/95 dark:text-[#F5F7F9]",
         className,
       )}
       ref={ref}
@@ -80,7 +80,7 @@ const DropdownMenuItem = React.forwardRef<
 >(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     className={cn(
-      "focus:bg-accent focus:text-accent-foreground relative cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-sm/none font-medium outline-none transition-colors hover:bg-gray-400 hover:text-black data-[disabled]:opacity-50 dark:hover:bg-gray-200/10 dark:hover:text-white",
+      "relative flex min-h-[38px] cursor-pointer select-none items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#111518] outline-none transition-colors duration-100 hover:bg-black/[0.04] focus:bg-black/[0.05] data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:text-[#F5F7F9] dark:hover:bg-white/[0.07] dark:focus:bg-white/[0.08]",
       inset && "pl-8",
       className,
     )}
@@ -149,7 +149,7 @@ const DropdownMenuSeparator = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.Separator className={cn("mx-3 h-px bg-gray-300 dark:bg-gray-700/50", className)} ref={ref} {...props} />
+  <DropdownMenuPrimitive.Separator className={cn("mx-2 my-1 h-px bg-black/[0.06] dark:bg-white/[0.08]", className)} ref={ref} {...props} />
 ));
 DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
 

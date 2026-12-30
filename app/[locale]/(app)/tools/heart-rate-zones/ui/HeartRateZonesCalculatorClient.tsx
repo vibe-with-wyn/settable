@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import "./styles.css";
 import { env } from "@/env";
+import { Slider } from "@/components/ui/slider";
 import { InArticle } from "@/components/ads";
 
 const simpleHeartRateSchema = z.object({
@@ -127,19 +128,18 @@ export function HeartRateZonesCalculatorClient({ defaultAge = 30, defaultResults
 
         {/* Age slider */}
         <div className="mb-4">
-          <div className="text-6xl font-bold text-blue-600 mb-4 text-center">{age}</div>
-          <input
-            className="w-full h-4 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-            max="120"
-            min="1"
-            onChange={(e) => setValue("age", parseInt(e.target.value))}
-            style={{
-              background: `linear-gradient(to right, #3B82F6 0%, #3B82F6 ${(age / 120) * 100}%, #E5E7EB ${(age / 120) * 100}%, #E5E7EB 100%)`,
+          <div className="mb-5 text-center font-display text-6xl font-bold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">{age}</div>
+          <Slider
+            aria-label={t("tools.heart-rate-zones.age")}
+            max={120}
+            min={1}
+            onValueChange={([next]) => {
+              if (typeof next === "number") setValue("age", next);
             }}
-            type="range"
-            value={age}
+            step={1}
+            value={[Math.min(120, Math.max(1, Number(age) || 30))]}
           />
-          <div className="flex justify-between text-sm text-gray-500 mt-2">
+          <div className="mt-2.5 flex justify-between text-xs font-medium tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
             <span>1</span>
             <span>120</span>
           </div>

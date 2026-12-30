@@ -14,7 +14,9 @@ const Slider = React.forwardRef<
   }
 >(({ className, showTooltip = false, tooltipContent, ...props }, ref) => {
   const [showTooltipState, setShowTooltipState] = React.useState(false);
-  const [internalValue, setInternalValue] = React.useState<number[]>((props.defaultValue as number[]) ?? (props.value as number[]) ?? [0]);
+  const [internalValue, setInternalValue] = React.useState<number[]>(
+    (props.defaultValue as number[]) ?? (props.value as number[]) ?? [0],
+  );
 
   React.useEffect(() => {
     if (props.value !== undefined) {
@@ -28,30 +30,24 @@ const Slider = React.forwardRef<
   };
 
   const handlePointerDown = () => {
-    if (showTooltip) {
-      setShowTooltipState(true);
-    }
+    if (showTooltip) setShowTooltipState(true);
   };
 
   const handlePointerUp = React.useCallback(() => {
-    if (showTooltip) {
-      setShowTooltipState(false);
-    }
+    if (showTooltip) setShowTooltipState(false);
   }, [showTooltip]);
 
   React.useEffect(() => {
     if (showTooltip) {
       document.addEventListener("pointerup", handlePointerUp);
-      return () => {
-        document.removeEventListener("pointerup", handlePointerUp);
-      };
+      return () => document.removeEventListener("pointerup", handlePointerUp);
     }
   }, [showTooltip, handlePointerUp]);
 
   const renderThumb = (value: number) => {
     const thumb = (
       <SliderPrimitive.Thumb
-        className="text-focus-visible:outline-ring/40 block h-5 w-5 cursor-ew-resize rounded-full border-2 border-primary bg-white transition-colors focus-visible:outline focus-visible:outline-[3px] data-[disabled]:cursor-not-allowed"
+        className="block h-5 w-5 cursor-ew-resize rounded-full border-2 border-[#1B7A5E] bg-white shadow-md transition-transform duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1B7A5E]/30 data-[disabled]:cursor-not-allowed dark:border-[#22A07B] dark:bg-[#121417] dark:focus-visible:ring-[#22A07B]/35"
         onPointerDown={handlePointerDown}
       />
     );
@@ -73,15 +69,15 @@ const Slider = React.forwardRef<
   return (
     <SliderPrimitive.Root
       className={cn(
-        "relative flex w-full touch-none select-none items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col data-[disabled]:opacity-50",
+        "relative flex w-full touch-none select-none items-center py-2 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col data-[disabled]:opacity-50",
         className,
       )}
       onValueChange={handleValueChange}
       ref={ref}
       {...props}
     >
-      <SliderPrimitive.Track className="relative grow overflow-hidden rounded-full bg-primary/20 data-[orientation=horizontal]:h-2 data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-2">
-        <SliderPrimitive.Range className="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
+      <SliderPrimitive.Track className="relative grow overflow-hidden rounded-full bg-black/[0.10] data-[orientation=horizontal]:h-2 data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-2 dark:bg-white/[0.12]">
+        <SliderPrimitive.Range className="absolute bg-[#1B7A5E] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full dark:bg-[#22A07B]" />
       </SliderPrimitive.Track>
       {internalValue?.map((value, index) => <React.Fragment key={index}>{renderThumb(value)}</React.Fragment>)}
     </SliderPrimitive.Root>

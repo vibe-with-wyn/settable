@@ -9,6 +9,7 @@ import { ProgramLevel, ExerciseAttributeValueEnum } from "@prisma/client";
 import { updateProgram } from "../actions/update-program.action";
 
 import { allEquipmentValues, getEquipmentTranslation } from "@/shared/lib/workout-session/equipments";
+import { SimpleSelect } from "@/components/ui/simple-select";
 import { Loader } from "@/components/ui/loader";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -365,33 +366,40 @@ export function EditProgramModal({ program, open, onOpenChange }: EditProgramMod
               <label className="label">
                 <span className="label-text">Niveau</span>
               </label>
-              <select
-                className="select select-bordered w-full"
+              <SimpleSelect
+                aria-label="Niveau"
                 disabled={isSaving}
-                onChange={(e) => setFormData({ ...formData, level: e.target.value as ProgramLevel })}
+                onValueChange={(value) => setFormData({ ...formData, level: value as ProgramLevel })}
+                options={[
+                  { value: "BEGINNER", label: "Débutant" },
+                  { value: "INTERMEDIATE", label: "Intermédiaire" },
+                  { value: "ADVANCED", label: "Avancé" },
+                  { value: "EXPERT", label: "Expert" },
+                ]}
                 value={formData.level}
-              >
-                <option value="BEGINNER">Débutant</option>
-                <option value="INTERMEDIATE">Intermédiaire</option>
-                <option value="ADVANCED">Avancé</option>
-              </select>
+              />
             </div>
             <div>
               <label className="label">
                 <span className="label-text">Type</span>
               </label>
-              <select
-                className="select select-bordered w-full"
+              <SimpleSelect
+                aria-label="Type"
                 disabled={isSaving}
-                onChange={(e) => setFormData({ ...formData, type: e.target.value as ExerciseAttributeValueEnum })}
+                onValueChange={(value) => setFormData({ ...formData, type: value as ExerciseAttributeValueEnum })}
+                options={[
+                  { value: "BODYWEIGHT", label: "Poids du corps" },
+                  { value: "DUMBBELL", label: "Haltères" },
+                  { value: "BARBELL", label: "Barre" },
+                  { value: "KETTLEBELLS", label: "Kettlebells" },
+                  { value: "BANDS", label: "Élastiques" },
+                  { value: "STRENGTH", label: "Musculation" },
+                  { value: "CARDIO", label: "Cardio" },
+                  { value: "STRETCHING", label: "Étirements" },
+                  { value: "CALISTHENIC", label: "Callisthénie" },
+                ]}
                 value={formData.type}
-              >
-                <option value="BODYWEIGHT">Poids du corps</option>
-                <option value="DUMBBELL">Haltères</option>
-                <option value="BARBELL">Barre</option>
-                <option value="KETTLEBELLS">Kettlebells</option>
-                <option value="RESISTANCE_BAND">Élastiques</option>
-              </select>
+              />
             </div>
           </div>
 

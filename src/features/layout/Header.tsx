@@ -68,16 +68,6 @@ export const Header = () => {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <WorkoutStreakHeader className="mr-0.5 hidden sm:flex" />
 
-            <button
-              aria-label="Import workout CSV"
-              className="hidden h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 text-xs font-semibold text-[#111518] transition-[background-color,border-color,color,transform] duration-150 hover:border-[#1B7A5E]/40 hover:text-[#1B7A5E] active:scale-[0.98] dark:border-white/[0.09] dark:bg-[#121417] dark:text-white dark:hover:border-[#22A07B]/50 dark:hover:text-[#22A07B] sm:inline-flex"
-              onClick={() => setImportOpen(true)}
-              type="button"
-            >
-              <UploadIcon className="h-3.5 w-3.5 text-[#1B7A5E] dark:text-[#22A07B]" />
-              Import CSV
-            </button>
-
             <div className="flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/80 p-0.5 dark:border-white/[0.08] dark:bg-[#121417]/80">
               <ReleaseNotesDialog />
               <ThemeToggle />

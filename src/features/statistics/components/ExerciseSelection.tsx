@@ -110,16 +110,17 @@ export const ExerciseSelection: React.FC<ExerciseSelectionProps> = ({ open, onOp
 
   const renderMuscleFilters = useCallback(
     () => (
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="flex flex-wrap gap-2">
         {MUSCLES.map((muscle) => (
           <button
-            className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
               selectedMuscle === muscle
-                ? "bg-blue-500 text-white"
-                : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
+                ? "bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#05130e]"
+                : "bg-[#F2F4F7] text-[#5C6670] hover:bg-black/[0.07] hover:text-[#111518] dark:bg-black dark:text-[#8E98A3] dark:hover:bg-white/[0.09] dark:hover:text-white"
             }`}
             key={muscle}
             onClick={() => handleMuscleSelect(muscle)}
+            type="button"
           >
             {muscle}
           </button>
@@ -169,26 +170,26 @@ export const ExerciseSelection: React.FC<ExerciseSelectionProps> = ({ open, onOp
   return (
     <>
       <Dialog onOpenChange={onOpenChange} open={open}>
-        <DialogContent className="max-w-2xl max-h-[80vh] p-0">
-          <DialogHeader className="p-6 pb-4">
+        <DialogContent className="flex max-h-[84dvh] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:p-0">
+          <DialogHeader className="shrink-0 border-b border-black/[0.06] px-6 py-5 pr-14 dark:border-white/[0.08] sm:px-7">
             <DialogTitle className="text-xl font-bold">Sélectionner un exercice</DialogTitle>
           </DialogHeader>
 
-          <div className="px-6 pb-4">
-            <div className="relative mb-6">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400" />
-              <Input
-                className="pl-10"
-                onChange={(e) => handleSearch(e.target.value)}
-                placeholder="Rechercher un exercice..."
-                value={searchQuery}
-              />
-            </div>
+          <div className="shrink-0 space-y-4 border-b border-black/[0.06] px-6 py-4 dark:border-white/[0.08] sm:px-7">
+            <Input
+              iconLeft={<Search className="h-4 w-4" />}
+              onChange={(e) => handleSearch(e.target.value)}
+              placeholder="Rechercher un exercice..."
+              type="search"
+              value={searchQuery}
+            />
 
             {renderMuscleFilters()}
           </div>
 
-          <ScrollArea className="max-h-96 px-6 pb-6">{renderContent()}</ScrollArea>
+          <ScrollArea className="min-h-0 flex-1" viewportClassName="max-h-[calc(84dvh-216px)] px-6 py-5 sm:px-7">
+            {renderContent()}
+          </ScrollArea>
         </DialogContent>
       </Dialog>
 
