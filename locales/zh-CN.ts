@@ -2,9 +2,9 @@ export default {
   leaderboard: {
     title: "排行榜",
     description: "锻炼冠军",
-    champion_badge: "🏆 冠军",
-    runner_up_badge: "🥈 亚军",
-    third_place_badge: "🥉 第三名",
+    champion_badge: "冠军",
+    runner_up_badge: "亚军",
+    third_place_badge: "第三名",
     second_place: "第二名",
     third_place: "第三名",
     workouts: "次锻炼",
@@ -51,7 +51,7 @@ export default {
     back_to_program: "返回程序",
     no_equipment: "没有设备",
     workout_programs_title: "锻炼程序 (+ 正在创建中)",
-    workout_programs_description: "选择您的挑战并变得更强大！💪",
+    workout_programs_description: "选择您的挑战并变得更强大！",
     no_programs_available: "没有可用的程序",
     no_programs_available_description: "程序将在不久后可用！",
     program_completed: "程序已完成",
@@ -90,18 +90,18 @@ export default {
     share_failed: "分享失败",
     important_info: "重要信息",
     donation_teaser:
-      "起初，我们依靠捐赠运营。但正如您所想，捐赠不足以支付开发和运营成本。因此，我们为您制作了一个套餐，这将帮助我们维持运营 — 并在此过程中解锁一些超能力。",
+      "起初，我们依靠捐赠运营。但正如您所想，捐赠不足以支付开发和运营成本。因此，我们为您制作了一个套餐，这将帮助我们维持运营: 并在此过程中解锁一些超能力。",
     new: "新",
     more_programs_coming_title: "更多课程即将推出！",
-    more_programs_coming_description: "我们正在努力创建新的课程。通过现在升级到高级版，您将自动获得所有课程。感谢您的支持。🚀",
+    more_programs_coming_description: "我们正在努力创建新的课程。通过现在升级到高级版，您将自动获得所有课程。感谢您的支持。",
     coming_strength: "力量 & 肌肉",
     coming_cardio: "有氧 HIIT",
     coming_yoga: "瑜伽 & 移动性",
     sessions_coming_soon: "课程即将推出！",
-    sessions_in_creation: "我们的团队正在努力为本周创建高质量的课程。请稍后再来！🚀",
+    sessions_in_creation: "我们的团队正在努力为本周创建高质量的课程。请稍后再来！",
     welcome_modal: {
       welcome_title: "欢迎来到 {programTitle}！",
-      subtitle: "准备挑战你的极限！💪",
+      subtitle: "准备挑战你的极限！",
       level_label: "级别",
       duration_label: "持续时间",
       frequency_label: "频率",
@@ -225,8 +225,8 @@ export default {
         price_label: "€7.90/月或€49/年",
         badge: "最受欢迎 • 给爱好者",
         description: "所有功能 + 早期访问",
-        footer_monthly: "加入热情的社区！🔥",
-        footer_yearly: "感谢您的年度支持！🙏",
+        footer_monthly: "加入热情的社区！",
+        footer_yearly: "感谢您的年度支持！",
         yearly_price_note: "/月",
         features: [
           "...所有免费计划",
@@ -376,7 +376,7 @@ export default {
 
     // Final CTA
     final_cta: {
-      motivation: "继续努力！💪",
+      motivation: "继续努力！",
       title: "准备好支持使命吗？",
       subtitle: "加入数千名相信开源训练自由的健身爱好者",
       values: [
@@ -395,13 +395,13 @@ export default {
       ],
       quote: {
         text: "我们相信健身工具应该对每个人都是可访问的。您的支持帮助我们继续创新，同时保持这一愿景。",
-        author: "— Settable 团队",
+        author: "Settable 团队",
       },
     },
 
     // Premium Active State
     premium_active: {
-      title: "高级活跃！💪",
+      title: "高级活跃！",
       supporting: "支持使命",
     },
 
@@ -415,7 +415,7 @@ export default {
       "起初，我们依靠捐赠运行。但正如您所想，捐赠不足以支付开发和运行成本。所以我们为您制作了一个包，将帮助我们保持灯光，并在路上解锁一些超级能力。",
     health_upgrade_text: "如果 Settable 帮助您提升健康，请考虑升级到高级：D ！",
     unlock_features_text: "解锁高级功能 & 支持开源健身。",
-    invest_yourself_quote: "不要在健身和书籍上吝啬 — 投资于自己！",
+    invest_yourself_quote: "不要在健身和书籍上吝啬: 投资于自己！",
     support_mission: "支持使命",
     best_value_badge: "最佳价值",
     annual_plan: "年度",
@@ -435,7 +435,7 @@ export default {
     no_pressure: "没有压力。您可以随时升级。",
     keep_pushing: "继续努力！huhu",
     still_unsure: "还不确定？没关系。Settable 将始终保持免费和开源。",
-    support_helps: "但如果你相信我们在构建的东西，并且你负担得起，你的支持将帮助 💚",
+    support_helps: "但如果你相信我们在构建的东西，并且你负担得起，你的支持将帮助",
     self_hosting: "自托管",
     community: "社区",
     mit_license: "MIT 许可证",
@@ -472,7 +472,7 @@ export default {
   email_sent: "邮件已发送",
   cant_send_email: "无法发送邮件",
   logout: "登出",
-  verify_email: "验证您的电子邮件。⚠️ 请检查您的垃圾邮件文件夹。",
+  verify_email: "验证您的电子邮件。 请检查您的垃圾邮件文件夹。",
   verify_email_subtitle: "请验证您的电子邮件以继续。",
   resend_email: "重新发送邮件",
   resend_email_countdown: "在 {seconds} 秒后重新发送邮件",
@@ -531,54 +531,54 @@ export default {
     release_notes: "更新日志",
     notes: {
       note_2026_12_10: {
-        title: "❄️ Settable 下雪啦！",
+        title: "Settable 下雪啦！",
         content:
-          "<li>1 月 6 日之前，应用换上<strong>圣诞装扮</strong>：雪花、圣诞帽和节日标志 🎄</li><li><strong>分享你的训练</strong>：训练结束后，点击“分享我的成就”即可生成适合社交媒体的图片</li><li><strong>支持小数重量</strong>：组中可记录 2.5 或 7.5 公斤</li><li><strong>界面更清爽</strong>：组数对齐，休息计时器固定在底部，训练生成器按钮始终触手可及</li><li>新工具：<a href='/tools/peptide-calculator' class='text-blue-500 hover:underline'>肽计算器</a></li><li><strong>统计更准确</strong>：公斤与磅自动换算，计时组纳入统计，修复周日的每周排行榜</li>",
+          "<li>1 月 6 日之前，应用换上<strong>圣诞装扮</strong>：雪花、圣诞帽和节日标志</li><li><strong>分享你的训练</strong>：训练结束后，点击“分享我的成就”即可生成适合社交媒体的图片</li><li><strong>支持小数重量</strong>：组中可记录 2.5 或 7.5 公斤</li><li><strong>界面更清爽</strong>：组数对齐，休息计时器固定在底部，训练生成器按钮始终触手可及</li><li>新工具：<a href='/tools/peptide-calculator' class='text-blue-500 hover:underline'>肽计算器</a></li><li><strong>统计更准确</strong>：公斤与磅自动换算，计时组纳入统计，修复周日的每周排行榜</li>",
       },
       note_2026_03_23: {
-        title: "🚀 赞助商、广告和Next.js 16！",
+        title: "赞助商、广告和Next.js 16！",
         content:
           "<li>全新<strong>赞助商系统</strong>：在侧边栏和移动端轮播中发现我们的合作伙伴</li><li>训练前观看短视频广告<strong>免费支持项目</strong>：或升级Premium跳过广告</li><li>迁移到<strong>Next.js 16</strong>，加载更快，性能更强</li><li>移动端新增<strong>可滑动轮播</strong>浏览赞助商</li><li>改进训练对话框的<strong>浅色模式</strong>支持</li>",
       },
       note_2025_10_29: {
-        title: "🍑 新的臀部训练计划发布！",
+        title: "新的臀部训练计划发布！",
         content:
-          "<li>全新的<a href='/programs/booty-pump' class='text-blue-500 hover:underline'>臀部训练计划</a>现已推出！</li><li>通过专门的训练来锻炼和强化您的臀部肌肉</li><li>专为获得最佳效果和肌肉增长而设计</li><li>立即加入计划！💪</li>",
+          "<li>全新的<a href='/programs/booty-pump' class='text-blue-500 hover:underline'>臀部训练计划</a>现已推出！</li><li>通过专门的训练来锻炼和强化您的臀部肌肉</li><li>专为获得最佳效果和肌肉增长而设计</li><li>立即加入计划！</li>",
       },
       note_2025_08_18: {
-        title: "🏆 新排行榜功能！",
+        title: "新排行榜功能！",
         content:
-          "<li>新的<strong>排行榜</strong>功能，与其他训练冠军竞争</li><li>按<strong>历史总榜、月榜和周榜</strong>查看排名</li><li>跟踪您在顶级表现者中的位置</li><li>激励自己攀登排行榜！🚀</li>",
+          "<li>新的<strong>排行榜</strong>功能，与其他训练冠军竞争</li><li>按<strong>历史总榜、月榜和周榜</strong>查看排名</li><li>跟踪您在顶级表现者中的位置</li><li>激励自己攀登排行榜！</li>",
       },
       note_2025_07_09: {
-        title: "🎯 运动选择、收藏和新工具",
+        title: "运动选择、收藏和新工具",
         content:
-          "<li>新的<strong>运动选择</strong>功能在创建训练时（第3步）</li><li><strong>收藏运动</strong>系统，标记您喜欢的动作</li><li>新的<em>健身工具</em>：BMI计算器和心率区间</li><li>改进的程序卡片</li><li>新的贡献者加入项目！🚀</li>",
+          "<li>新的<strong>运动选择</strong>功能在创建训练时（第3步）</li><li><strong>收藏运动</strong>系统，标记您喜欢的动作</li><li>新的<em>健身工具</em>：BMI计算器和心率区间</li><li>改进的程序卡片</li><li>新的贡献者加入项目！</li>",
       },
       note_2025_07_02: {
-        title: "🛠️ 自托管、俄语和新工具",
-        content: "改进了<strong>自托管</strong>功能，添加了<strong>俄语</strong>支持，并引入了新的<em>健身工具</em>，包括卡路里计算器。🚀",
+        title: "自托管、俄语和新工具",
+        content: "改进了<strong>自托管</strong>功能，添加了<strong>俄语</strong>支持，并引入了新的<em>健身工具</em>，包括卡路里计算器。",
       },
       note_2025_06_23: {
         title: "🇵🇹 葡萄牙语支持和捐赠横幅",
         content:
-          "应用现已支持<strong>葡萄牙语</strong>！我们还添加了<em>捐赠横幅</em>以帮助通过<a href='https://github.com/sponsors/snouzy' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>GitHub Sponsors</a>或<a href='https://ko-fi.com/Settable' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Ko-fi</a>支持项目的持续成本。🙏",
+          "应用现已支持<strong>葡萄牙语</strong>！我们还添加了<em>捐赠横幅</em>以帮助通过<a href='https://github.com/sponsors/snouzy' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>GitHub Sponsors</a>或<a href='https://ko-fi.com/Settable' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Ko-fi</a>支持项目的持续成本。",
       },
       note_2025_06_22: {
-        title: "🌍 新语言支持和性能提升！",
-        content: "应用现已支持中文和俄语！我们还改进了拖放功能的性能，提供更流畅的体验。⚡",
+        title: "新语言支持和性能提升！",
+        content: "应用现已支持中文和俄语！我们还改进了拖放功能的性能，提供更流畅的体验。",
       },
       note_2025_06_19: {
-        title: "📱 现已作为 PWA 提供！",
-        content: "Settable v1.2 现在是一个渐进式网络应用！将其安装在您的手机上，即可享受原生应用体验和离线访问。🚀",
+        title: "现已作为 PWA 提供！",
+        content: "Settable v1.2 现在是一个渐进式网络应用！将其安装在您的手机上，即可享受原生应用体验和离线访问。",
       },
       note_2025_06_18: {
         title:
-          "🚀 在 <a href='https://news.ycombinator.com/item?id=44309320' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Hacker News</a> 上排名第一！",
-        content: "Settable 在 Hacker News 上登顶！感谢大家的大力支持，欢迎所有新用户！💪",
+          " 在 <a href='https://news.ycombinator.com/item?id=44309320' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Hacker News</a> 上排名第一！",
+        content: "Settable 在 Hacker News 上登顶！感谢大家的大力支持，欢迎所有新用户！",
       },
       note_2025_06_01: {
-        title: "🎉 新功能：版本说明对话框",
+        title: "新功能：版本说明对话框",
         content: "您现在可以直接从标题栏查看新增功能！敬请期待更多更新。",
       },
       note_2025_05_20: {
@@ -598,7 +598,7 @@ export default {
   donation_modal: {
     support_via: "支持方式...",
     title: "支持项目",
-    congrats: "恭喜完成锻炼！🎉",
+    congrats: "恭喜完成锻炼！",
     subtitle: "这个应用免费帮助您，但对我来说有真正的成本...",
     costs_title: "成本现实",
     costs_description: "目前，捐赠甚至无法覆盖基本成本：服务器、身份验证、基础设施、数据库等。",
@@ -609,7 +609,7 @@ export default {
     impact_title: "您的影响",
     impact_3_euros: "• 即使 €3 也能覆盖 1 周的服务器费用",
     impact_support: "• 您的支持让应用对所有人保持免费",
-    impact_footer: "每一笔捐赠，即使很小，都会产生真正的影响！🙏",
+    impact_footer: "每一笔捐赠，即使很小，都会产生真正的影响！",
     later_button: "稍后",
     support_button: "支持项目",
     watch_ad: "观看广告来支持我们",
@@ -757,7 +757,7 @@ export default {
     },
     session: {
       back_to_workout: "返回锻炼",
-      congrats: "恭喜，锻炼完成！🎉",
+      congrats: "恭喜，锻炼完成！",
       congrats_subtitle: "您做到了！",
       see_instructions: "查看说明",
       finish_set: "完成组",
@@ -803,8 +803,8 @@ export default {
       share_card_title: "训练完成！",
       share_card_subtitle: "恭喜你完成 {date} 的训练！",
       share_card_exercises_label: "个已完成动作",
-      share_card_motivation: "继续加油！💪",
-      share_card_footer: "Settable — 免费开源",
+      share_card_motivation: "继续加油！",
+      share_card_footer: "Settable: 免费开源",
       delete: "删除",
     },
     attribute_value: {
@@ -913,7 +913,7 @@ export default {
     next: "下一步",
     choose_image: "选择图片",
     soon: "即将推出",
-    coming_soon_with_emoji: "即将推出 🤫",
+    coming_soon_with_emoji: "即将推出",
     no_image: "无图片",
     description: "描述",
     price: "价格",
@@ -1154,7 +1154,7 @@ export default {
         warm_up: {
           name: "热身区间",
           intensity: "50-60%",
-          benefits: "🧘 理想热身",
+          benefits: "理想热身",
           example: "轻松散步",
           duration: "5-10 分钟",
           description: "非常轻松的强度，适合热身和恢复",
@@ -1162,7 +1162,7 @@ export default {
         fat_burn: {
           name: "燃脂区间",
           intensity: "60-70%",
-          benefits: "🔥 燃烧脂肪",
+          benefits: "燃烧脂肪",
           example: "轻度慢跑",
           duration: "20-40 分钟",
           description: "轻度强度，舒适节奏适合较长训练",
@@ -1170,7 +1170,7 @@ export default {
         aerobic: {
           name: "有氧区间",
           intensity: "70-80%",
-          benefits: "💪 提升耐力",
+          benefits: "提升耐力",
           example: "中等强度跑步",
           duration: "10-40 分钟",
           description: "中等强度，可长时间维持",
@@ -1178,7 +1178,7 @@ export default {
         anaerobic: {
           name: "无氧区间",
           intensity: "80-90%",
-          benefits: "⚡ 提高速度",
+          benefits: "提高速度",
           example: "短距离冲刺",
           duration: "2-10 分钟",
           description: "高强度，但仅可维持短时间",
@@ -1186,7 +1186,7 @@ export default {
         vo2_max: {
           name: "VO2 Max 区间",
           intensity: "90-100%",
-          benefits: "🏆 极限表现",
+          benefits: "极限表现",
           example: "高强度冲刺",
           duration: "30 秒 - 2 分钟",
           description: "最大强度，仅可维持极短时间",
@@ -1380,7 +1380,7 @@ export default {
           title: "区间4-5",
           description: "20-30分钟",
         },
-        tips: "💡 根据您的水平和目标调整此计划！",
+        tips: "根据您的水平和目标调整此计划！",
         cta: "⬆️ 立即计算我的区间",
       },
       seo_faq_title: "关于心率区间的常见问题",
@@ -1434,7 +1434,7 @@ export default {
       step_2_title: "你的西林瓶里有多少多肽？",
       step_2_hint: "标签上标注的粉末量",
       step_3_title: "你往瓶里加了多少抑菌水？",
-      step_3_hint: "抑菌水 — 溶解粉末的无菌水",
+      step_3_hint: "抑菌水: 溶解粉末的无菌水",
       step_4_title: "你想注射多少剂量？",
       step_4_hint: "每次注射",
       step_4_reverse_title: "你想抽取多少单位？",
@@ -1446,7 +1446,7 @@ export default {
       mode_forward: "剂量 → 单位",
       mode_reverse: "单位 → 剂量",
       overflow: "{units} 单位超过了 {syringe} 注射器（{capacity} 单位）。请换更大的注射器，或多加一些水稀释。",
-      disclaimer_summary: "仅为换算工具 — 请阅读免责声明",
+      disclaimer_summary: "仅为换算工具: 请阅读免责声明",
       vial_summary: "{conc} mg/mL · {doses} 次剂量",
       recap: {
         mix: "{mg} mg + {ml} mL",
@@ -1928,7 +1928,7 @@ export default {
     rating: "4.8/5 评分",
     no_ads: "无广告",
     cancel_anytime: "随时取消",
-    preview_notice: "这只是预览！👀",
+    preview_notice: "这只是预览！",
     preview_description: "解锁完整访问权限，获得详细分析、进度跟踪和个性化见解。",
     get_premium_access: "获得高级访问权限",
 
@@ -1994,17 +1994,17 @@ export default {
     device_split_label: "设备分布",
     from_last_month: "环比上月",
     audience_quality: "谁看到您的品牌",
-    audience_insight: "69.7%男性，18-44岁为主导——这正是购买健身、营养和性能产品的目标受众。",
+    audience_insight: "69.7%男性，18-44岁为主导, , 这正是购买健身、营养和性能产品的目标受众。",
     top_countries: "主要国家",
     more_countries: "更多",
-    similarweb_placeholder: "按国家的流量占比 — SimilarWeb",
+    similarweb_placeholder: "按国家的流量占比: SimilarWeb",
     pricing_starting_at: "起步价",
     month: "月",
     feature_logo_link: "您的Logo和链接展示在每个页面",
     feature_visitors: "304,133名独立访客看到您的品牌",
-    feature_targeted: "70%男性，18-44岁——高意向健身购买者",
+    feature_targeted: "70%男性，18-44岁, , 高意向健身购买者",
     feature_premium_placement: "高级位置：侧边栏+文章内嵌横幅",
-    feature_dofollow: "来自高权重域名的Dofollow反向链接 — 提升您的SEO",
+    feature_dofollow: "来自高权重域名的Dofollow反向链接: 提升您的SEO",
     cta_book: "立即预留名额",
     cta_subtext: "随时可取消。支付后24小时内上线。",
     onboarding_title: "赞助商注册",

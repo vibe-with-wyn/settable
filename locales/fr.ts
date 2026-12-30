@@ -2,9 +2,9 @@ export default {
   leaderboard: {
     title: "Classification",
     description: "Champions des entraînements",
-    champion_badge: "🏆 Champion",
-    runner_up_badge: "🥈 Finaliste",
-    third_place_badge: "🥉 Troisième place",
+    champion_badge: "Champion",
+    runner_up_badge: "Finaliste",
+    third_place_badge: "Troisième place",
     second_place: "2ème place",
     third_place: "3ème place",
     workouts: "séances",
@@ -52,7 +52,7 @@ export default {
     no_equipment: "Aucun équipement",
     workout_programs_title: "Programmes d'entraînement",
     workout_programs: "Programmes d'entraînement",
-    workout_programs_description: "Choisissez votre défi et devenez plus fort ! 💪",
+    workout_programs_description: "Choisissez votre défi et devenez plus fort !",
     no_programs_available: "Aucun programme disponible",
     no_programs_available_description: "Les programmes seront bientôt disponibles !",
     completed: "Terminé",
@@ -96,15 +96,15 @@ export default {
     new: "NOUVEAU",
     more_programs_coming_title: "Encore plus de programmes en préparation !",
     more_programs_coming_description:
-      "On bosse dur pour créer de nouveaux programmes. En passant premium maintenant, tu les auras tous automatiquement. Merci pour ton soutien. 🚀",
+      "On bosse dur pour créer de nouveaux programmes. En passant premium maintenant, tu les auras tous automatiquement. Merci pour ton soutien.",
     coming_strength: "Force & Muscle",
     coming_cardio: "Cardio HIIT",
     coming_yoga: "Yoga & Mobilité",
     sessions_coming_soon: "Séances bientôt disponibles !",
-    sessions_in_creation: "Notre équipe est en train de créer des séances de qualité pour cette semaine. Reviens très bientôt ! 🚀",
+    sessions_in_creation: "Notre équipe est en train de créer des séances de qualité pour cette semaine. Reviens très bientôt !",
     welcome_modal: {
       welcome_title: "Bienvenue dans {programTitle} !",
-      subtitle: "Prépare-toi à repousser tes limites ! 💪",
+      subtitle: "Prépare-toi à repousser tes limites !",
       level_label: "Niveau",
       duration_label: "Durée",
       frequency_label: "Fréquence",
@@ -199,8 +199,8 @@ export default {
         price_label: "7,90€/mois ou 49€/an",
         badge: "PLUS POPULAIRE • Pour les passionnés",
         description: "Toutes les fonctions + accès anticipé",
-        footer_monthly: "Rejoignez la communauté passionnée ! 🔥",
-        footer_yearly: "Merci pour le soutien annuel ! 🙏",
+        footer_monthly: "Rejoignez la communauté passionnée !",
+        footer_yearly: "Merci pour le soutien annuel !",
         yearly_price_note: "/mois",
         features: [
           "...tout du plan Gratuit",
@@ -350,7 +350,7 @@ export default {
 
     // Final CTA
     final_cta: {
-      motivation: "Continue à pousser ! 💪",
+      motivation: "Continue à pousser !",
       title: "Prêt à soutenir la mission ?",
       subtitle: "Rejoignez des milliers de passionnés de fitness qui croient en la liberté d'entraînement open-source",
       values: [
@@ -369,14 +369,14 @@ export default {
       ],
       quote: {
         text: "Nous croyons que les outils fitness doivent être accessibles à tous. Votre soutien nous aide à maintenir cette vision tout en continuant à innover.",
-        author: "— L'équipe Settable",
+        author: "L'équipe Settable",
       },
     },
 
     // Premium Active State
     premium_active: {
-      title: "Premium Actif ! 💪",
-      supporting: "Mission soutenue 💚",
+      title: "Premium Actif !",
+      supporting: "Mission soutenue",
     },
 
     // Legacy translations (keeping for compatibility)
@@ -389,7 +389,7 @@ export default {
       "Au début, nous fonctionnions grâce aux dons. Mais comme vous pouvez l'imaginer, les dons n'étaient pas suffisants pour couvrir les coûts de développement et de fonctionnement. Nous avons donc créé un package qui nous aidera à garder les lumières allumées et à débloquer quelques super-pouvoirs en cours de route.",
     health_upgrade_text: "Si Settable vous aide à améliorer votre santé, pensez à passer Premium :D !",
     unlock_features_text: "Débloquez des fonctionnalités avancées et soutenez le fitness open-source.",
-    invest_yourself_quote: "Ne lésinez jamais sur le fitness et les livres — investissez en vous-même !",
+    invest_yourself_quote: "Ne lésinez jamais sur le fitness et les livres: investissez en vous-même !",
     support_mission: "Soutenir la mission",
     best_value_badge: "MEILLEURE VALEUR",
     annual_plan: "Annuel",
@@ -409,7 +409,7 @@ export default {
     no_pressure: "Aucune pression. Vous pouvez passer à Premium à tout moment.",
     keep_pushing: "continue à pousser ! huhu",
     still_unsure: "Toujours pas sûr ? Pas de souci. Settable restera toujours gratuit et open-source.",
-    support_helps: "Mais si vous croyez en ce que nous construisons et que vous pouvez vous le permettre, votre soutien aidera 💚",
+    support_helps: "Mais si vous croyez en ce que nous construisons et que vous pouvez vous le permettre, votre soutien aidera",
     self_hosting: "Auto-hébergement",
     community: "Communauté",
     mit_license: "Licence MIT",
@@ -613,7 +613,7 @@ export default {
         warm_up: {
           name: "Zone d'Échauffement",
           intensity: "50-60%",
-          benefits: "🧘 Échauffement parfait",
+          benefits: "Échauffement parfait",
           example: "Marche tranquille",
           duration: "5-10 minutes",
           description: "Intensité très légère pour l'échauffement et la récupération",
@@ -621,7 +621,7 @@ export default {
         fat_burn: {
           name: "Zone de Combustion des Graisses",
           intensity: "60-70%",
-          benefits: "🔥 Brûle les graisses",
+          benefits: "Brûle les graisses",
           example: "Jogging léger",
           duration: "20-40 minutes",
           description: "Intensité légère, rythme confortable pour des entraînements plus longs",
@@ -629,7 +629,7 @@ export default {
         aerobic: {
           name: "Zone Aérobie",
           intensity: "70-80%",
-          benefits: "💪 Améliore l'endurance",
+          benefits: "Améliore l'endurance",
           example: "Course modérée",
           duration: "10-40 minutes",
           description: "Intensité modérée, soutenable pendant des périodes prolongées",
@@ -637,7 +637,7 @@ export default {
         anaerobic: {
           name: "Zone Anaérobie",
           intensity: "80-90%",
-          benefits: "⚡ Augmente la vitesse",
+          benefits: "Augmente la vitesse",
           example: "Sprint court",
           duration: "2-10 minutes",
           description: "Intensité difficile, stimulante mais soutenable pour de courtes périodes",
@@ -645,7 +645,7 @@ export default {
         vo2_max: {
           name: "Zone VO2 Max",
           intensity: "90-100%",
-          benefits: "🏆 Performance max",
+          benefits: "Performance max",
           example: "Sprint intense",
           duration: "30 secondes - 2 minutes",
           description: "Intensité maximale, soutenable uniquement pour de très courtes périodes",
@@ -850,7 +850,7 @@ export default {
           title: "Zone 4-5",
           description: "20-30 min",
         },
-        tips: "💡 Adaptez ce plan selon votre niveau et vos objectifs !",
+        tips: "Adaptez ce plan selon votre niveau et vos objectifs !",
         cta: "⬆️ Calculer mes zones maintenant",
       },
       seo_faq_title: "Questions Fréquentes sur les Zones de Fréquence Cardiaque",
@@ -912,7 +912,7 @@ export default {
       step_2_title: "Combien de peptide dans ton flacon ?",
       step_2_hint: "la quantité de poudre inscrite sur l'étiquette",
       step_3_title: "Combien d'eau bac as-tu mise dans le flacon ?",
-      step_3_hint: "l'eau bactériostatique — l'eau stérile qui dissout la poudre",
+      step_3_hint: "l'eau bactériostatique: l'eau stérile qui dissout la poudre",
       step_4_title: "Quelle dose veux-tu t'injecter ?",
       step_4_hint: "par injection",
       step_4_reverse_title: "Combien d'unités veux-tu prélever ?",
@@ -925,7 +925,7 @@ export default {
       mode_reverse: "Unités → dose",
       overflow:
         "{units} unités dépassent la seringue {syringe} ({capacity} u). Prenez une seringue plus grande, ou diluez avec plus d'eau.",
-      disclaimer_summary: "Outil de conversion uniquement — lire l'avertissement",
+      disclaimer_summary: "Outil de conversion uniquement: lire l'avertissement",
       vial_summary: "{conc} mg/mL · {doses} doses",
       recap: {
         mix: "{mg} mg + {ml} mL",
@@ -1416,7 +1416,7 @@ export default {
   email_sent: "Email envoyé",
   cant_send_email: "Impossible d'envoyer l'email",
   logout: "Déconnexion",
-  verify_email: "Vérifier votre email. ⚠️ Pensez à vérifier votre dossier SPAM.",
+  verify_email: "Vérifier votre email.  Pensez à vérifier votre dossier SPAM.",
   verify_email_subtitle: "Veuillez vérifier votre email pour continuer.",
   resend_email: "Renvoyer l'email",
   resend_email_countdown: "Renvoyer l'email dans {seconds} secondes",
@@ -1475,34 +1475,34 @@ export default {
     release_notes: "Notes",
     notes: {
       note_2026_12_10: {
-        title: "❄️ Il neige sur Settable !",
+        title: "Il neige sur Settable !",
         content:
-          "<li>Jusqu'au 6 janvier, l'app passe en <strong>mode Noël</strong> : flocons, bonnet et logo de fête 🎄</li><li><strong>Partage ta séance</strong> : à la fin d'un entraînement, « Partager mon succès » crée une image prête pour les réseaux</li><li><strong>Poids décimaux</strong> : saisis 2,5 ou 7,5 kg dans tes séries</li><li><strong>Interface plus nette</strong> : séries alignées, minuteur de repos ancré en bas, boutons du créateur toujours à portée</li><li>Nouvel outil : le <a href='/tools/peptide-calculator' class='text-blue-500 hover:underline'>calculateur de peptides</a></li><li><strong>Statistiques plus justes</strong> : kg et lbs convertis, séries en durée comptées, classement de la semaine corrigé le dimanche</li>",
+          "<li>Jusqu'au 6 janvier, l'app passe en <strong>mode Noël</strong> : flocons, bonnet et logo de fête</li><li><strong>Partage ta séance</strong> : à la fin d'un entraînement, « Partager mon succès » crée une image prête pour les réseaux</li><li><strong>Poids décimaux</strong> : saisis 2,5 ou 7,5 kg dans tes séries</li><li><strong>Interface plus nette</strong> : séries alignées, minuteur de repos ancré en bas, boutons du créateur toujours à portée</li><li>Nouvel outil : le <a href='/tools/peptide-calculator' class='text-blue-500 hover:underline'>calculateur de peptides</a></li><li><strong>Statistiques plus justes</strong> : kg et lbs convertis, séries en durée comptées, classement de la semaine corrigé le dimanche</li>",
       },
       note_2026_03_23: {
-        title: "🚀 Sponsors, Pubs & Next.js 16 !",
+        title: "Sponsors, Pubs & Next.js 16 !",
         content:
           "<li>Nouveau <strong>système de sponsors</strong> : découvre nos partenaires dans la sidebar et le carousel mobile</li><li>Regarde une courte pub avant ta séance pour <strong>soutenir le projet gratuitement</strong> : ou passe Premium pour sauter</li><li>Migration vers <strong>Next.js 16</strong> pour un chargement plus rapide et de meilleures performances</li><li>Nouveau <strong>carousel swipeable</strong> sur mobile pour parcourir les sponsors</li><li>Meilleur support du <strong>mode clair</strong> sur les dialogues de workout</li>",
       },
       note_2025_10_29: {
-        title: "🍑 Nouveau Programme Booty Disponible !",
+        title: "Nouveau Programme Booty Disponible !",
         content:
-          "<li>Un tout nouveau <a href='/programs/booty-pump' class='text-blue-500 hover:underline'>programme Booty</a> est maintenant disponible !</li><li>Ciblez et renforcez vos fessiers avec des entraînements spécialisés</li><li>Conçu pour des résultats maximaux et une croissance musculaire</li><li>Rejoignez le programme dès aujourd'hui ! 💪</li>",
+          "<li>Un tout nouveau <a href='/programs/booty-pump' class='text-blue-500 hover:underline'>programme Booty</a> est maintenant disponible !</li><li>Ciblez et renforcez vos fessiers avec des entraînements spécialisés</li><li>Conçu pour des résultats maximaux et une croissance musculaire</li><li>Rejoignez le programme dès aujourd'hui !</li>",
       },
       note_2025_08_18: {
-        title: "🏆 Nouvelle Fonctionnalité Classement !",
+        title: "Nouvelle Fonctionnalité Classement !",
         content:
-          "<li>Nouveau <strong>classement</strong> pour concourir avec les autres champions d'entraînement</li><li>Voir les classements par périodes <strong>tous temps, mensuel et hebdomadaire</strong></li><li>Suivez votre position parmi les meilleurs performers</li><li>Motivez-vous pour gravir le classement ! 🚀</li>",
+          "<li>Nouveau <strong>classement</strong> pour concourir avec les autres champions d'entraînement</li><li>Voir les classements par périodes <strong>tous temps, mensuel et hebdomadaire</strong></li><li>Suivez votre position parmi les meilleurs performers</li><li>Motivez-vous pour gravir le classement !</li>",
       },
       note_2025_07_09: {
-        title: "🎯 Sélection d'exercices, Favoris & Nouveaux Outils",
+        title: "Sélection d'exercices, Favoris & Nouveaux Outils",
         content:
-          "<li>Nouvelle <strong>sélection d'exercices</strong> lors de la création d'entraînements (étape 3)</li><li>Système d'<strong>exercices favoris</strong> pour marquer vos mouvements préférés</li><li>Nouveaux <em>outils fitness</em> : calculateur d'IMC et zones de fréquence cardiaque</li><li>Cartes de programmes améliorées</li><li>Nouveaux contributeurs rejoignent le projet ! 🚀</li>",
+          "<li>Nouvelle <strong>sélection d'exercices</strong> lors de la création d'entraînements (étape 3)</li><li>Système d'<strong>exercices favoris</strong> pour marquer vos mouvements préférés</li><li>Nouveaux <em>outils fitness</em> : calculateur d'IMC et zones de fréquence cardiaque</li><li>Cartes de programmes améliorées</li><li>Nouveaux contributeurs rejoignent le projet !</li>",
       },
       note_2025_07_02: {
-        title: "🛠️ Auto-hébergement, Russe & Nouveaux Outils",
+        title: "Auto-hébergement, Russe & Nouveaux Outils",
         content:
-          "Amélioration de l'<strong>auto-hébergement</strong>, ajout du support <strong>russe</strong>, et introduction de nouveaux <em>outils fitness</em> dont un calculateur de calories. 🚀",
+          "Amélioration de l'<strong>auto-hébergement</strong>, ajout du support <strong>russe</strong>, et introduction de nouveaux <em>outils fitness</em> dont un calculateur de calories.",
       },
       note_2025_06_23: {
         title: "🇵🇹 Support Portugais & Bannière de Don",
@@ -1510,23 +1510,23 @@ export default {
           "L'app supporte maintenant le <strong>portugais</strong> ! Nous avons aussi ajouté une <em>bannière de don</em> pour aider à supporter les coûts du projet via <a href='https://github.com/sponsors/snouzy' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>GitHub Sponsors</a> ou <a href='https://ko-fi.com/Settable' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Ko-fi</a>.",
       },
       note_2025_06_22: {
-        title: "🌍 Nouvelles langues & amélioration des performances !",
+        title: "Nouvelles langues & amélioration des performances !",
         content:
-          "L'application est maintenant disponible en chinois et en russe ! Nous avons aussi amélioré les performances du glisser-déposer pour une expérience plus fluide. ⚡",
+          "L'application est maintenant disponible en chinois et en russe ! Nous avons aussi amélioré les performances du glisser-déposer pour une expérience plus fluide.",
       },
       note_2025_06_19: {
-        title: "📱 Maintenant disponible en PWA !",
+        title: "Maintenant disponible en PWA !",
         content:
           "Settable v1.2 est maintenant une Progressive Web App ! Installez-la sur votre téléphone pour une expérience d'application native avec accès hors ligne.",
       },
       note_2025_06_18: {
         title:
-          "🚀 Numéro #1 sur <a href='https://news.ycombinator.com/item?id=44309320' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Hacker News</a> !",
+          " Numéro #1 sur <a href='https://news.ycombinator.com/item?id=44309320' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Hacker News</a> !",
         content:
-          "Settable a atteint le <strong>top spot</strong> sur Hacker News ! Merci à tous pour le support incroyable — bienvenue à tous les nouveaux utilisateurs ! 💪",
+          "Settable a atteint le <strong>top spot</strong> sur Hacker News ! Merci à tous pour le support incroyable: bienvenue à tous les nouveaux utilisateurs !",
       },
       note_2025_06_01: {
-        title: "🎉 Nouveau : Dialogue des notes de version",
+        title: "Nouveau : Dialogue des notes de version",
         content: "Vous pouvez maintenant voir les nouveautés directement depuis l'en-tête ! Restez à l'écoute pour plus de mises à jour.",
       },
       note_2025_05_20: {
@@ -1546,7 +1546,7 @@ export default {
   donation_modal: {
     support_via: "Soutenir via...",
     title: "Soutenez le projet",
-    congrats: "Félicitations pour la séance ! 🎉",
+    congrats: "Félicitations pour la séance !",
     subtitle: "Cette app vous aide gratuitement, mais elle a un coût réel pour moi...",
     costs_title: "La réalité des coûts",
     costs_description:
@@ -1559,7 +1559,7 @@ export default {
     impact_title: "Votre impact",
     impact_3_euros: "• Même 3€ couvrent 1 semaine de serveur",
     impact_support: "• Votre soutien garde l'app gratuite pour tous",
-    impact_footer: "Chaque don, même petit, fait une vraie différence ! 🙏",
+    impact_footer: "Chaque don, même petit, fait une vraie différence !",
     later_button: "Plus tard",
     support_button: "Soutenir le projet",
     watch_ad: "Regarder une pub pour soutenir le projet",
@@ -1708,7 +1708,7 @@ export default {
     },
     session: {
       back_to_workout: "Retour à l'entraînement",
-      congrats: "Bravo, séance terminée ! 🎉",
+      congrats: "Bravo, séance terminée !",
       congrats_subtitle: "Tu l'as fait !",
       see_instructions: "Voir les instructions",
       finish_set: "Valider la série",
@@ -1755,8 +1755,8 @@ export default {
       share_card_title: "Séance terminée !",
       share_card_subtitle: "Bravo pour ta séance du {date} !",
       share_card_exercises_label: "exercices terminés",
-      share_card_motivation: "Continue comme ça ! 💪",
-      share_card_footer: "Settable — Gratuit & Open Source",
+      share_card_motivation: "Continue comme ça !",
+      share_card_footer: "Settable: Gratuit & Open Source",
       delete: "Supprimer",
     },
     attribute_value: {
@@ -1866,7 +1866,7 @@ export default {
     next: "Suivant",
     choose_image: "Choisir une image",
     soon: "Bientôt",
-    coming_soon_with_emoji: "Bientôt disponible 🤫",
+    coming_soon_with_emoji: "Bientôt disponible",
     no_image: "Aucune image",
     description: "Description",
     price: "Prix",
@@ -2018,7 +2018,7 @@ export default {
     rating: "Note 4.8/5",
     no_ads: "Pas de publicités",
     cancel_anytime: "Annuler à tout moment",
-    preview_notice: "Ceci n'est qu'un aperçu ! 👀",
+    preview_notice: "Ceci n'est qu'un aperçu !",
     preview_description: "Débloquez l'accès complet aux analyses détaillées, au suivi des progrès et aux informations personnalisées.",
     get_premium_access: "Obtenir l'Accès Premium",
 
@@ -2085,17 +2085,17 @@ export default {
     device_split_label: "Répartition appareils",
     from_last_month: "vs mois précédent",
     audience_quality: "Qui voit votre marque",
-    audience_insight: "69.7% hommes, 18-44 ans dominant — l'audience exacte qui achète fitness, nutrition et produits de performance.",
+    audience_insight: "69.7% hommes, 18-44 ans dominant: l'audience exacte qui achète fitness, nutrition et produits de performance.",
     top_countries: "Top pays",
     more_countries: "autres",
-    similarweb_placeholder: "Répartition du trafic par pays — SimilarWeb",
+    similarweb_placeholder: "Répartition du trafic par pays: SimilarWeb",
     pricing_starting_at: "À partir de",
     month: "mois",
     feature_logo_link: "Votre logo et lien sur chaque page du site",
     feature_visitors: "304 133 visiteurs uniques voient votre marque",
-    feature_targeted: "70% hommes, 18-44 ans — acheteurs fitness à forte intention",
+    feature_targeted: "70% hommes, 18-44 ans: acheteurs fitness à forte intention",
     feature_premium_placement: "Placement premium : sidebar + bannières in-content",
-    feature_dofollow: "Backlink dofollow depuis un domaine haute autorité — boostez votre SEO",
+    feature_dofollow: "Backlink dofollow depuis un domaine haute autorité: boostez votre SEO",
     cta_book: "Réserver mon emplacement",
     cta_subtext: "Annulable à tout moment. En ligne sous 24h après paiement.",
     onboarding_title: "Onboarding Sponsor",

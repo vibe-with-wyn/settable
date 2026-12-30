@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
-import { Dumbbell } from "lucide-react";
+import { Dumbbell, Trophy } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import { ExerciseAttributeValueEnum } from "@prisma/client";
 
@@ -30,7 +30,7 @@ export const ShareWorkoutCard = forwardRef<HTMLDivElement, ShareWorkoutCardProps
 
   return (
     <div
-      className="relative flex h-[750px] w-[600px] flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-600 via-blue-500 to-emerald-500 p-10 text-white"
+      className="relative flex h-[750px] w-[600px] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1210] via-[#122620] to-[#1B7A5E] p-10 text-white"
       ref={ref}
     >
       <div className="flex items-center gap-3">
@@ -40,8 +40,11 @@ export const ShareWorkoutCard = forwardRef<HTMLDivElement, ShareWorkoutCardProps
       </div>
 
       <div className="flex flex-col items-center text-center">
-        <span aria-hidden className="text-7xl">
-          🏆
+        <span
+          aria-hidden
+          className="flex h-20 w-20 items-center justify-center rounded-3xl border border-white/15 bg-white/10 text-[#22A07B]"
+        >
+          <Trophy className="h-10 w-10" />
         </span>
         <h1 className="mt-6 text-4xl font-extrabold leading-tight">{t("workout_builder.session.share_card_title")}</h1>
         <p className="mt-3 text-lg text-white/85">{t("workout_builder.session.share_card_subtitle", { date: dateLabel })}</p>

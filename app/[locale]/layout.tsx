@@ -13,9 +13,7 @@ import { WorkoutSessionsSynchronizer } from "@/features/workout-session/ui/worko
 import { FavoriteExercisesSynchronizer } from "@/features/workout-builder/model/favorite-exercises-synchronizer";
 import { ThemeSynchronizer } from "@/features/theme/ui/ThemeSynchronizer";
 import { env } from "@/env";
-import { Version } from "@/components/version";
 import { TailwindIndicator } from "@/components/utils/TailwindIndicator";
-import { NextTopLoader } from "@/components/ui/next-top-loader";
 import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
 import { AdScripts } from "@/components/ads/AdScripts";
 import { AdBlockerForPremium } from "@/components/ads";
@@ -241,7 +239,7 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
   return (
     <>
       <html
-        className={cn("h-full", satoshi.variable, cabinetGrotesk.variable)}
+        className={cn(satoshi.variable, cabinetGrotesk.variable)}
         dir="ltr"
         lang={locale}
         suppressHydrationWarning
@@ -304,12 +302,8 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
             </Suspense>
             <ThemeSynchronizer />
             {env.NEXT_PUBLIC_SHOW_ADS && <AdBlockerForPremium />}
-            <Suspense fallback={null}>
-              <NextTopLoader delay={140} />
-            </Suspense>
 
             {children}
-            <Version />
 
             <TailwindIndicator />
           </Providers>

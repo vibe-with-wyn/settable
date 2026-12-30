@@ -232,7 +232,7 @@ export function PremiumUpgradeCard() {
                   Start Using Settable Free
                 </Link>
                 <p className="mt-2 text-center text-xs text-[#5C6670] dark:text-[#9AA4AE]">
-                  No credit card required · Full data export anytime
+                  No credit card required. Export your data anytime.
                 </p>
               </div>
             </div>
@@ -242,7 +242,7 @@ export function PremiumUpgradeCard() {
               <div>
                 <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#1B7A5E] px-3 py-1 text-xs font-semibold text-white dark:bg-[#22A07B] dark:text-[#0B1210]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  {proCheckoutEnabled ? "Best Value" : "Launching Soon · Planned Pricing"}
+                  {proCheckoutEnabled ? "Best Value" : "Launching Soon (Planned Pricing)"}
                 </div>
 
                 <h3 className="text-2xl font-bold text-[#161A1D] dark:text-[#F1F3F5]">Settable Pro</h3>
@@ -254,7 +254,7 @@ export function PremiumUpgradeCard() {
                 </div>
                 {isYearly ? (
                   <p className="mt-1 text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B] tabular-nums">
-                    {formatPrice(yearlyPrice / 12)}/month billed annually · Save 49% vs monthly
+                    {formatPrice(yearlyPrice / 12)}/month billed annually (save 49%)
                   </p>
                 ) : (
                   <p className="mt-1 text-xs text-[#5C6670] dark:text-[#9AA4AE]">
@@ -289,7 +289,7 @@ export function PremiumUpgradeCard() {
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   ) : (
-                    <span>Pro Launches Soon · Free in Early Access</span>
+                    <span>Pro launches soon (free in Early Access)</span>
                   )}
                 </Button>
 
@@ -299,15 +299,15 @@ export function PremiumUpgradeCard() {
                     Early Access. Pro web checkout will run through Polar.sh when Pro features ship.
                     <div className="mt-2">
                       <Link className="font-semibold text-[#1B7A5E] underline dark:text-[#22A07B]" href="/nutrition">
-                        Open Nutrition Tracker →
+                        Open Nutrition Tracker
                       </Link>
                     </div>
                   </div>
                 ) : (
                   <p className="mt-2 text-center text-xs text-[#5C6670] dark:text-[#9AA4AE]">
                     {proCheckoutEnabled
-                      ? "Secure web checkout via Polar.sh · Cancel in 1 click"
-                      : "Web checkout powered by Polar.sh (USD + automatic local tax)"}
+                      ? "Web checkout via Polar.sh. Cancel in one click."
+                      : "Web checkout powered by Polar.sh (USD with automatic local tax)"}
                   </p>
                 )}
               </div>

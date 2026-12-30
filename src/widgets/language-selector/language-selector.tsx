@@ -65,7 +65,7 @@ export function LanguageSelector() {
 
       {open && (
         <div
-          className="absolute right-0 mt-2.5 w-44 origin-top-right rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#121417]/95 dark:text-white"
+          className="absolute right-0 mt-2.5 w-44 origin-top-right space-y-0.5 rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl dark:border-white/[0.11] dark:bg-[#121417]/95 dark:text-[#F5F7F9]"
           role="menu"
         >
           {languages.map((language) => {
@@ -73,10 +73,10 @@ export function LanguageSelector() {
             const isSelected = currentLocale === language;
             return (
               <button
-                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
+                className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors duration-100 focus-visible:outline-none ${
                   isSelected
                     ? "bg-[#1B7A5E]/12 font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]"
-                    : "font-medium text-[#111518] hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
+                    : "font-medium text-[#111518] hover:bg-black/[0.05] focus-visible:bg-black/[0.05] dark:text-[#F5F7F9] dark:hover:bg-white/[0.08] dark:focus-visible:bg-white/[0.08]"
                 }`}
                 key={language}
                 onClick={() => handleLanguageChange(language)}

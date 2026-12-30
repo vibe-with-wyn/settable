@@ -6,14 +6,15 @@
 @tailwind utilities;
 
 @layer base {
-  html,
-  body {
+  html {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-gutter: stable;
   }
 
   body {
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
   }
 
   h1,
@@ -33,33 +34,28 @@
 
 @supports not (scrollbar-color: auto) {
   html,
-  body,
   .settable-scroll {
     scrollbar-width: auto;
   }
 
   html::-webkit-scrollbar,
-  body::-webkit-scrollbar,
   .settable-scroll::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
   html::-webkit-scrollbar-track,
-  body::-webkit-scrollbar-track,
   .settable-scroll::-webkit-scrollbar-track {
     background: var(--scrollbar-track);
   }
 
   html::-webkit-scrollbar-thumb,
-  body::-webkit-scrollbar-thumb,
   .settable-scroll::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border-radius: 9999px;
   }
 
   html::-webkit-scrollbar-thumb:hover,
-  body::-webkit-scrollbar-thumb:hover,
   .settable-scroll::-webkit-scrollbar-thumb:hover {
     background: var(--scrollbar-thumb-hover);
   }

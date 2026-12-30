@@ -20,7 +20,7 @@ export const LocalizedMetadata = {
   },
   fr: {
     title: "Settable",
-    description: "Suivi d'entraînement et de nutrition moderne — séances, macros et progression dans un seul espace",
+    description: "Suivi d'entraînement et de nutrition avec séances, macros et progression au même endroit.",
     keywords: [
       "fitness",
       "entraînement",
@@ -63,7 +63,7 @@ export const LocalizedMetadata = {
   },
   ru: {
     title: "Settable",
-    description: "Современный трекер тренировок и питания — подходы, макросы и прогресс в одном приложении",
+    description: "Трекер тренировок и питания: подходы, макросы и прогресс в одном приложении.",
     keywords: ["фитнес", "тренировка", "питание", "макросы", "силовые", "планировщик тренировок", "settable"],
     ogAlt: "Settable - Тренировки и питание",
     applicationName: "Settable",
@@ -72,7 +72,7 @@ export const LocalizedMetadata = {
   },
   "zh-CN": {
     title: "Settable",
-    description: "现代训练与饮食记录应用 — 在一个简洁空间里管理训练组数与每日营养",
+    description: "训练与饮食记录应用，在一个简洁空间里管理训练组数与每日营养。",
     keywords: ["健身", "训练记录", "饮食记录", "宏量营养素", "力量训练", "健身计划", "settable"],
     ogAlt: "Settable - 现代训练与饮食记录应用",
     applicationName: "Settable",

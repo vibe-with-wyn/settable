@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Crown, LogIn, LogOut, UserPlus } from "lucide-react";
-import { useI18n } from "locales/client";
+import { useCurrentLocale, useI18n } from "locales/client";
 
 import { LanguageSelector } from "@/widgets/language-selector/language-selector";
 import { usePremiumStatus } from "@/shared/lib/premium/use-premium";
@@ -12,14 +13,20 @@ import WorkoutStreakHeader from "@/features/layout/workout-streak-header";
 import { useLogout } from "@/features/auth/model/useLogout";
 import { useSession } from "@/features/auth/lib/auth-client";
 import { WorkoutImportModal } from "@/features/workout-import/ui/WorkoutImportModal";
-import { Link } from "@/components/ui/link";
 import { SparksIcon, UploadIcon, UserIcon } from "@/components/icons/iconoir";
 import { SettableLogo } from "@/components/brand/SettableLogo";
+
+const MENU_ITEM_CLASS =
+  "group flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium text-[#111518] transition-colors duration-100 hover:bg-black/[0.05] hover:text-[#111518] focus-visible:bg-black/[0.05] focus-visible:outline-none dark:text-[#F5F7F9] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F7F9] dark:focus-visible:bg-white/[0.08] !no-underline";
+
+const MENU_ICON_CLASS =
+  "h-4 w-4 shrink-0 text-[#5C6670] transition-colors duration-100 group-hover:text-[#111518] dark:text-[#8E98A3] dark:group-hover:text-white";
 
 export const Header = () => {
   const session = useSession();
   const logout = useLogout();
   const t = useI18n();
+  const locale = useCurrentLocale();
   const { data: premiumStatus } = usePremiumStatus();
   const [importOpen, setImportOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,7 +65,7 @@ export const Header = () => {
           {/* Brand */}
           <Link
             className="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-2 transition-opacity duration-150 hover:opacity-90 !no-underline"
-            href="/"
+            href={`/${locale}`}
           >
             <SettableLogo className="h-7 w-7 transition-transform duration-150 group-hover:scale-105" size={28} />
             <span className="font-display text-[21px] font-bold tracking-[-0.02em] text-[#111518] dark:text-white">Settable</span>
@@ -74,7 +81,7 @@ export const Header = () => {
               <LanguageSelector />
             </div>
 
-            {/* Custom Apple HIG Account Popover (no DaisyUI dropdown) */}
+            {/* Unified Account Menu */}
             <div className="relative ml-0.5" ref={menuRef}>
               <button
                 aria-expanded={menuOpen}
@@ -94,21 +101,21 @@ export const Header = () => {
 
               {menuOpen && (
                 <div
-                  className="absolute right-0 mt-2.5 w-56 origin-top-right rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#121417]/95 dark:text-white"
+                  className="absolute right-0 mt-2.5 w-56 origin-top-right space-y-0.5 rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl dark:border-white/[0.11] dark:bg-[#121417]/95 dark:text-[#F5F7F9]"
                   role="menu"
                 >
                   <Link
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[#111518] transition-colors hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07] !no-underline"
-                    href="/profile"
+                    className={MENU_ITEM_CLASS}
+                    href={`/${locale}/profile`}
                     onClick={() => setMenuOpen(false)}
                     role="menuitem"
                   >
-                    <UserIcon className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
+                    <UserIcon className={MENU_ICON_CLASS} />
                     <span>{t("commons.profile")}</span>
                   </Link>
 
                   <button
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-[#111518] transition-colors hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
+                    className={MENU_ITEM_CLASS}
                     onClick={() => {
                       setMenuOpen(false);
                       setImportOpen(true);
@@ -116,13 +123,13 @@ export const Header = () => {
                     role="menuitem"
                     type="button"
                   >
-                    <UploadIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+                    <UploadIcon className={MENU_ICON_CLASS} />
                     <span>Import CSV</span>
                   </button>
 
                   <Link
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[#111518] transition-colors hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07] !no-underline"
-                    href={isPremium ? "/api/premium/billing-portal" : "/premium"}
+                    className={MENU_ITEM_CLASS}
+                    href={isPremium ? "/api/premium/billing-portal" : `/${locale}/premium`}
                     onClick={async (e) => {
                       setMenuOpen(false);
                       if (!isPremium) return;
@@ -131,7 +138,7 @@ export const Header = () => {
                         const response = await fetch("/api/premium/billing-portal", {
                           method: "POST",
                           headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({ returnUrl: window.location.origin + "/profile" }),
+                          body: JSON.stringify({ returnUrl: window.location.origin + `/${locale}/profile` }),
                         });
                         const data = await response.json();
                         if (data.success && data.url) {
@@ -145,12 +152,12 @@ export const Header = () => {
                   >
                     {isPremium ? (
                       <>
-                        <Crown className="h-4 w-4 text-amber-500" />
+                        <Crown className="h-4 w-4 shrink-0 text-amber-500" />
                         <span>{t("commons.manage_subscription")}</span>
                       </>
                     ) : (
                       <>
-                        <SparksIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+                        <SparksIcon className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
                         <span>Settable Pro</span>
                       </>
                     )}
@@ -161,32 +168,32 @@ export const Header = () => {
                   {!session.data && !session.isPending ? (
                     <>
                       <Link
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[#111518] transition-colors hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07] !no-underline"
-                        href="/auth/signin"
+                        className={MENU_ITEM_CLASS}
+                        href={`/${locale}/auth/signin`}
                         onClick={() => setMenuOpen(false)}
                         role="menuitem"
                       >
-                        <LogIn className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
+                        <LogIn className={MENU_ICON_CLASS} />
                         <span>{t("commons.login")}</span>
                       </Link>
                       <Link
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[#111518] transition-colors hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07] !no-underline"
-                        href="/auth/signup"
+                        className={MENU_ITEM_CLASS}
+                        href={`/${locale}/auth/signup`}
                         onClick={() => setMenuOpen(false)}
                         role="menuitem"
                       >
-                        <UserPlus className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
+                        <UserPlus className={MENU_ICON_CLASS} />
                         <span>{t("commons.register")}</span>
                       </Link>
                     </>
                   ) : (
                     <button
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400"
+                      className="flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium text-red-600 transition-colors duration-100 hover:bg-red-500/10 focus-visible:bg-red-500/10 focus-visible:outline-none dark:text-red-400"
                       onClick={handleSignOut}
                       role="menuitem"
                       type="button"
                     >
-                      <LogOut className="h-4 w-4" />
+                      <LogOut className="h-4 w-4 shrink-0" />
                       <span>{t("commons.logout")}</span>
                     </button>
                   )}

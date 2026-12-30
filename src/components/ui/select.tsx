@@ -105,7 +105,7 @@ const SelectItem = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Item
     className={cn(
-      "relative flex min-h-[38px] w-full cursor-pointer select-none items-center justify-between rounded-xl py-2 pl-3 pr-8 text-sm font-medium text-[#111518] outline-none transition-colors duration-100 hover:bg-black/[0.04] focus:bg-black/[0.05] data-[disabled]:pointer-events-none data-[state=checked]:bg-[#1B7A5E]/12 data-[state=checked]:font-semibold data-[state=checked]:text-[#1B7A5E] data-[disabled]:opacity-50 dark:text-[#F5F7F9] dark:hover:bg-white/[0.07] dark:focus:bg-white/[0.08] dark:data-[state=checked]:bg-[#22A07B]/20 dark:data-[state=checked]:text-[#22A07B]",
+      "relative flex min-h-[40px] w-full cursor-pointer select-none items-center justify-between rounded-xl py-2 pl-3 pr-8 text-sm font-medium text-[#111518] outline-none transition-colors duration-100 hover:bg-black/[0.05] focus:bg-black/[0.05] data-[disabled]:pointer-events-none data-[state=checked]:bg-[#1B7A5E]/12 data-[state=checked]:font-semibold data-[state=checked]:text-[#1B7A5E] data-[disabled]:opacity-50 dark:text-[#F5F7F9] dark:hover:bg-white/[0.08] dark:focus:bg-white/[0.08] dark:data-[state=checked]:bg-[#22A07B]/20 dark:data-[state=checked]:text-[#22A07B]",
       className,
     )}
     ref={ref}

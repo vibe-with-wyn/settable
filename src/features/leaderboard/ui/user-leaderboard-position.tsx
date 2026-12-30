@@ -36,29 +36,18 @@ export default function UserLeaderboardPosition() {
 
   const { position, totalWorkouts, totalUsers } = userPosition;
 
-  // Show motivational message if user has no workouts
   if (totalWorkouts === 0) {
     return (
-      <div className="sticky bottom-20 z-sticky mx-auto mb-6 w-[calc(100%-2rem)] max-w-md">
-        <div className="bg-base-100 dark:bg-[#1A1A1A] border border-base-300 dark:border-gray-700 rounded-2xl shadow-lg px-4 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              {/* Motivational Icon */}
-              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-base-300 dark:bg-gray-700">
-                <span className="text-2xl">🫵</span>
-              </div>
-
-              {/* Motivational Message */}
-              <div className="flex-1">
-                <p className="text-sm font-medium text-base-content dark:text-gray-100">Pas encore classé</p>
-                <p className="text-xs text-base-content/60 dark:text-gray-400">Commencez votre première séance !</p>
-              </div>
+      <div className="mx-auto mb-6 w-full max-w-md">
+        <div className="rounded-2xl border border-black/[0.06] bg-white px-4 py-3 shadow-sm dark:border-white/[0.08] dark:bg-[#121417]">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#111518] dark:text-white">Not ranked yet</p>
+              <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">Finish your first workout to join the board.</p>
             </div>
-
-            {/* Call to Action */}
-            <div className="text-right">
-              <p className="text-2xl">🚀</p>
-            </div>
+            <span className="rounded-full bg-[#1B7A5E]/12 px-3 py-1 text-xs font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
+              Start
+            </span>
           </div>
         </div>
       </div>
@@ -66,43 +55,29 @@ export default function UserLeaderboardPosition() {
   }
 
   return (
-    <div className="sticky bottom-20 z-sticky mx-auto mb-6 w-[calc(100%-2rem)] max-w-md">
-      <div className="bg-base-100 dark:bg-[#1A1A1A] border border-base-300 dark:border-gray-700 rounded-2xl shadow-lg px-4 py-3">
-        <div className="flex items-center justify-between">
+    <div className="mx-auto mb-6 w-full max-w-md">
+      <div className="rounded-2xl border border-black/[0.06] bg-white px-4 py-3 shadow-sm dark:border-white/[0.08] dark:bg-[#121417]">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            {/* Rank Badge */}
             <div
-              className={`flex items-center justify-center w-10 h-10 rounded-full font-bold text-white ${
-                position === 1
-                  ? "bg-yellow-500"
-                  : position === 2
-                    ? "bg-gray-400"
-                    : position === 3
-                      ? "bg-amber-600"
-                      : position <= 10
-                        ? "bg-[#4F8EF7]"
-                        : "bg-base-300 dark:bg-gray-700 text-base-content dark:text-gray-300"
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
+                position <= 3
+                  ? "bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#05130e]"
+                  : "bg-[#F2F4F7] text-[#111518] dark:bg-black dark:text-white"
               }`}
             >
-              <span className="text-2xl">🫵</span>
+              #{position}
             </div>
 
-            {/* User Info */}
             <div className="flex-1">
-              <p className="text-sm font-medium text-base-content dark:text-gray-100">
-                Position #{position} sur {totalUsers}
+              <p className="text-sm font-semibold text-[#111518] dark:text-white">
+                Rank #{position} of {totalUsers}
               </p>
-              <p className="text-xs text-base-content/60 dark:text-gray-400">
-                {totalWorkouts} séances {period === "weekly" ? "cette semaine" : period === "monthly" ? "ce mois" : "au total"}
+              <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">
+                {totalWorkouts} {totalWorkouts === 1 ? "session" : "sessions"}{" "}
+                {period === "weekly" ? "this week" : period === "monthly" ? "this month" : "total"}
               </p>
             </div>
-          </div>
-
-          {/* Status */}
-          <div className="text-right">
-            <p className="text-2xl font-medium text-base-content/70 dark:text-gray-400">
-              {position === 1 ? "👑" : position <= 3 ? "🏆" : position <= 10 ? "💪" : position <= 20 ? "🎯" : "🚀"}
-            </p>
           </div>
         </div>
       </div>

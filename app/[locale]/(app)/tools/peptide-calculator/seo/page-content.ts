@@ -38,9 +38,9 @@ const en: PeptidePageContent = {
       heading: "How to use this peptide calculator",
       lead: "Three numbers drive every result on this peptide calculator: the milligrams of peptide printed on the vial, the millilitres of bacteriostatic water you add, and the dose in micrograms you intend to draw. Enter them and the calculator returns the volume in millilitres and the matching mark on your insulin syringe.",
       body: [
-        "Start with the vial. A label reading 10 mg is the dry peptide mass, not a volume — there is nothing to measure until you add liquid. Enter 10 mg as the vial size.",
+        "Start with the vial. A label reading 10 mg is the dry peptide mass, not a volume: there is nothing to measure until you add liquid. Enter 10 mg as the vial size.",
         "Enter the bacteriostatic water next. This is the volume you push into the vial, and it is your choice within the vial's capacity: 5 mL of water into a 10 mg vial gives a concentration of 2 mg per mL. Less water gives a stronger solution and a smaller volume per dose; more water gives a weaker solution and a larger, easier-to-measure volume.",
-        "Enter the dose last, in micrograms, exactly as it appears on your prescription or your product's labelling. The calculator does not judge that number — it converts it. A 250 mcg dose at 2 mg per mL is 0.125 mL, which is 12.5 units on a U-100 syringe, and the 10 mg vial holds 40 such doses.",
+        "Enter the dose last, in micrograms, exactly as it appears on your prescription or your product's labelling. The calculator does not judge that number: it converts it. A 250 mcg dose at 2 mg per mL is 0.125 mL, which is 12.5 units on a U-100 syringe, and the 10 mg vial holds 40 such doses.",
         "Read the result on the syringe diagram before you draw. The units figure is what you line the plunger up with; the millilitre figure is the same quantity in the unit printed on the barrel of a tuberculin syringe. Both describe one identical volume.",
       ],
     },
@@ -51,7 +51,7 @@ const en: PeptidePageContent = {
       body: [
         "Convert to one mass unit before dividing, or the arithmetic falls apart. Micrograms and milligrams differ by a factor of 1,000: 250 mcg is 0.25 mg, and 1,000 mcg is 1 mg. Every mismatch between the two is a thousandfold error in the volume you draw.",
         "Work the running example step by step. 10 mg of peptide divided by 5 mL of water is 2 mg/mL. A 250 mcg dose is 0.25 mg. 0.25 mg divided by 2 mg/mL is 0.125 mL. That volume is the answer in millilitres, and everything after it is a change of scale, not a change of quantity.",
-        "Doses per vial comes from the same two numbers: total peptide divided by dose. 10 mg is 10,000 mcg, and 10,000 divided by 250 is 40 doses. That figure is a quick sanity check — if the calculator says a 10 mg vial holds three doses of 250 mcg, something in your inputs is wrong.",
+        "Doses per vial comes from the same two numbers: total peptide divided by dose. 10 mg is 10,000 mcg, and 10,000 divided by 250 is 40 doses. That figure is a quick sanity check: if the calculator says a 10 mg vial holds three doses of 250 mcg, something in your inputs is wrong.",
       ],
     },
     {
@@ -60,7 +60,7 @@ const en: PeptidePageContent = {
       lead: "The rows in a reconstitution chart are arithmetic, not suggestions: each pairs a peptide mass with a volume of bacteriostatic water and gives the concentration that results. 10 mg with 2 mL gives 5 mg/mL; the same 10 mg with 5 mL gives 2 mg/mL. Adding water never changes the peptide mass.",
       body: [
         "Choose a row by the volume you want to be measuring, not by the number that looks tidiest. Higher concentrations mean less liquid per injection and less water sitting in the vial; lower concentrations spread the same dose across more units on the syringe, which makes small doses easier to read accurately.",
-        "Nothing in this chart says how much peptide to use. Every row holds the same total mass before and after mixing — adding water changes the concentration and the volume you draw, never the amount of peptide in the vial. Your dose comes from your prescriber or your product's labelling; the chart only tells you what a given mix works out to.",
+        "Nothing in this chart says how much peptide to use. Every row holds the same total mass before and after mixing: adding water changes the concentration and the volume you draw, never the amount of peptide in the vial. Your dose comes from your prescriber or your product's labelling; the chart only tells you what a given mix works out to.",
       ],
     },
     {
@@ -76,9 +76,9 @@ const en: PeptidePageContent = {
     {
       id: "u100",
       heading: "Why a U-100 syringe reads 100 units per millilitre",
-      lead: "U-100 is an insulin concentration standard: 100 international units of insulin per millilitre. The barrel is graduated so 100 units fills exactly 1 mL, which makes one unit 0.01 mL. For a reconstituted peptide, the scale carries no insulin meaning — it is simply a fine ruler for hundredths of a millilitre.",
+      lead: "U-100 is an insulin concentration standard: 100 international units of insulin per millilitre. The barrel is graduated so 100 units fills exactly 1 mL, which makes one unit 0.01 mL. For a reconstituted peptide, the scale carries no insulin meaning: it is simply a fine ruler for hundredths of a millilitre.",
       body: [
-        "Syringe capacity and the unit scale are separate things. A 0.3 mL U-100 syringe is marked to 30 units, a 0.5 mL to 50, a 1 mL to 100 — but a unit is 0.01 mL on all three. A 12.5 unit draw fits every one of them; a 60 unit draw does not fit the first two.",
+        "Syringe capacity and the unit scale are separate things. A 0.3 mL U-100 syringe is marked to 30 units, a 0.5 mL to 50, a 1 mL to 100: but a unit is 0.01 mL on all three. A 12.5 unit draw fits every one of them; a 60 unit draw does not fit the first two.",
         "Smaller barrels are easier to read. On a 0.3 mL syringe the gradations sit further apart, so 12.5 units lands clearly between two marks rather than crowded against them. When your calculated volume fits, the smaller syringe usually gives the more accurate draw.",
         "Half-unit marks are not universal. Some barrels are printed in one-unit steps only, in which case 12.5 units has to be estimated between marks, or the mix adjusted so the number lands on a printed line. Look at your own syringe before assuming the precision the calculator implies.",
       ],
@@ -98,7 +98,7 @@ const en: PeptidePageContent = {
       heading: "Common peptide calculation mistakes",
       lead: "Most peptide calculation errors are unit errors, and they are large: confusing micrograms with milligrams misplaces the decimal by a factor of 1,000, and reading a U-40 syringe as though it were U-100 misreads the volume by a factor of 2.5. Both produce a number that looks plausible on the barrel.",
       body: [
-        "Assuming the water volume is fixed comes next. There is no standard amount of bacteriostatic water for a 10 mg vial — 2 mL gives 5 mg/mL and 5 mL gives 2 mg/mL — so a unit figure copied from someone else's vial is wrong on yours. Recalculate for the volume you actually added.",
+        "Assuming the water volume is fixed comes next. There is no standard amount of bacteriostatic water for a 10 mg vial: 2 mL gives 5 mg/mL and 5 mL gives 2 mg/mL: so a unit figure copied from someone else's vial is wrong on yours. Recalculate for the volume you actually added.",
         "Reusing a figure after changing the mix is the same mistake in slow motion. If 250 mcg was 12.5 units on your last vial, it is 12.5 units on this one only when the concentration is identical. Rerun the numbers every time you reconstitute.",
         "Two smaller ones are worth a check. The powder itself occupies a little volume, so the final liquid can sit slightly above the water you added; the calculator assumes it does not. And a peptide labelled in international units rather than milligrams cannot be entered into a mg-based calculation without the conversion factor for that specific product.",
       ],
@@ -142,7 +142,7 @@ const en: PeptidePageContent = {
     {
       question: "How many mL of bacteriostatic water to mix with peptides?",
       answer:
-        "Any volume the vial holds — the amount you add sets the concentration rather than the potency. 2 mL into a 10 mg vial gives 5 mg/mL; 5 mL gives 2 mg/mL. Larger volumes make small doses easier to read on the syringe. Follow the diluent volume on your product's labelling.",
+        "Any volume the vial holds: the amount you add sets the concentration rather than the potency. 2 mL into a 10 mg vial gives 5 mg/mL; 5 mL gives 2 mg/mL. Larger volumes make small doses easier to read on the syringe. Follow the diluent volume on your product's labelling.",
     },
     {
       question: "How many mL to reconstitute 10 mg?",
@@ -157,12 +157,12 @@ const en: PeptidePageContent = {
     {
       question: "How much water to reconstitute 10 mg of peptide?",
       answer:
-        "Water volume is your choice, and it determines concentration: 1 mL of bacteriostatic water gives 10 mg/mL, 2 mL gives 5 mg/mL, 4 mL gives 2.5 mg/mL, and 5 mL gives 2 mg/mL. All four contain the same 10 mg of peptide — only the volume you draw per dose changes.",
+        "Water volume is your choice, and it determines concentration: 1 mL of bacteriostatic water gives 10 mg/mL, 2 mL gives 5 mg/mL, 4 mL gives 2.5 mg/mL, and 5 mL gives 2 mg/mL. All four contain the same 10 mg of peptide: only the volume you draw per dose changes.",
     },
     {
       question: "How to figure out reconstitution?",
       answer:
-        "Work in two divisions. First, peptide mass divided by water volume gives the concentration in mg/mL. Second, your dose divided by that concentration gives the volume in mL. Multiply that volume by 100 for units on a U-100 syringe. Convert micrograms to milligrams first — 250 mcg is 0.25 mg.",
+        "Work in two divisions. First, peptide mass divided by water volume gives the concentration in mg/mL. Second, your dose divided by that concentration gives the volume in mL. Multiply that volume by 100 for units on a U-100 syringe. Convert micrograms to milligrams first: 250 mcg is 0.25 mg.",
     },
     {
       question: "How many units is 250 mcg on an insulin syringe?",
@@ -188,9 +188,9 @@ const pt: PeptidePageContent = {
       heading: "Como usar esta calculadora de peptídeos",
       lead: "Três números determinam todo resultado desta calculadora de peptídeos: os miligramas de peptídeo impressos no frasco, os mililitros de água bacteriostática que você adiciona e a dose em microgramas que você pretende puxar. Informe os três e a calculadora devolve o volume em mililitros e a marca correspondente na sua seringa de insulina.",
       body: [
-        "Comece pelo frasco. Um rótulo que diz 10 mg indica a massa de peptídeo seco, não um volume — não há nada para medir até você adicionar líquido. Informe 10 mg como a quantidade no frasco.",
+        "Comece pelo frasco. Um rótulo que diz 10 mg indica a massa de peptídeo seco, não um volume: não há nada para medir até você adicionar líquido. Informe 10 mg como a quantidade no frasco.",
         "Depois informe a água bacteriostática. Esse é o volume que você empurra para dentro do frasco, e a escolha é sua, dentro da capacidade dele: 5 mL de água em um frasco de 10 mg dão uma concentração de 2 mg/mL. Menos água deixa a solução mais forte e o volume por dose menor; mais água deixa a solução mais fraca e o volume maior, mais fácil de medir.",
-        "Informe a dose por último, em microgramas, exatamente como ela aparece na sua prescrição ou no rótulo do produto. A calculadora não julga esse número — ela o converte. Uma dose de 250 mcg a 2 mg/mL ocupa 0,125 mL, o que corresponde a 12,5 unidades em uma seringa U-100, e o frasco de 10 mg rende 40 doses dessas.",
+        "Informe a dose por último, em microgramas, exatamente como ela aparece na sua prescrição ou no rótulo do produto. A calculadora não julga esse número: ela o converte. Uma dose de 250 mcg a 2 mg/mL ocupa 0,125 mL, o que corresponde a 12,5 unidades em uma seringa U-100, e o frasco de 10 mg rende 40 doses dessas.",
         "Leia o resultado no diagrama da seringa antes de puxar. O número de unidades é onde você alinha o êmbolo; o número em mililitros é a mesma quantidade na unidade impressa no corpo de uma seringa de tuberculina. Os dois descrevem um único volume idêntico.",
       ],
     },
@@ -201,7 +201,7 @@ const pt: PeptidePageContent = {
       body: [
         "Converta tudo para uma única unidade de massa antes de dividir, ou a conta desanda. Microgramas e miligramas diferem por um fator de 1.000: 250 mcg são 0,25 mg, e 1.000 mcg são 1 mg. Cada troca entre as duas unidades vira um erro de mil vezes no volume que você puxa.",
         "No exemplo, 10 mg de peptídeo divididos por 5 mL de água dão 2 mg/mL. A dose de 250 mcg equivale a 0,25 mg, e 0,25 mg divididos por 2 mg/mL dão 0,125 mL. Esse volume é a resposta em mililitros; tudo o que vem depois dele é mudança de escala, não de quantidade.",
-        "As doses por frasco saem dos mesmos dois números: peptídeo total dividido pela dose. 10 mg são 10.000 mcg, e 10.000 divididos por 250 dão 40 doses. Esse número serve de conferência rápida — se a calculadora disser que um frasco de 10 mg rende três doses de 250 mcg, alguma entrada está errada.",
+        "As doses por frasco saem dos mesmos dois números: peptídeo total dividido pela dose. 10 mg são 10.000 mcg, e 10.000 divididos por 250 dão 40 doses. Esse número serve de conferência rápida: se a calculadora disser que um frasco de 10 mg rende três doses de 250 mcg, alguma entrada está errada.",
       ],
     },
     {
@@ -210,7 +210,7 @@ const pt: PeptidePageContent = {
       lead: "Cada linha de uma tabela de reconstituição de peptídeos é aritmética, não sugestão: ela cruza uma massa de peptídeo com um volume de água bacteriostática e mostra a concentração resultante. 10 mg com 2 mL dão 5 mg/mL; os mesmos 10 mg com 5 mL dão 2 mg/mL. Adicionar água nunca altera a massa de peptídeo.",
       body: [
         "Escolha a linha pelo volume que você quer medir, não pelo número que parece mais redondo. Concentrações mais altas significam menos líquido por injeção e menos água parada no frasco; concentrações mais baixas espalham a mesma dose por mais unidades da seringa, o que torna doses pequenas mais fáceis de ler com precisão.",
-        "Nenhuma linha desta tabela diz quanto peptídeo usar. Toda linha guarda a mesma massa total antes e depois da mistura — adicionar água muda a concentração e o volume que você puxa, nunca a quantidade de peptídeo dentro do frasco. Sua dose vem de quem a prescreveu ou do rótulo do produto; a tabela só mostra em que resulta uma determinada mistura.",
+        "Nenhuma linha desta tabela diz quanto peptídeo usar. Toda linha guarda a mesma massa total antes e depois da mistura: adicionar água muda a concentração e o volume que você puxa, nunca a quantidade de peptídeo dentro do frasco. Sua dose vem de quem a prescreveu ou do rótulo do produto; a tabela só mostra em que resulta uma determinada mistura.",
       ],
     },
     {
@@ -226,9 +226,9 @@ const pt: PeptidePageContent = {
     {
       id: "u100",
       heading: "Por que a seringa U-100 marca 100 unidades por mililitro",
-      lead: "U-100 é um padrão de concentração de insulina: 100 unidades internacionais por mililitro. O corpo da seringa é graduado para que 100 unidades preencham exatamente 1 mL, de modo que uma unidade equivale a 0,01 mL. Em um peptídeo reconstituído, essa escala não tem nada a ver com insulina — é só uma régua fina de centésimos de mililitro.",
+      lead: "U-100 é um padrão de concentração de insulina: 100 unidades internacionais por mililitro. O corpo da seringa é graduado para que 100 unidades preencham exatamente 1 mL, de modo que uma unidade equivale a 0,01 mL. Em um peptídeo reconstituído, essa escala não tem nada a ver com insulina: é só uma régua fina de centésimos de mililitro.",
       body: [
-        "Capacidade da seringa e escala de unidades são coisas distintas. Uma seringa U-100 de 0,3 mL vai até 30 unidades, uma de 0,5 mL até 50, uma de 1 mL até 100 — mas em todas as três uma unidade vale 0,01 mL. Dá para aspirar 12,5 unidades em qualquer uma das três; 60 unidades não cabem nas duas primeiras.",
+        "Capacidade da seringa e escala de unidades são coisas distintas. Uma seringa U-100 de 0,3 mL vai até 30 unidades, uma de 0,5 mL até 50, uma de 1 mL até 100: mas em todas as três uma unidade vale 0,01 mL. Dá para aspirar 12,5 unidades em qualquer uma das três; 60 unidades não cabem nas duas primeiras.",
         "Corpos menores são mais fáceis de ler. Em uma seringa de 0,3 mL as graduações ficam mais afastadas, então 12,5 unidades caem claramente entre duas marcas, em vez de ficarem espremidas contra elas. Quando o volume calculado cabe, a seringa menor costuma dar a leitura mais precisa.",
         "As marcas de meia unidade não estão em toda seringa. Alguns corpos de seringa são impressos só de unidade em unidade, e nesse caso 12,5 unidades têm de ser estimadas entre duas marcas, ou a mistura ajustada para que o número caia sobre uma linha impressa. Olhe a sua própria seringa antes de supor a precisão que a calculadora sugere.",
       ],
@@ -248,7 +248,7 @@ const pt: PeptidePageContent = {
       heading: "Erros comuns no cálculo da dose de peptídeo",
       lead: "A maioria dos erros de cálculo com peptídeos é erro de unidade, e são erros grandes: confundir microgramas com miligramas desloca a vírgula por um fator de 1.000, e ler uma seringa U-40 como se fosse U-100 erra o volume por um fator de 2,5. Os dois produzem um número que parece plausível na seringa.",
       body: [
-        "O erro seguinte é supor que o volume de água é fixo. Não existe quantidade padrão de água bacteriostática para um frasco de 10 mg — 2 mL dão 5 mg/mL e 5 mL dão 2 mg/mL —, então um número de unidades copiado do frasco de outra pessoa está errado no seu. Recalcule para o volume que você realmente adicionou.",
+        "O erro seguinte é supor que o volume de água é fixo. Não existe quantidade padrão de água bacteriostática para um frasco de 10 mg: 2 mL dão 5 mg/mL e 5 mL dão 2 mg/mL, então um número de unidades copiado do frasco de outra pessoa está errado no seu. Recalcule para o volume que você realmente adicionou.",
         "Reaproveitar um número depois de mudar a mistura é o mesmo erro em câmera lenta. Se 250 mcg eram 12,5 unidades no frasco anterior, continuam sendo 12,5 unidades neste só se a concentração for idêntica. Refaça a conta a cada reconstituição.",
         "O pó liofilizado ocupa um pouco de volume, então o líquido final pode ficar ligeiramente acima da água que você adicionou; a calculadora assume que isso não acontece. E um peptídeo rotulado em unidades internacionais, e não em miligramas, não entra em um cálculo baseado em mg sem o fator de conversão daquele produto específico.",
       ],
@@ -292,7 +292,7 @@ const pt: PeptidePageContent = {
     {
       question: "Quantos mL de água bacteriostática misturar no peptídeo?",
       answer:
-        "Qualquer volume que caiba no frasco — a quantidade que você adiciona define a concentração, não a potência. 2 mL em um frasco de 10 mg dão 5 mg/mL; 5 mL dão 2 mg/mL. Volumes maiores tornam doses pequenas mais fáceis de ler na seringa. Siga o volume de diluente indicado no rótulo do produto.",
+        "Qualquer volume que caiba no frasco: a quantidade que você adiciona define a concentração, não a potência. 2 mL em um frasco de 10 mg dão 5 mg/mL; 5 mL dão 2 mg/mL. Volumes maiores tornam doses pequenas mais fáceis de ler na seringa. Siga o volume de diluente indicado no rótulo do produto.",
     },
     {
       question: "Quantos mL para reconstituir 10 mg?",
@@ -307,7 +307,7 @@ const pt: PeptidePageContent = {
     {
       question: "Quanta água usar para reconstituir 10 mg de peptídeo?",
       answer:
-        "O volume de água é escolha sua, e é ele que determina a concentração: 1 mL de água bacteriostática dá 10 mg/mL, 2 mL dão 5 mg/mL, 4 mL dão 2,5 mg/mL e 5 mL dão 2 mg/mL. Os quatro contêm os mesmos 10 mg de peptídeo — só muda o volume puxado por dose.",
+        "O volume de água é escolha sua, e é ele que determina a concentração: 1 mL de água bacteriostática dá 10 mg/mL, 2 mL dão 5 mg/mL, 4 mL dão 2,5 mg/mL e 5 mL dão 2 mg/mL. Os quatro contêm os mesmos 10 mg de peptídeo: só muda o volume puxado por dose.",
     },
     {
       question: "Como fazer o cálculo da reconstituição?",
@@ -398,7 +398,7 @@ const fr: PeptidePageContent = {
       heading: "Erreurs fréquentes dans le calcul d'une dose de peptide",
       lead: "La plupart des erreurs de calcul d'une dose de peptide sont des erreurs d'unité, et elles sont énormes : confondre les mcg et les mg fausse le volume d'un facteur 1 000, et lire une seringue U-40 comme une U-100 le fausse d'un facteur 2,5. Les deux donnent un nombre crédible sur la seringue.",
       body: [
-        "L'erreur suivante consiste à croire que le volume d'eau est imposé. Il n'existe pas de quantité standard d'eau bactériostatique pour un flacon de 10 mg — 2 mL donnent 5 mg/mL, 5 mL donnent 2 mg/mL — donc un nombre d'unités recopié du flacon de quelqu'un d'autre est faux sur le vôtre. Recalculez avec le volume que vous avez réellement ajouté.",
+        "L'erreur suivante consiste à croire que le volume d'eau est imposé. Il n'existe pas de quantité standard d'eau bactériostatique pour un flacon de 10 mg: 2 mL donnent 5 mg/mL, 5 mL donnent 2 mg/mL: donc un nombre d'unités recopié du flacon de quelqu'un d'autre est faux sur le vôtre. Recalculez avec le volume que vous avez réellement ajouté.",
         "Réutiliser un chiffre après avoir changé le mélange est la même erreur au ralenti. Si 250 mcg faisaient 12,5 unités sur votre flacon précédent, ils font 12,5 unités sur celui-ci uniquement à concentration identique. Refaites le calcul à chaque reconstitution.",
         "La poudre lyophilisée occupe elle-même un peu de volume : le volume final peut donc dépasser légèrement le volume d'eau que vous avez ajouté, et le calculateur n'en tient pas compte. Autre limite : un peptide étiqueté en unités internationales plutôt qu'en milligrammes n'entre pas dans un calcul en mg sans le facteur de conversion propre à ce produit.",
       ],
@@ -548,7 +548,7 @@ const es: PeptidePageContent = {
       heading: "Errores frecuentes al calcular una dosis de péptido",
       lead: "La mayoría de los errores al calcular una dosis de péptido son errores de unidad, y son enormes: confundir mcg con mg falsea el volumen por un factor de 1000, y leer una jeringa U-40 como si fuera U-100 lo falsea por un factor de 2,5. Los dos dan una cifra creíble en la jeringa.",
       body: [
-        "El error siguiente consiste en creer que el volumen de agua es fijo. No existe una cantidad estándar de agua bacteriostática para un vial de 10 mg —2 mL dan 5 mg/mL y 5 mL dan 2 mg/mL—, así que una cifra de unidades copiada del vial de otra persona está mal en el tuyo. Vuelve a calcular con el volumen que añadiste realmente.",
+        "El error siguiente consiste en creer que el volumen de agua es fijo. No existe una cantidad estándar de agua bacteriostática para un vial de 10 mg2 mL dan 5 mg/mL y 5 mL dan 2 mg/mL, , así que una cifra de unidades copiada del vial de otra persona está mal en el tuyo. Vuelve a calcular con el volumen que añadiste realmente.",
         "Reutilizar una cifra después de cambiar la mezcla es el mismo error a cámara lenta. Si 250 mcg eran 12,5 unidades en tu vial anterior, siguen siendo 12,5 unidades en este solo si la concentración es idéntica. Repite la cuenta cada vez que reconstituyes.",
         "El polvo liofilizado ocupa algo de espacio, así que el volumen final puede superar ligeramente el volumen de agua que añadiste, y la calculadora no lo tiene en cuenta. Otro límite: un péptido etiquetado en unidades internacionales y no en miligramos no entra en un cálculo en mg sin el factor de conversión propio de ese producto.",
       ],
@@ -636,49 +636,49 @@ const ru: PeptidePageContent = {
     {
       id: "how-to",
       heading: "Как пользоваться калькулятором пептидов",
-      lead: "Калькулятор пептидов работает с тремя числами: миллиграммы пептида, указанные на флаконе, миллилитры бактериостатической воды, которые вы добавили, и доза в мкг, которую вы собираетесь набрать. Введите все три — и вы получите объём в миллилитрах и то деление, до которого набирать раствор на инсулиновом шприце U-100.",
+      lead: "Калькулятор пептидов работает с тремя числами: миллиграммы пептида, указанные на флаконе, миллилитры бактериостатической воды, которые вы добавили, и доза в мкг, которую вы собираетесь набрать. Введите все три: и вы получите объём в миллилитрах и то деление, до которого набирать раствор на инсулиновом шприце U-100.",
       body: [
-        "Начните с флакона. Надпись «10 мг» на этикетке — это масса сухого пептида, а не объём: пока вы не добавили жидкость, измерять нечего. Введите 10 мг как количество во флаконе.",
-        "Затем укажите объём бактериостатической воды. Это тот объём, который вы вливаете во флакон, и выбираете его вы сами, в пределах вместимости флакона: 5 мл воды во флаконе на 10 мг дают концентрацию 2 мг/мл. Меньше воды — раствор крепче и объём на дозу меньше; больше воды — раствор слабее, а объём больше, и его легче отмерить.",
-        "Дозу вводите последней, в мкг, точно так, как она записана в назначении врача или в инструкции к препарату. Калькулятор не оценивает это число — он его переводит. Доза 250 мкг при концентрации 2 мг/мл занимает 0,125 мл, то есть 12,5 единицы на шприце U-100, а во флаконе на 10 мг содержится 40 таких доз.",
-        "Прежде чем набирать, посмотрите на схему шприца. Число единиц — это отметка, с которой вы совмещаете поршень; число в миллилитрах — та же величина в той единице измерения, что напечатана на цилиндре туберкулинового шприца. Оба числа описывают один и тот же объём.",
+        "Начните с флакона. Надпись «10 мг» на этикетке: это масса сухого пептида, а не объём: пока вы не добавили жидкость, измерять нечего. Введите 10 мг как количество во флаконе.",
+        "Затем укажите объём бактериостатической воды. Это тот объём, который вы вливаете во флакон, и выбираете его вы сами, в пределах вместимости флакона: 5 мл воды во флаконе на 10 мг дают концентрацию 2 мг/мл. Меньше воды: раствор крепче и объём на дозу меньше; больше воды: раствор слабее, а объём больше, и его легче отмерить.",
+        "Дозу вводите последней, в мкг, точно так, как она записана в назначении врача или в инструкции к препарату. Калькулятор не оценивает это число: он его переводит. Доза 250 мкг при концентрации 2 мг/мл занимает 0,125 мл, то есть 12,5 единицы на шприце U-100, а во флаконе на 10 мг содержится 40 таких доз.",
+        "Прежде чем набирать, посмотрите на схему шприца. Число единиц: это отметка, с которой вы совмещаете поршень; число в миллилитрах: та же величина в той единице измерения, что напечатана на цилиндре туберкулинового шприца. Оба числа описывают один и тот же объём.",
       ],
     },
     {
       id: "formula",
       heading: "Формула разведения пептидов",
-      lead: "Разведение пептида рассчитывается в два шага, и каждый из них — деление одного числа на другое: концентрация равна массе пептида, поделённой на объём воды, а объём дозы равен дозе, поделённой на концентрацию. Флакон на 10 мг, разведённый 5 мл бактериостатической воды, даёт 2 мг/мл, поэтому доза 250 мкг занимает 0,125 мл.",
+      lead: "Разведение пептида рассчитывается в два шага, и каждый из них: деление одного числа на другое: концентрация равна массе пептида, поделённой на объём воды, а объём дозы равен дозе, поделённой на концентрацию. Флакон на 10 мг, разведённый 5 мл бактериостатической воды, даёт 2 мг/мл, поэтому доза 250 мкг занимает 0,125 мл.",
       body: [
-        "Перед делением приведите всё к одной единице массы, иначе арифметика развалится. Микрограммы и миллиграммы отличаются в 1 000 раз: 250 мкг — это 0,25 мг, а 1 000 мкг — это 1 мг. Каждая путаница между ними — ошибка объёма в тысячу раз.",
-        "Пройдите пример по шагам. 10 мг пептида, поделённые на 5 мл воды, дают 2 мг/мл. Доза 250 мкг — это 0,25 мг. 0,25 мг поделить на 2 мг/мл — получается 0,125 мл. Это и есть ответ в миллилитрах; всё, что идёт после него, — смена масштаба, а не количества.",
-        "Число доз во флаконе выводится из тех же двух чисел: весь пептид поделить на дозу. 10 мг — это 10 000 мкг, а 10 000 поделить на 250 — получается 40 доз. Это быстрая проверка на здравый смысл: если калькулятор показывает, что во флаконе на 10 мг всего три дозы по 250 мкг, что-то введено неверно.",
+        "Перед делением приведите всё к одной единице массы, иначе арифметика развалится. Микрограммы и миллиграммы отличаются в 1 000 раз: 250 мкг: это 0,25 мг, а 1 000 мкг: это 1 мг. Каждая путаница между ними: ошибка объёма в тысячу раз.",
+        "Пройдите пример по шагам. 10 мг пептида, поделённые на 5 мл воды, дают 2 мг/мл. Доза 250 мкг: это 0,25 мг. 0,25 мг поделить на 2 мг/мл: получается 0,125 мл. Это и есть ответ в миллилитрах; всё, что идёт после него,: смена масштаба, а не количества.",
+        "Число доз во флаконе выводится из тех же двух чисел: весь пептид поделить на дозу. 10 мг: это 10 000 мкг, а 10 000 поделить на 250: получается 40 доз. Это быстрая проверка на здравый смысл: если калькулятор показывает, что во флаконе на 10 мг всего три дозы по 250 мкг, что-то введено неверно.",
       ],
     },
     {
       id: "chart",
       heading: "Таблица разведения пептидов",
-      lead: "Строки таблицы разведения пептидов — это арифметика, а не советы: каждая соединяет массу пептида с объёмом бактериостатической воды и показывает получившуюся концентрацию. 10 мг с 2 мл дают 5 мг/мл; те же 10 мг с 5 мл дают 2 мг/мл. Добавленная вода никогда не меняет массу пептида во флаконе.",
+      lead: "Строки таблицы разведения пептидов: это арифметика, а не советы: каждая соединяет массу пептида с объёмом бактериостатической воды и показывает получившуюся концентрацию. 10 мг с 2 мл дают 5 мг/мл; те же 10 мг с 5 мл дают 2 мг/мл. Добавленная вода никогда не меняет массу пептида во флаконе.",
       body: [
-        "Выбирайте строку по тому объёму, который вам удобно отмерять, а не по самому круглому числу. Высокая концентрация — меньше жидкости на инъекцию и меньше воды, стоящей во флаконе; низкая концентрация растягивает ту же дозу на большее число делений, и маленькие дозы становится легче прочитать точно.",
-        "Ни одна строка этой таблицы не говорит, сколько пептида брать. В каждой строке общая масса до и после смешивания одна и та же: вода меняет концентрацию и объём набора, но не количество пептида во флаконе. Дозу назначает врач, либо она указана в инструкции к препарату — таблица лишь показывает, что получается из конкретного разведения.",
+        "Выбирайте строку по тому объёму, который вам удобно отмерять, а не по самому круглому числу. Высокая концентрация: меньше жидкости на инъекцию и меньше воды, стоящей во флаконе; низкая концентрация растягивает ту же дозу на большее число делений, и маленькие дозы становится легче прочитать точно.",
+        "Ни одна строка этой таблицы не говорит, сколько пептида брать. В каждой строке общая масса до и после смешивания одна и та же: вода меняет концентрацию и объём набора, но не количество пептида во флаконе. Дозу назначает врач, либо она указана в инструкции к препарату: таблица лишь показывает, что получается из конкретного разведения.",
       ],
     },
     {
       id: "conversion",
       heading: "Перевод мкг в единицы инсулинового шприца",
-      lead: "Микрограммы переводятся в единицы инсулинового шприца одной формулой: разделите дозу в мкг на концентрацию в мг/мл, а результат — ещё на десять. При 2 мг/мл доза 250 мкг — это 250, поделённое на 20, то есть 12,5 единицы. Та же доза при 10 мг/мл — 2,5 единицы.",
+      lead: "Микрограммы переводятся в единицы инсулинового шприца одной формулой: разделите дозу в мкг на концентрацию в мг/мл, а результат: ещё на десять. При 2 мг/мл доза 250 мкг: это 250, поделённое на 20, то есть 12,5 единицы. Та же доза при 10 мг/мл: 2,5 единицы.",
       body: [
-        "Множитель десять берётся из шприца, а не из пептида. Одна единица на шприце U-100 — это 0,01 мл, поэтому 0,125 мл и есть 12,5 единицы. Умножить объём в миллилитрах на 100 — способ такой же надёжный, как формула выше.",
-        "Концентрация и единицы движутся в противоположные стороны. Удвойте концентрацию — единиц станет вдвое меньше, потому что та же масса пептида растворена во вдвое меньшем объёме. Поэтому в одной строке таблицы перевода стоят сначала 12,5 единицы, потом 5, потом 2,5: одна доза, три разведения, три разные отметки на цилиндре.",
-        "Прежде чем верить любому числу единиц, посмотрите, какой шприц у вас в руке. Шприц U-100 размечен на 100 единиц в миллилитре, шприц U-40 — на 40 единиц в миллилитре, и те же 0,125 мл дадут на нём 5 единиц. Единица — это деление шкалы, напечатанной на цилиндре, а не постоянное количество.",
+        "Множитель десять берётся из шприца, а не из пептида. Одна единица на шприце U-100: это 0,01 мл, поэтому 0,125 мл и есть 12,5 единицы. Умножить объём в миллилитрах на 100: способ такой же надёжный, как формула выше.",
+        "Концентрация и единицы движутся в противоположные стороны. Удвойте концентрацию: единиц станет вдвое меньше, потому что та же масса пептида растворена во вдвое меньшем объёме. Поэтому в одной строке таблицы перевода стоят сначала 12,5 единицы, потом 5, потом 2,5: одна доза, три разведения, три разные отметки на цилиндре.",
+        "Прежде чем верить любому числу единиц, посмотрите, какой шприц у вас в руке. Шприц U-100 размечен на 100 единиц в миллилитре, шприц U-40: на 40 единиц в миллилитре, и те же 0,125 мл дадут на нём 5 единиц. Единица: это деление шкалы, напечатанной на цилиндре, а не постоянное количество.",
       ],
     },
     {
       id: "u100",
       heading: "Почему на шприце U-100 в миллилитре 100 единиц",
-      lead: "U-100 — это стандарт концентрации инсулина: 100 международных единиц в миллилитре. Цилиндр размечен так, что 100 единиц занимают ровно 1 мл, а значит, одна единица — это 0,01 мл. Для разведённого пептида эта шкала ничего не говорит об инсулине: это просто точная линейка для сотых долей миллилитра.",
+      lead: "U-100: это стандарт концентрации инсулина: 100 международных единиц в миллилитре. Цилиндр размечен так, что 100 единиц занимают ровно 1 мл, а значит, одна единица: это 0,01 мл. Для разведённого пептида эта шкала ничего не говорит об инсулине: это просто точная линейка для сотых долей миллилитра.",
       body: [
-        "Объём шприца и шкала единиц — разные вещи. Шприц U-100 на 0,3 мл размечен до 30 единиц, на 0,5 мл — до 50, на 1 мл — до 100, но единица во всех трёх равна 0,01 мл. Набор в 12,5 единицы поместится в любой из них; 60 единиц в первые два не войдут.",
+        "Объём шприца и шкала единиц: разные вещи. Шприц U-100 на 0,3 мл размечен до 30 единиц, на 0,5 мл: до 50, на 1 мл: до 100, но единица во всех трёх равна 0,01 мл. Набор в 12,5 единицы поместится в любой из них; 60 единиц в первые два не войдут.",
         "Маленький цилиндр читается легче. На шприце объёмом 0,3 мл деления стоят дальше друг от друга, и 12,5 единицы отчётливо попадает между двумя штрихами, а не жмётся к ним. Если рассчитанный объём туда укладывается, маленький шприц обычно даёт более точный набор.",
         "Деления по половине единицы напечатаны не на каждом шприце. Некоторые цилиндры размечены только по целым единицам, и тогда 12,5 единицы приходится прикидывать между двумя штрихами или менять разведение так, чтобы число легло на напечатанную отметку. Посмотрите на свой шприц, прежде чем полагаться на точность, которую подразумевает калькулятор.",
       ],
@@ -686,27 +686,27 @@ const ru: PeptidePageContent = {
     {
       id: "water",
       heading: "Бактериостатическая вода или стерильная?",
-      lead: "Бактериостатическая вода — это стерильная вода с 0,9 % бензилового спирта, консерванта, который сдерживает рост бактерий и позволяет прокалывать флакон не один раз. В стерильной воде консерванта нет, поэтому после прокола пробки она уже не защищает содержимое от загрязнения между двумя наборами.",
+      lead: "Бактериостатическая вода: это стерильная вода с 0,9 % бензилового спирта, консерванта, который сдерживает рост бактерий и позволяет прокалывать флакон не один раз. В стерильной воде консерванта нет, поэтому после прокола пробки она уже не защищает содержимое от загрязнения между двумя наборами.",
       body: [
-        "На арифметику не влияет ни та, ни другая. 5 мл — это 5 мл, и флакон на 10 мг с любой из них даёт 2 мг/мл. Выбор влияет на то, как долго разведённый флакон останется пригодным и как его хранить, но не на объём, который вы набираете.",
-        "Берите тот растворитель, который назван в инструкции к препарату. Для одних пептидов указана бактериостатическая вода, для других — стерильная, для третьих — совсем другой растворитель; сам бензиловый спирт и есть причина, по которой отдельные препараты никогда не разводят бактериостатической водой. Когда инструкция и сообщение на форуме расходятся, последнее слово за инструкцией.",
-        "Вливайте воду медленно по внутренней стенке флакона, а не струёй на порошок, и дайте флакону постоять, пока раствор не станет прозрачным. Не встряхивайте флакон. Пептиды — хрупкие молекулы, и взбалтывание разрушает их, ничего не меняя в том, что считает калькулятор.",
+        "На арифметику не влияет ни та, ни другая. 5 мл: это 5 мл, и флакон на 10 мг с любой из них даёт 2 мг/мл. Выбор влияет на то, как долго разведённый флакон останется пригодным и как его хранить, но не на объём, который вы набираете.",
+        "Берите тот растворитель, который назван в инструкции к препарату. Для одних пептидов указана бактериостатическая вода, для других: стерильная, для третьих: совсем другой растворитель; сам бензиловый спирт и есть причина, по которой отдельные препараты никогда не разводят бактериостатической водой. Когда инструкция и сообщение на форуме расходятся, последнее слово за инструкцией.",
+        "Вливайте воду медленно по внутренней стенке флакона, а не струёй на порошок, и дайте флакону постоять, пока раствор не станет прозрачным. Не встряхивайте флакон. Пептиды: хрупкие молекулы, и взбалтывание разрушает их, ничего не меняя в том, что считает калькулятор.",
       ],
     },
     {
       id: "mistakes",
       heading: "Частые ошибки в расчёте дозы пептида",
-      lead: "Большинство ошибок в расчёте дозы пептида — ошибки единиц измерения, и они огромные: путаница микрограммов с миллиграммами сдвигает запятую на три знака, а шприц U-40, прочитанный как U-100, искажает объём в 2,5 раза. И то и другое даёт число, которое на цилиндре выглядит правдоподобно.",
+      lead: "Большинство ошибок в расчёте дозы пептида: ошибки единиц измерения, и они огромные: путаница микрограммов с миллиграммами сдвигает запятую на три знака, а шприц U-40, прочитанный как U-100, искажает объём в 2,5 раза. И то и другое даёт число, которое на цилиндре выглядит правдоподобно.",
       body: [
-        "Следом идёт уверенность, что объём воды задан заранее. Стандартного количества бактериостатической воды для флакона на 10 мг не существует — 2 мл дают 5 мг/мл, а 5 мл дают 2 мг/мл, — поэтому число единиц, списанное с чужого флакона, на вашем окажется неверным. Пересчитайте по тому объёму, который вы действительно добавили.",
-        "Взять старую цифру после смены разведения — та же ошибка, только медленнее. Если на прошлом флаконе 250 мкг давали 12,5 единицы, то на этом столько же получится только при той же концентрации. Пересчитывайте каждый раз, когда разводите новый флакон.",
-        "Проверьте отдельно ещё две детали. Лиофилизированный порошок сам занимает немного объёма, поэтому итоговой жидкости может оказаться чуть больше, чем воды, которую вы влили, — калькулятор этого не учитывает. И пептид, маркированный в международных единицах, а не в миллиграммах, не подставить в расчёт по мг без коэффициента пересчёта именно для этого препарата.",
+        "Следом идёт уверенность, что объём воды задан заранее. Стандартного количества бактериостатической воды для флакона на 10 мг не существует: 2 мл дают 5 мг/мл, а 5 мл дают 2 мг/мл,: поэтому число единиц, списанное с чужого флакона, на вашем окажется неверным. Пересчитайте по тому объёму, который вы действительно добавили.",
+        "Взять старую цифру после смены разведения: та же ошибка, только медленнее. Если на прошлом флаконе 250 мкг давали 12,5 единицы, то на этом столько же получится только при той же концентрации. Пересчитывайте каждый раз, когда разводите новый флакон.",
+        "Проверьте отдельно ещё две детали. Лиофилизированный порошок сам занимает немного объёма, поэтому итоговой жидкости может оказаться чуть больше, чем воды, которую вы влили,: калькулятор этого не учитывает. И пептид, маркированный в международных единицах, а не в миллиграммах, не подставить в расчёт по мг без коэффициента пересчёта именно для этого препарата.",
       ],
     },
     {
       id: "faq",
       heading: "Частые вопросы",
-      lead: "Ниже собраны частые вопросы о разведении пептидов, объёме бактериостатической воды и единицах инсулинового шприца U-100. В каждом ответе работают те же два шага, что и в калькуляторе: массу пептида поделить на объём воды — получится концентрация, дозу поделить на эту концентрацию — получится объём.",
+      lead: "Ниже собраны частые вопросы о разведении пептидов, объёме бактериостатической воды и единицах инсулинового шприца U-100. В каждом ответе работают те же два шага, что и в калькуляторе: массу пептида поделить на объём воды: получится концентрация, дозу поделить на эту концентрацию: получится объём.",
       body: [],
     },
   ],
@@ -737,7 +737,7 @@ const ru: PeptidePageContent = {
     {
       question: "Как рассчитать разведение пептида?",
       answer:
-        "Поделите массу пептида на объём бактериостатической воды — получите концентрацию, затем поделите свою дозу на эту концентрацию — получите объём набора. Флакон на 10 мг с 5 мл воды даёт 2 мг/мл, поэтому доза 250 мкг — это 0,125 мл, то есть 12,5 единицы на шприце U-100.",
+        "Поделите массу пептида на объём бактериостатической воды: получите концентрацию, затем поделите свою дозу на эту концентрацию: получите объём набора. Флакон на 10 мг с 5 мл воды даёт 2 мг/мл, поэтому доза 250 мкг: это 0,125 мл, то есть 12,5 единицы на шприце U-100.",
     },
     {
       question: "Сколько мл бактериостатической воды добавлять к пептиду?",
@@ -747,32 +747,32 @@ const ru: PeptidePageContent = {
     {
       question: "Сколько мл добавить, чтобы развести 10 мг?",
       answer:
-        "Подходит любой объём примерно от 1 мл до вместимости флакона, и каждый даёт свою концентрацию: 1 мл — 10 мг/мл, 2 мл — 5 мг/мл, 5 мл — 2 мг/мл. Возьмите объём, названный в инструкции к препарату, и рассчитайте дозу исходя из получившейся концентрации.",
+        "Подходит любой объём примерно от 1 мл до вместимости флакона, и каждый даёт свою концентрацию: 1 мл: 10 мг/мл, 2 мл: 5 мг/мл, 5 мл: 2 мг/мл. Возьмите объём, названный в инструкции к препарату, и рассчитайте дозу исходя из получившейся концентрации.",
     },
     {
       question: "Как развести 30 мг пептида?",
       answer:
-        "Влейте выбранный объём бактериостатической воды медленно по стенке флакона и дайте порошку раствориться без встряхивания. 3 мл во флакон на 30 мг дают 10 мг/мл, а 6 мл дают 5 мг/мл. Поделите 30 мг на добавленные миллилитры — получите концентрацию, затем переведите по ней свою дозу.",
+        "Влейте выбранный объём бактериостатической воды медленно по стенке флакона и дайте порошку раствориться без встряхивания. 3 мл во флакон на 30 мг дают 10 мг/мл, а 6 мл дают 5 мг/мл. Поделите 30 мг на добавленные миллилитры: получите концентрацию, затем переведите по ней свою дозу.",
     },
     {
       question: "Сколько воды на 10 мг пептида?",
       answer:
-        "Объём воды выбираете вы, и он определяет концентрацию: 1 мл бактериостатической воды даёт 10 мг/мл, 2 мл — 5 мг/мл, 4 мл — 2,5 мг/мл, 5 мл — 2 мг/мл. Во всех четырёх случаях в растворе те же 10 мг пептида; меняется только объём, который вы набираете на дозу.",
+        "Объём воды выбираете вы, и он определяет концентрацию: 1 мл бактериостатической воды даёт 10 мг/мл, 2 мл: 5 мг/мл, 4 мл: 2,5 мг/мл, 5 мл: 2 мг/мл. Во всех четырёх случаях в растворе те же 10 мг пептида; меняется только объём, который вы набираете на дозу.",
     },
     {
       question: "Как вообще посчитать разведение?",
       answer:
-        "В два действия. Сначала масса пептида, поделённая на объём воды, даёт концентрацию в мг/мл. Затем ваша доза, поделённая на эту концентрацию, даёт объём в мл. Умножьте этот объём на 100 — получите единицы на шприце U-100. Микрограммы переведите в миллиграммы заранее: 250 мкг — это 0,25 мг.",
+        "В два действия. Сначала масса пептида, поделённая на объём воды, даёт концентрацию в мг/мл. Затем ваша доза, поделённая на эту концентрацию, даёт объём в мл. Умножьте этот объём на 100: получите единицы на шприце U-100. Микрограммы переведите в миллиграммы заранее: 250 мкг: это 0,25 мг.",
     },
     {
       question: "Сколько единиц в 250 мкг на инсулиновом шприце?",
       answer:
-        "Число единиц зависит от концентрации в вашем флаконе. На шприце U-100 250 мкг — это 12,5 единицы при 2 мг/мл, 5 единиц при 5 мг/мл и 2,5 единицы при 10 мг/мл. Для любого другого разведения поделите дозу в мкг на концентрацию в мг/мл, а результат — ещё на десять.",
+        "Число единиц зависит от концентрации в вашем флаконе. На шприце U-100 250 мкг: это 12,5 единицы при 2 мг/мл, 5 единиц при 5 мг/мл и 2,5 единицы при 10 мг/мл. Для любого другого разведения поделите дозу в мкг на концентрацию в мг/мл, а результат: ещё на десять.",
     },
     {
       question: "Что означает U-100 на инсулиновом шприце?",
       answer:
-        "U-100 означает, что цилиндр размечен под концентрацию 100 единиц в миллилитре: одна единица равна 0,01 мл, а 100 единиц заполняют 1 мл. Шприцы U-40 размечены иначе — 40 единиц в миллилитре. Объём, прочитанный не по той шкале, даёт ошибку в 2,5 раза.",
+        "U-100 означает, что цилиндр размечен под концентрацию 100 единиц в миллилитре: одна единица равна 0,01 мл, а 100 единиц заполняют 1 мл. Шприцы U-40 размечены иначе: 40 единиц в миллилитре. Объём, прочитанный не по той шкале, даёт ошибку в 2,5 раза.",
     },
   ],
   disclaimer:
@@ -787,7 +787,7 @@ const zhCN: PeptidePageContent = {
       heading: "多肽计算器怎么用",
       lead: "多肽计算器只要三个数字：西林瓶标签上的多肽毫克数、你加进去的抑菌水毫升数，以及你要抽取的剂量微克数。三个都填好，你就拿到对应的毫升体积，以及 U-100 胰岛素注射器上该抽取的那一格刻度。",
       body: [
-        "先看西林瓶。标签写 10 mg 指的是干粉的质量，不是体积——没加液体之前没有什么可量。把 10 mg 填进西林瓶用量。",
+        "先看西林瓶。标签写 10 mg 指的是干粉的质量，不是体积, , 没加液体之前没有什么可量。把 10 mg 填进西林瓶用量。",
         "接着填抑菌水。这是你推进瓶里的体积，在西林瓶容量之内由你定：10 mg 的瓶加 5 mL 水，浓度就是 2 mg/mL。水少，溶液更浓，每次抽的体积更小；水多，溶液更稀，体积更大也更好量。",
         "剂量最后填，写成 mcg，照处方或产品标签上的数字填。计算器不评判这个数字，它只做换算。2 mg/mL 下的 250 mcg 剂量是 0.125 mL，在 U-100 注射器上是 12.5 单位，一瓶 10 mg 的多肽装得下 40 剂。",
         "抽之前先看注射器示意图。单位数是你对齐活塞的那一格；毫升数是同一个量，换成结核菌素注射器针筒上印的那种单位。两个数字说的是同一个体积。",
@@ -800,7 +800,7 @@ const zhCN: PeptidePageContent = {
       body: [
         "除之前先把质量统一成一个单位，不然整个算式就全错了。微克和毫克差 1000 倍：250 mcg 是 0.25 mg，1000 mcg 是 1 mg。两者混用一次，抽出来的体积就差 1000 倍。",
         "把这个例子一步步走完。10 mg 多肽除以 5 mL 水是 2 mg/mL。250 mcg 剂量是 0.25 mg。0.25 mg 除以 2 mg/mL 是 0.125 mL。这个毫升数就是答案，后面所有换算只是换刻度，不是换量。",
-        "每瓶剂量数出自同样两个数：总多肽量除以单次剂量。10 mg 是 10000 mcg，10000 除以 250 得 40 剂。这个数字顺手能当校验用——如果计算器说 10 mg 的瓶只有三剂 250 mcg，你填的数里有一项错了。",
+        "每瓶剂量数出自同样两个数：总多肽量除以单次剂量。10 mg 是 10000 mcg，10000 除以 250 得 40 剂。这个数字顺手能当校验用, , 如果计算器说 10 mg 的瓶只有三剂 250 mcg，你填的数里有一项错了。",
       ],
     },
     {
@@ -809,7 +809,7 @@ const zhCN: PeptidePageContent = {
       lead: "多肽复溶对照表的每一行都是算术，不是推荐用量：一行把一个多肽质量和一个抑菌水体积配在一起，给出得到的浓度。10 mg 配 2 mL 得 5 mg/mL，同样的 10 mg 配 5 mL 得 2 mg/mL。加水从来不改变瓶里的多肽质量。",
       body: [
         "按你想量的体积挑一行，不要挑那个看起来最整的数字。浓度高，每次注射的液体少，瓶里搁着的水也少；浓度低，同一个剂量摊在更多格刻度上，小剂量更容易读准。",
-        "这张表里没有任何一行告诉你该用多少多肽。每一行混合前后的总质量都一样——加水改变的是浓度和你抽取的体积，不是瓶里多肽的量。剂量来自给你开药的医生或产品标签，表只告诉你某个配比算出来是多少。",
+        "这张表里没有任何一行告诉你该用多少多肽。每一行混合前后的总质量都一样, , 加水改变的是浓度和你抽取的体积，不是瓶里多肽的量。剂量来自给你开药的医生或产品标签，表只告诉你某个配比算出来是多少。",
       ],
     },
     {
@@ -847,7 +847,7 @@ const zhCN: PeptidePageContent = {
       heading: "多肽剂量计算的常见错误",
       lead: "多肽剂量算错，多数是单位错，而且错得很大：微克和毫克搞混，小数点挪了三位，结果差 1000 倍；把 U-40 注射器当成 U-100 来读，体积差 2.5 倍。算出来的数字在针筒上都像个正常数字。",
       body: [
-        "另一个常见错误是以为加水量是固定的。10 mg 的西林瓶没有标准加水量——2 mL 得 5 mg/mL，5 mL 得 2 mg/mL——所以从别人瓶子上抄来的单位数，在你的瓶上是错的。按你实际加进去的体积重算。",
+        "另一个常见错误是以为加水量是固定的。10 mg 的西林瓶没有标准加水量, , 2 mL 得 5 mg/mL，5 mL 得 2 mg/mL, , 所以从别人瓶子上抄来的单位数，在你的瓶上是错的。按你实际加进去的体积重算。",
         "换了配比还沿用旧数字，本质上是同一个错误，只是不容易当场发现。上一瓶 250 mcg 是 12.5 单位，这一瓶也是 12.5 单位，只在浓度完全相同时成立。每复溶一瓶就重算一次。",
         "还有两个小问题值得查一下。冻干粉自己也占一点体积，最后的液体可能比你加进去的水略多一些，而计算器假设它不占；还有，用国际单位而不是毫克标注的多肽，没有那个产品专用的换算系数，填不进按 mg 算的计算器。",
       ],
@@ -891,7 +891,7 @@ const zhCN: PeptidePageContent = {
     {
       question: "多肽要加多少 mL 抑菌水？",
       answer:
-        "西林瓶装得下的任何体积都可以——加多少定的是浓度，不是药效。10 mg 的瓶加 2 mL 得 5 mg/mL，加 5 mL 得 2 mg/mL。体积大一些，小剂量在注射器上更好读。加水量按产品标签写的溶剂体积来。",
+        "西林瓶装得下的任何体积都可以, , 加多少定的是浓度，不是药效。10 mg 的瓶加 2 mL 得 5 mg/mL，加 5 mL 得 2 mg/mL。体积大一些，小剂量在注射器上更好读。加水量按产品标签写的溶剂体积来。",
     },
     {
       question: "10 mg 的多肽用多少 mL 复溶？",

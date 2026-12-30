@@ -1,6 +1,6 @@
 export const SiteConfig = {
   title: "Settable",
-  description: "Modern workout tracker and daily nutrition log — train smarter and fuel better in one calm workspace",
+  description: "Workout tracker and daily nutrition log in one place.",
   keywords: [
     "fitness",
     "workout tracker",

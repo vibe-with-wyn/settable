@@ -9,7 +9,7 @@ export const PEPTIDE_CALCULATOR_SEO: Record<
   }
 > = {
   en: {
-    title: "Peptide Calculator — Reconstitution, Dosage & Syringe Units",
+    title: "Peptide Calculator: Reconstitution, Dosage & Syringe Units",
     description:
       "Free peptide calculator: enter vial size, bacteriostatic water and dose to get the exact units to draw on a U-100 insulin syringe.",
     keywords: [
@@ -29,7 +29,7 @@ export const PEPTIDE_CALCULATOR_SEO: Record<
     ],
   },
   es: {
-    title: "Calculadora de Péptidos — Reconstitución, Dosis y Unidades",
+    title: "Calculadora de Péptidos: Reconstitución, Dosis y Unidades",
     description:
       "Calculadora de péptidos gratuita: introduce los mg del vial, el agua bacteriostática y la dosis para saber cuántas unidades cargar en una jeringa U-100.",
     keywords: [
@@ -44,7 +44,7 @@ export const PEPTIDE_CALCULATOR_SEO: Record<
     ],
   },
   fr: {
-    title: "Calculateur de Peptides — Reconstitution, Dose et Unités",
+    title: "Calculateur de Peptides: Reconstitution, Dose et Unités",
     description:
       "Calculateur de peptides gratuit : indiquez les mg du flacon, l'eau bactériostatique et la dose pour obtenir les unités exactes à prélever sur une seringue U-100.",
     keywords: [
@@ -60,7 +60,7 @@ export const PEPTIDE_CALCULATOR_SEO: Record<
     ],
   },
   pt: {
-    title: "Calculadora de Peptídeos — Reconstituição, Dose e Unidades",
+    title: "Calculadora de Peptídeos: Reconstituição, Dose e Unidades",
     description:
       "Calculadora de peptídeos gratuita: informe os mg do frasco, a água bacteriostática e a dose para saber quantas unidades puxar em uma seringa U-100.",
     keywords: [
@@ -75,7 +75,7 @@ export const PEPTIDE_CALCULATOR_SEO: Record<
     ],
   },
   ru: {
-    title: "Калькулятор пептидов — разведение, доза и единицы шприца",
+    title: "Калькулятор пептидов: разведение, доза и единицы шприца",
     description:
       "Бесплатный калькулятор пептидов: укажите мг во флаконе, объём воды и дозу, чтобы узнать точное количество единиц на инсулиновом шприце U-100.",
     keywords: [
@@ -89,7 +89,7 @@ export const PEPTIDE_CALCULATOR_SEO: Record<
     ],
   },
   "zh-CN": {
-    title: "多肽计算器 — 复溶、剂量与注射器单位换算",
+    title: "多肽计算器: 复溶、剂量与注射器单位换算",
     description: "免费多肽计算器：输入西林瓶毫克数、抑菌水体积和目标剂量，即可得出 U-100 胰岛素注射器上需要抽取的精确刻度。",
     keywords: [
       "多肽计算器",

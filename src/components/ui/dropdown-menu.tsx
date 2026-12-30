@@ -80,7 +80,7 @@ const DropdownMenuItem = React.forwardRef<
 >(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     className={cn(
-      "relative flex min-h-[38px] cursor-pointer select-none items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#111518] outline-none transition-colors duration-100 hover:bg-black/[0.04] focus:bg-black/[0.05] data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:text-[#F5F7F9] dark:hover:bg-white/[0.07] dark:focus:bg-white/[0.08]",
+      "relative flex min-h-[40px] cursor-pointer select-none items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#111518] outline-none transition-colors duration-100 hover:bg-black/[0.05] hover:text-[#111518] focus:bg-black/[0.05] focus:text-[#111518] data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:text-[#F5F7F9] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F7F9] dark:focus:bg-white/[0.08] dark:focus:text-[#F5F7F9]",
       inset && "pl-8",
       className,
     )}

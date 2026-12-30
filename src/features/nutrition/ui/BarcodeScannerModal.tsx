@@ -76,7 +76,7 @@ export function BarcodeScannerModal({ open, onClose, onFoodFound }: BarcodeScann
       }
     ).BarcodeDetector;
     if (!BarcodeDetectorCtor) {
-      setStatus("Live camera barcode detection isn't supported in this browser — type the barcode digits below.");
+      setStatus("Live camera scanning is not supported in this browser. Type the barcode digits below.");
       return;
     }
 
@@ -127,7 +127,7 @@ export function BarcodeScannerModal({ open, onClose, onFoodFound }: BarcodeScann
         <DialogHeader>
           <DialogTitle>Free Barcode Lookup</DialogTitle>
           <DialogDescription>
-            Scan any packaged food barcode or type the EAN/UPC digits — powered by Open Food Facts, always free.
+            Scan any packaged food barcode or type the EAN/UPC digits. Powered by Open Food Facts, free for everyone.
           </DialogDescription>
         </DialogHeader>
 
