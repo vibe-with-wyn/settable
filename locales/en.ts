@@ -161,7 +161,7 @@ export default {
     // Mission Banner
     mission: {
       supporters_count: "Early Access",
-      supporters_text: "— every feature live in v1 is 100% free right now",
+      supporters_text: "Every feature in v1 is free right now",
       limited: "Planned Pro",
       early_access: "$7.99/mo or $49/yr via Polar.sh",
     },
@@ -289,7 +289,7 @@ export default {
         {
           question: "Is Settable really free right now?",
           answer:
-            "Yes. During v1 Early Access, every feature live in Settable — workouts, progress charts, camera barcode scanning, macro tracking, and CSV import — is 100% free with no credit card required.",
+            "Yes. During v1 Early Access, workouts, progress charts, camera barcode scanning, macro tracking, and CSV import are free with no credit card required.",
         },
         {
           question: "Will barcode scanning or workout history ever be paywalled?",
@@ -350,7 +350,7 @@ export default {
     final_cta: {
       motivation: "Train freely",
       title: "Start logging in under a minute",
-      subtitle: "Workouts, progress charts, barcode macro tracking, and CSV import — free during Early Access.",
+      subtitle: "Workouts, progress charts, barcode macro tracking, and CSV import are free during Early Access.",
       values: [
         {
           title: "No Core Paywalls",
@@ -367,7 +367,7 @@ export default {
       ],
       quote: {
         text: "Your workout history and daily nutrition shouldn't be locked behind a paywall.",
-        author: "— Settable",
+        author: "Settable",
       },
     },
 
@@ -612,7 +612,7 @@ export default {
         warm_up: {
           name: "Warm Up Zone",
           intensity: "50-60%",
-          benefits: "🧘 Perfect warm-up",
+          benefits: "Easy warm-up",
           example: "Slow walk",
           duration: "5-10 minutes",
           description: "Very light intensity for warming up and cooling down",
@@ -620,7 +620,7 @@ export default {
         fat_burn: {
           name: "Fat Burn Zone",
           intensity: "60-70%",
-          benefits: "🔥 Maximum fat burning",
+          benefits: "Steady fat oxidation",
           example: "Light jogging",
           duration: "20-40 minutes",
           description: "Light intensity, comfortable pace for longer workouts",
@@ -628,7 +628,7 @@ export default {
         aerobic: {
           name: "Aerobic Zone",
           intensity: "70-80%",
-          benefits: "💪 Improves cardiovascular",
+          benefits: "Builds aerobic capacity",
           example: "Moderate run",
           duration: "10-40 minutes",
           description: "Moderate intensity, sustainable for extended periods",
@@ -636,7 +636,7 @@ export default {
         anaerobic: {
           name: "Anaerobic Zone",
           intensity: "80-90%",
-          benefits: "⚡ Increases speed",
+          benefits: "Raises lactate threshold and speed",
           example: "Short sprint",
           duration: "2-10 minutes",
           description: "Hard intensity, challenging but sustainable for short periods",
@@ -644,7 +644,7 @@ export default {
         vo2_max: {
           name: "VO2 Max Zone",
           intensity: "90-100%",
-          benefits: "🏆 Maximum performance",
+          benefits: "Peak VO2 max output",
           example: "Sprint",
           duration: "30 seconds - 2 minutes",
           description: "Maximum intensity, only sustainable for very short bursts",
@@ -825,7 +825,7 @@ export default {
           title: "Zone 4-5",
           description: "20-30 min",
         },
-        tips: "💡 Adapt this plan according to your level and goals!",
+        tips: "Adjust this weekly schedule to match your fitness level and training goals.",
         cta: "⬆️ Calculate my zones now",
       },
       seo_faq_title: "Frequently Asked Questions about Heart Rate Zones",
@@ -900,7 +900,7 @@ export default {
       step_2_title: "How much peptide is in your vial?",
       step_2_hint: "the amount of powder written on the label",
       step_3_title: "How much bac water did you put in the vial?",
-      step_3_hint: "bacteriostatic water — the sterile water that dissolves the powder",
+      step_3_hint: "bacteriostatic water (the sterile water that dissolves the powder)",
       step_4_title: "What dose do you want to inject?",
       step_4_hint: "per injection",
       step_4_reverse_title: "How many units do you want to draw?",
@@ -912,7 +912,7 @@ export default {
       mode_forward: "Dose → units",
       mode_reverse: "Units → dose",
       overflow: "{units} units exceed the {syringe} syringe ({capacity} u). Use a bigger syringe, or dilute with more water.",
-      disclaimer_summary: "Conversion tool only — read the disclaimer",
+      disclaimer_summary: "Conversion tool only. Read the disclaimer",
       vial_summary: "{conc} mg/mL · {doses} doses",
       recap: {
         mix: "{mg} mg + {ml} mL",
@@ -1390,7 +1390,7 @@ export default {
   email_sent: "Email sent",
   cant_send_email: "Can't send email",
   logout: "Logout",
-  verify_email: "Verify your email. ⚠️ Don't forget to check your spam folder.",
+  verify_email: "Verify your email. Check your spam folder if you do not see it.",
   verify_email_subtitle: "Please verify your email to continue.",
   resend_email: "Resend email",
   resend_email_countdown: "Resend email in {seconds} seconds",
@@ -1464,48 +1464,47 @@ export default {
           "<li>Import your existing workout history from Strong, Hevy, or FitNotes straight from the top bar</li><li>Opened weight progression, estimated 1RM, and weekly volume charts for free</li><li>Seeded 800+ public-domain exercises into Settable</li>",
       },
       note_2025_08_18: {
-        title: "🏆 New Leaderboard Feature!",
+        title: "Leaderboard",
         content:
-          "<li>New <strong>leaderboard</strong> to compete with other workout champions</li><li>View rankings by <strong>all-time, monthly, and weekly</strong> periods</li><li>Track your position among the top performers</li><li>Motivate yourself to climb the rankings! 🚀</li>",
+          "<li>Added a <strong>leaderboard</strong> to compare sessions with other lifters</li><li>Filter rankings by <strong>all-time, monthly, and weekly</strong> windows</li><li>See your current rank at a glance</li>",
       },
       note_2025_07_09: {
-        title: "🎯 Exercise Selection, Favorites & New Tools",
+        title: "Exercise picker, favorites, and tools",
         content:
-          "<li>New <strong>exercise selection</strong> during workout creation (step 3)</li><li><strong>Favorite exercises</strong> system to mark your preferred movements</li><li>New <em>fitness tools</em>: BMI calculator and heart rate zones</li><li>Improved program cards</li><li>New contributors join the project! 🚀</li>",
+          "<li>Added an <strong>exercise picker</strong> in step 3 of the workout builder</li><li>Added <strong>favorites</strong> so you can save go-to movements</li><li>Added BMI and heart rate zone calculators</li><li>Updated program cards</li>",
       },
       note_2025_07_02: {
-        title: "🛠️ Self-Hosting, Russian & New Tools",
+        title: "Self-hosting, Russian, and calorie calculator",
         content:
-          "Improved <strong>self-hosting</strong> capabilities, added <strong>Russian language</strong> support, and introduced new <em>fitness tools</em> including a calorie calculator. 🚀",
+          "<li>Improved self-hosting setup</li><li>Added Russian language support</li><li>Added a calorie calculator under Tools</li>",
       },
       note_2025_06_23: {
-        title: "🇵🇹 Portuguese Support & Donation Banner",
+        title: "Portuguese support",
         content:
-          "The app now supports <strong>Portuguese</strong>! We've also added a <em>donation banner</em> to help support the ongoing costs of the project via <a href='https://github.com/sponsors/snouzy' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>GitHub Sponsors</a> or <a href='https://ko-fi.com/Settable' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Ko-fi</a>. 🙏",
+          "<li>Added Portuguese translation across the app</li>",
       },
       note_2025_06_22: {
-        title: "🌍 New Languages & Performance Boost!",
+        title: "New languages and faster drag-and-drop",
         content:
-          "The app is now available in Chinese and Russian! We've also improved drag'n'drop performance for a smoother experience. ⚡",
+          "<li>Added Chinese and Russian translations</li><li>Sped up exercise reordering in the workout builder</li>",
       },
       note_2025_06_19: {
-        title: "📱 Now Available as a PWA!",
+        title: "Installable PWA support",
         content:
-          "Settable v1.2 is now a Progressive Web App! Install it on your phone for a native app experience with offline access. 🚀",
+          "<li>Settable can now be installed to your phone home screen as a Progressive Web App with offline caching</li>",
       },
       note_2025_06_18: {
-        title:
-          "🚀 Featured #1 on <a href='https://news.ycombinator.com/item?id=44309320' target='_blank' rel='noopener' class='text-blue-500 hover:underline'>Hacker News</a>!",
+        title: "Featured on Hacker News",
         content:
-          "Settable reached the top spot on Hacker News! Thanks to everyone for the amazing support and welcome to all the new users! 💪",
+          "<li>Settable reached the front page of <a href='https://news.ycombinator.com/item?id=44309320' target='_blank' rel='noopener'>Hacker News</a>. Thanks to everyone who tried it and shared feedback</li>",
       },
       note_2025_06_01: {
-        title: "🎉 New: Release Notes Dialog",
-        content: "You can now view what's new directly from the header! Stay tuned for more updates.",
+        title: "Release notes dialog",
+        content: "<li>You can now view recent updates directly from the header</li>",
       },
       note_2025_05_20: {
-        title: "UI Improvements",
-        content: "Improved mobile responsiveness and added subtle hover effects to buttons.",
+        title: "UI improvements",
+        content: "<li>Improved mobile layouts and button states across the app</li>",
       },
     },
   },
@@ -1520,7 +1519,7 @@ export default {
   donation_modal: {
     support_via: "Support via...",
     title: "Support the project",
-    congrats: "Congratulations on your workout! 🎉",
+    congrats: "Workout complete.",
     subtitle: "This app helps you for free, but it has a real cost for me...",
     costs_title: "The reality of costs",
     costs_description: "Currently, donations don't even cover basic costs: servers, authentication, infrastructure, database, etc.",
@@ -1532,7 +1531,7 @@ export default {
     impact_title: "Your impact",
     impact_3_euros: "• Even €3 covers 1 week of server",
     impact_support: "• Your support keeps the app free for everyone",
-    impact_footer: "Every donation, even small, makes a real difference! 🙏",
+    impact_footer: "Every contribution helps keep Settable running.",
     later_button: "Later",
     support_button: "Support the project",
     watch_ad: "Watch an ad to support us",
@@ -1839,7 +1838,7 @@ export default {
     next: "Next",
     choose_image: "Choose image",
     soon: "Soon",
-    coming_soon_with_emoji: "Coming soon 🤫",
+    coming_soon_with_emoji: "Coming soon",
     no_image: "No image",
     description: "Description",
     price: "Price",
@@ -2060,17 +2059,17 @@ export default {
     device_split_label: "Device split",
     from_last_month: "from last month",
     audience_quality: "Who sees your brand",
-    audience_insight: "69.7% male, 18-44 dominant — the exact audience that buys fitness, nutrition, and performance products.",
+    audience_insight: "69.7% male, ages 18 to 44: people actively buying fitness, nutrition, and training gear.",
     top_countries: "Top Countries",
     more_countries: "more",
-    similarweb_placeholder: "Traffic share by country — SimilarWeb",
+    similarweb_placeholder: "Traffic share by country (SimilarWeb)",
     pricing_starting_at: "Starting at",
     month: "month",
     feature_logo_link: "Your logo & link on every single page",
     feature_visitors: "304,133 unique visitors see your brand",
-    feature_targeted: "70% male, 18-44 — high-intent fitness buyers",
+    feature_targeted: "70% male, ages 18 to 44, active fitness buyers",
     feature_premium_placement: "Premium placement: sidebar + in-content banners",
-    feature_dofollow: "Dofollow backlink from a high-authority domain — boost your SEO",
+    feature_dofollow: "Dofollow backlink from a fitness domain",
     cta_book: "Secure your spot now",
     cta_subtext: "Cancel anytime. Live within 24h of payment.",
     onboarding_title: "Sponsor Onboarding",

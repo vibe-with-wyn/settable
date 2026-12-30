@@ -185,7 +185,7 @@ export function WorkoutStepper() {
     if (orderedExercises.length > 0) {
       startWorkout(orderedExercises, selectedEquipment, selectedMuscles);
     } else {
-      console.log("🚀 [WORKOUT-STEPPER] No exercises to start workout with!");
+      console.log("[WORKOUT-STEPPER] No exercises to start workout with.");
     }
   };
 
@@ -401,12 +401,12 @@ export function WorkoutStepper() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col">
+    <div className="mx-auto flex w-full max-w-4xl flex-col pb-4">
       {renderTopBanner()}
 
       <StepperHeader currentStep={currentStep} onStepClick={handleStepClick} steps={steps} />
 
-      <div className="flex flex-1 flex-col justify-start py-2">{renderStepContent()}</div>
+      <div className="flex flex-col justify-start py-1">{renderStepContent()}</div>
 
       <WorkoutBuilderFooter
         bottomBanner={renderBottomBanner()}

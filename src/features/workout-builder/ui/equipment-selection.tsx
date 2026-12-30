@@ -32,7 +32,7 @@ function EquipmentCard({ equipment, isSelected, onToggle }: EquipmentCardProps) 
     <button
       aria-pressed={isSelected}
       className={cn(
-        "equipment-card group relative flex min-h-[124px] w-full flex-col items-center justify-center gap-3 rounded-[24px] p-4 text-center transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.98] sm:min-h-[144px] sm:p-5",
+        "equipment-card group relative flex min-h-[112px] w-full flex-col items-center justify-center gap-2.5 rounded-[22px] p-3.5 text-center transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.98] sm:min-h-[126px] sm:gap-3 sm:p-4",
         isSelected
           ? "bg-[#1B7A5E] text-white shadow-lg shadow-[#1B7A5E]/20 dark:bg-[#22A07B] dark:text-[#05130e] dark:shadow-[#22A07B]/20"
           : "border border-black/[0.06] bg-white text-[#111518] shadow-[0_1px_2px_rgba(16,24,40,0.04)] hover:border-[#1B7A5E]/35 hover:bg-white dark:border-white/[0.08] dark:bg-[#121417] dark:text-white dark:shadow-none dark:hover:border-[#22A07B]/45 dark:hover:bg-[#181B20]",
@@ -43,18 +43,15 @@ function EquipmentCard({ equipment, isSelected, onToggle }: EquipmentCardProps) 
       }}
       type="button"
     >
-      {/* Selection checkmark badge (Apple HIG / SmartGym instant state clarity) */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full transition-[transform,background-color,opacity] duration-150",
-          isSelected
-            ? "scale-100 bg-white/25 text-white dark:bg-[#05130e]/20 dark:text-[#05130e]"
-            : "scale-90 border border-black/[0.12] bg-transparent opacity-60 dark:border-white/[0.16]",
-        )}
-      >
-        {isSelected && <Check className="h-3 w-3" strokeWidth={3} />}
-      </span>
+      {/* Selection checkmark badge shown only when selected */}
+      {isSelected && (
+        <span
+          aria-hidden="true"
+          className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-white/25 text-white dark:bg-[#05130e]/20 dark:text-[#05130e]"
+        >
+          <Check className="h-3 w-3" strokeWidth={3} />
+        </span>
+      )}
 
       {/* Minimalist vector icon inside soft pill */}
       <span

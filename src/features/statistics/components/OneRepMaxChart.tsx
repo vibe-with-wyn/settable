@@ -46,12 +46,10 @@ export function OneRepMaxChart({
   const formatChartDate = (dateString: string) => formatDate(dateString, locale, "MMM D");
 
   const hasData = data.length > 0;
-  const chartData = hasData
-    ? data.map((point) => ({
-        ...point,
-        formattedDate: formatChartDate(point.date),
-      }))
-    : EMPTY_1RM_CURVE;
+  const chartData = data.map((point) => ({
+    ...point,
+    formattedDate: formatChartDate(point.date),
+  }));
 
   const latest1RM = hasData ? data[data.length - 1]?.estimatedOneRepMax : null;
 
@@ -67,7 +65,7 @@ export function OneRepMaxChart({
           }}
         >
           <p className="font-medium opacity-70">{label}</p>
-          <p className="mt-0.5 text-sm font-bold tabular-nums text-[#3B82F6] dark:text-[#60A5FA]">
+          <p className="mt-0.5 text-sm font-bold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">
             1RM: {Number(payload[0].value).toFixed(1)} {unit}
           </p>
         </div>
@@ -96,13 +94,13 @@ export function OneRepMaxChart({
           </span>
         </div>
         {latest1RM !== null && (
-          <span className="text-sm font-bold tabular-nums text-[#3B82F6] dark:text-[#60A5FA]">
+          <span className="text-sm font-bold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">
             {latest1RM.toFixed(1)} {unit}
           </span>
         )}
       </div>
 
-      <div style={{ opacity: hasData ? 1 : 0.22 }}>
+      {hasData ? (
         <ResponsiveContainer height={height} width="100%">
           <LineChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
             <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
@@ -115,23 +113,22 @@ export function OneRepMaxChart({
             <YAxis axisLine={false} tick={{ fontSize: 11, fill: colors.textMuted }} tickLine={false} width={38} />
             <Tooltip content={<CustomTooltip />} />
             <Line
-              activeDot={{ r: 6, fill: "#60A5FA" }}
+              activeDot={{ r: 6, fill: colors.accent }}
               dataKey="estimatedOneRepMax"
-              dot={{ fill: "#60A5FA", strokeWidth: 0, r: 3.5 }}
-              stroke="#60A5FA"
+              dot={{ fill: colors.accent, strokeWidth: 0, r: 3.5 }}
+              stroke={colors.accent}
               strokeWidth={2.5}
               type="monotone"
             />
           </LineChart>
         </ResponsiveContainer>
-      </div>
-
-      {!hasData && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="rounded-2xl bg-white/85 px-5 py-3 text-center backdrop-blur-sm dark:bg-[#121417]/85">
-            <p className="text-sm font-semibold text-[#111518] dark:text-white">{t("statistics.no_1rm_data")}</p>
-            <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.complete_sets_with_weight")}</p>
-          </div>
+      ) : (
+        <div
+          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-black/[0.08] bg-[#F2F4F7]/50 px-6 text-center dark:border-white/[0.08] dark:bg-black/40"
+          style={{ height }}
+        >
+          <p className="text-sm font-semibold text-[#111518] dark:text-white">{t("statistics.no_1rm_data")}</p>
+          <p className="mt-1 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.complete_sets_with_weight")}</p>
         </div>
       )}
     </div>

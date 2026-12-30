@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { useI18n } from "locales/client";
 
 import type { ReactNode } from "react";
 
 import { cn } from "@/shared/lib/utils";
 import { RewardedAdGate } from "@/components/ads/custom/RewardedAdGate";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons/iconoir";
 
 export function WorkoutBuilderFooter({
   currentStep,
@@ -30,34 +31,35 @@ export function WorkoutBuilderFooter({
   const isFinalStep = currentStep === totalSteps;
 
   return (
-    <div className="sticky bottom-[72px] z-sticky mt-6 w-full pb-2 pt-2 md:bottom-[84px]">
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-3 [&>:empty]:hidden">
+    <div className="mx-auto mt-5 w-full max-w-3xl pb-2">
+      <div className="flex flex-col gap-4 [&>:empty]:hidden">
         {bottomBanner}
 
-        <div className="flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/85 p-1.5 shadow-lg shadow-black/[0.06] backdrop-blur-xl dark:border-white/[0.09] dark:bg-[#15181C]/90 dark:shadow-black/40">
-          <button
-            className={cn(
-              "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors",
-              isFirstStep
-                ? "cursor-not-allowed text-[#8E98A3]/60 dark:text-[#5C6670]/60"
-                : "text-[#111518] hover:bg-black/[0.05] dark:text-[#F3F5F7] dark:hover:bg-white/[0.07]",
-            )}
-            disabled={isFirstStep}
-            onClick={onPrevious}
-            type="button"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{t("workout_builder.navigation.previous")}</span>
-          </button>
+        <div
+          className={cn(
+            "flex items-center gap-3",
+            isFirstStep ? "justify-center" : "justify-between",
+          )}
+        >
+          {!isFirstStep && (
+            <button
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-black/[0.09] bg-white px-5 text-sm font-semibold text-[#111518] transition-colors hover:bg-[#F2F4F7] active:scale-[0.98] dark:border-white/[0.11] dark:bg-[#121417] dark:text-[#F3F5F7] dark:hover:bg-[#1A1D22]"
+              onClick={onPrevious}
+              type="button"
+            >
+              <ArrowLeftIcon className="h-4 w-4" />
+              <span>{t("workout_builder.navigation.previous")}</span>
+            </button>
+          )}
 
           {isFinalStep && onStartWorkout ? (
             <RewardedAdGate onRewardGranted={onStartWorkout}>
               <button
                 className={cn(
-                  "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,background-color,color] active:scale-[0.98]",
+                  "inline-flex min-h-[46px] min-w-[200px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-[transform,background-color,color] active:scale-[0.98]",
                   canContinue
                     ? "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
-                    : "cursor-not-allowed bg-[#1B7A5E]/35 text-white/70 dark:bg-[#22A07B]/25 dark:text-[#F3F5F7]/40",
+                    : "cursor-not-allowed border border-black/[0.07] bg-black/[0.04] text-[#8E98A3] dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-[#5C6670]",
                 )}
                 disabled={!canContinue}
                 type="button"
@@ -69,17 +71,18 @@ export function WorkoutBuilderFooter({
           ) : (
             <button
               className={cn(
-                "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,background-color,color] active:scale-[0.98]",
+                "inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition-[transform,background-color,color] active:scale-[0.98]",
+                isFirstStep ? "w-full max-w-xs" : "min-w-[180px]",
                 canContinue
                   ? "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
-                  : "cursor-not-allowed bg-[#1B7A5E]/30 text-white/75 dark:bg-[#22A07B]/20 dark:text-[#F3F5F7]/40",
+                  : "cursor-not-allowed border border-black/[0.07] bg-black/[0.04] text-[#8E98A3] dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-[#5C6670]",
               )}
               disabled={!canContinue}
               onClick={onNext}
               type="button"
             >
               <span>{t("workout_builder.navigation.continue")}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRightIcon className="h-4 w-4" />
             </button>
           )}
         </div>

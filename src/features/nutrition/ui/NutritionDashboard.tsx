@@ -253,13 +253,13 @@ export function NutritionDashboard() {
   const pct = (val: number, max: number) => Math.min(100, Math.round((val / Math.max(1, max)) * 100));
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-4xl space-y-5 py-6 sm:py-10">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-[#F3F5F7] sm:text-3xl">Nutrition</h1>
-          <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">
-            {isCloudSynced ? "Synced to your account" : "Saved on this device · Sign in anytime to sync"}
+          <p className="mt-1 text-sm text-[#5C6670] dark:text-[#8E98A3]">
+            {isCloudSynced ? "Synced to your account" : "Saved on this device. Sign in anytime to sync."}
           </p>
         </div>
         <div className="flex items-center gap-2">

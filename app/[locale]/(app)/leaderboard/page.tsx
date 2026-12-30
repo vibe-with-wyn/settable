@@ -6,8 +6,8 @@ import LeaderboardPage from "@/features/leaderboard/ui/leaderboard-page";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "🏆 Workout Streak Leaderboard",
-  description: "See who's dominating their fitness journey with the longest workout streaks! Join the leaderboard and track your progress.",
+  title: "Workout Streak Leaderboard",
+  description: "See who holds the longest workout streaks on Settable and track your own ranking.",
 };
 
 export default async function LeaderboardRootPage({ params }: { params: Promise<{ locale: string }> }) {

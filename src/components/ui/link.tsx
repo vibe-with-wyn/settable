@@ -14,9 +14,10 @@ interface LinkProps extends ComponentProps<typeof NextLink> {
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
   ({ className, variant = "default", size = "base", children, ...props }, ref) => {
     const variants = {
-      default: "link link-hover text-base-content hover:text-primary transition-colors dark:text-gray-200 dark:hover:text-primary",
-      nav: "link link-hover text-base-content/80 hover:text-base-content transition-colors dark:text-gray-200 dark:hover:text-primary",
-      footer: "link link-hover text-base-content/70 hover:text-base-content transition-colors dark:text-gray-200 dark:hover:text-primary",
+      default:
+        "text-[#111518] transition-colors hover:text-[#1B7A5E] dark:text-[#F5F7F9] dark:hover:text-[#22A07B]",
+      nav: "text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white",
+      footer: "text-[#6B7682] transition-colors hover:text-[#111518] dark:text-[#78828E] dark:hover:text-[#F3F5F7]",
       button: "btn btn-link no-underline hover:underline",
     };
 

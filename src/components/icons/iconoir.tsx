@@ -7,7 +7,7 @@ export interface IconoirProps extends SVGProps<SVGSVGElement> {
 
 function IconBase({
   size = 20,
-  strokeWidth = 1.7,
+  strokeWidth = 1.75,
   className,
   children,
   ...props
@@ -32,7 +32,7 @@ function IconBase({
   );
 }
 
-/** Iconoir (MIT) — Gym / Workouts */
+/** Iconoir (MIT): Gym / Workouts */
 export function GymIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -45,19 +45,21 @@ export function GymIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Cutlery / Nutrition */
-export function CutleryIcon(props: IconoirProps) {
+/** Iconoir (MIT): Apple / Nutrition */
+export function AppleIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
-      <path d="M6 20H9M12 20H9M9 20V15" />
-      <path d="M17 20V12C17 12 19.5 11 19.5 9C19.5 7.24264 19.5 4.5 19.5 4.5" />
-      <path d="M17 8.5V4.5" />
-      <path d="M4.49999 11C5.49991 13.1281 8.99999 15 8.99999 15C8.99999 15 12.5001 13.1281 13.5 11C14.5795 8.70257 13.5 4.5 13.5 4.5L4.49999 4.5C4.49999 4.5 3.42047 8.70257 4.49999 11Z" />
+      <path d="M12 20.5C10.2 21.3 8.1 21.1 6.7 19.5C4.8 17.3 4.2 13.7 5.2 10.8C6 8.5 8.1 7.2 10.1 7.6C11 7.8 11.6 8.2 12 8.2C12.4 8.2 13 7.8 13.9 7.6C15.9 7.2 18 8.5 18.8 10.8C19.8 13.7 19.2 17.3 17.3 19.5C15.9 21.1 13.8 21.3 12 20.5Z" />
+      <path d="M12 8C12 5.7 13.4 3.8 15.5 3" />
+      <path d="M12 6.8C10.8 5.2 9.2 4.5 7.8 4.8" />
     </IconBase>
   );
 }
 
-/** Iconoir (MIT) — View Grid / Programs */
+/** Backwards-compatible alias for Nutrition icon */
+export const CutleryIcon = AppleIcon;
+
+/** Iconoir (MIT): View Grid / Programs */
 export function ViewGridIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -69,7 +71,7 @@ export function ViewGridIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Stats Up Square / Statistics */
+/** Iconoir (MIT): Stats Up Square / Statistics */
 export function StatsUpSquareIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -81,7 +83,7 @@ export function StatsUpSquareIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Wrench / Tools */
+/** Iconoir (MIT): Wrench / Tools */
 export function WrenchIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -91,7 +93,7 @@ export function WrenchIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Upload */
+/** Iconoir (MIT): Upload */
 export function UploadIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -101,7 +103,7 @@ export function UploadIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Bell / Changelog */
+/** Iconoir (MIT): Bell / Changelog */
 export function BellIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -111,7 +113,7 @@ export function BellIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Half Moon / Dark Theme */
+/** Iconoir (MIT): Half Moon / Dark Theme */
 export function HalfMoonIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -120,7 +122,7 @@ export function HalfMoonIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Sun Light / Light Theme */
+/** Iconoir (MIT): Sun Light / Light Theme */
 export function SunLightIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -137,7 +139,7 @@ export function SunLightIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Globe / Language */
+/** Iconoir (MIT): Globe / Language */
 export function GlobeIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -150,7 +152,7 @@ export function GlobeIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — User / Account */
+/** Iconoir (MIT): User / Account */
 export function UserIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -160,7 +162,35 @@ export function UserIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Sparks / AI & Pro */
+/** Iconoir (MIT): Mail */
+export function MailIcon(props: IconoirProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M7 9L12 12.5L17 9" />
+      <path d="M2 17V7C2 5.89543 2.89543 5 4 5H20C21.1046 5 22 5.89543 22 7V17C22 18.1046 21.1046 19 20 19H4C2.89543 19 2 18.1046 2 17Z" />
+    </IconBase>
+  );
+}
+
+/** Iconoir (MIT): Arrow Left */
+export function ArrowLeftIcon(props: IconoirProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5" />
+    </IconBase>
+  );
+}
+
+/** Iconoir (MIT): Arrow Right */
+export function ArrowRightIcon(props: IconoirProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M3 12L21 12M21 12L12.5 3.5M21 12L12.5 20.5" />
+    </IconBase>
+  );
+}
+
+/** Iconoir (MIT): Sparks / AI & Pro */
 export function SparksIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -170,7 +200,7 @@ export function SparksIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Scan Barcode */
+/** Iconoir (MIT): Scan Barcode */
 export function ScanBarcodeIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -193,7 +223,7 @@ export function ScanBarcodeIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Calculator */
+/** Iconoir (MIT): Calculator */
 export function CalculatorIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -207,7 +237,7 @@ export function CalculatorIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Heart */
+/** Iconoir (MIT): Heart */
 export function HeartIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
@@ -216,12 +246,32 @@ export function HeartIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT) — Fire Flame */
+/** Iconoir (MIT): Fire Flame */
 export function FireFlameIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
       <path d="M8 18C8 20.4148 9.79086 21 12 21C15.7587 21 17 18.5 14.5 13.5C11 18 10.5 11 11 9C9.5 12 8 14.8177 8 18Z" />
       <path d="M12 21C17.0495 21 20 18.0956 20 13.125C20 8.15444 12 3 12 3C12 3 4 8.15444 4 13.125C4 18.0956 6.95054 21 12 21Z" />
+    </IconBase>
+  );
+}
+
+/** Iconoir (MIT): Activity / Heart Pulse */
+export function ActivityIcon(props: IconoirProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M3 12H6L9 4L15 20L18 12H21" />
+    </IconBase>
+  );
+}
+
+/** Iconoir (MIT): Warning Circle */
+export function WarningCircleIcon(props: IconoirProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 7V13" />
+      <path d="M12 17.01L12.01 16.9989" />
+      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
     </IconBase>
   );
 }

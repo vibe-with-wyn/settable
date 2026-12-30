@@ -87,7 +87,7 @@ export function VolumeChart({ data, height = 280, className }: VolumeChartProps)
         <span className="text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.volume_calculation")}</span>
       </div>
 
-      <div style={{ opacity: hasData ? 1 : 0.22 }}>
+      {hasData ? (
         <ResponsiveContainer height={height} width="100%">
           <BarChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
             <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" vertical={false} />
@@ -108,14 +108,13 @@ export function VolumeChart({ data, height = 280, className }: VolumeChartProps)
             <Bar dataKey="totalVolume" fill={colors.accent} radius={[8, 8, 2, 2]} />
           </BarChart>
         </ResponsiveContainer>
-      </div>
-
-      {!hasData && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="rounded-2xl bg-white/85 px-5 py-3 text-center backdrop-blur-sm dark:bg-[#121417]/85">
-            <p className="text-sm font-semibold text-[#111518] dark:text-white">{t("statistics.no_volume_data")}</p>
-            <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.complete_workouts")}</p>
-          </div>
+      ) : (
+        <div
+          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-black/[0.08] bg-[#F2F4F7]/50 px-6 text-center dark:border-white/[0.08] dark:bg-black/40"
+          style={{ height }}
+        >
+          <p className="text-sm font-semibold text-[#111518] dark:text-white">{t("statistics.no_volume_data")}</p>
+          <p className="mt-1 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.complete_workouts")}</p>
         </div>
       )}
     </div>

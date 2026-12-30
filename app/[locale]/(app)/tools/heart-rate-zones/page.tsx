@@ -177,29 +177,26 @@ export default async function HeartRateZonesPage({ params }: { params: Promise<{
         }}
         type="application/ld+json"
       />
-      <div className="flex-1 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="mx-auto w-full max-w-4xl space-y-8 py-6 sm:py-10">
         {(env.NEXT_PUBLIC_TOP_HEART_ZONES_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_TOP_HEART_ZONES_PLACEMENT_ID) && (
           <HorizontalTopBanner
             adSlot={env.NEXT_PUBLIC_TOP_HEART_ZONES_BANNER_AD_SLOT}
             ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_TOP_HEART_ZONES_PLACEMENT_ID}
           />
         )}
-        <div className="container mx-auto px-2 sm:px-4 py-6 max-w-4xl relative z-10">
-          {/* SEO-optimized header */}
-          <div className="text-center mb-8">
-            <div className="text-6xl mb-4">❤️</div>
-            <h1 className="text-3xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">{seoContent.title}</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">{pageContent.heroSubtitle}</p>
-          </div>
 
-          {/* Calculator */}
-          <HeartRateZonesCalculatorClient defaultAge={DEFAULT_AGE} defaultResults={defaultResults} />
-          {/* Educational Content */}
-          <div className="mt-16">
-            <EducationalContentServer />
-            <SEOOptimizedContentServer />
-          </div>
+        <header className="space-y-1.5">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">{seoContent.title}</h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{pageContent.heroSubtitle}</p>
+        </header>
+
+        <HeartRateZonesCalculatorClient defaultAge={DEFAULT_AGE} defaultResults={defaultResults} />
+
+        <div className="space-y-8 pt-4">
+          <EducationalContentServer />
+          <SEOOptimizedContentServer />
         </div>
+
         {(env.NEXT_PUBLIC_BOTTOM_HEART_ZONES_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_HEART_ZONES_PLACEMENT_ID) && (
           <HorizontalBottomBanner
             adSlot={env.NEXT_PUBLIC_BOTTOM_HEART_ZONES_BANNER_AD_SLOT}

@@ -17,8 +17,8 @@ export function StepperHeader({ steps, currentStep, onStepClick }: StepperHeader
   const activeStep = steps.find((s) => s.stepNumber === currentStep) ?? steps[0];
 
   return (
-    <div className="w-full pb-5 pt-6 sm:pb-6 sm:pt-8">
-      {/* Compact Apple HIG horizontal step bar (works cleanly on mobile & desktop) */}
+    <div className="w-full pb-4 pt-4 sm:pb-5 sm:pt-6">
+      {/* Compact horizontal step indicator */}
       <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
         {steps.map((step, index) => {
           const canClick = step.stepNumber < currentStep || step.isCompleted;
@@ -27,7 +27,7 @@ export function StepperHeader({ steps, currentStep, onStepClick }: StepperHeader
             <React.Fragment key={step.stepNumber}>
               <button
                 className={cn(
-                  "group flex min-h-[40px] items-center gap-2 rounded-full px-2.5 py-1.5 text-left transition-colors duration-150 sm:px-3.5",
+                  "group flex min-h-[38px] items-center gap-2 rounded-full px-2.5 py-1.5 text-left transition-colors duration-150 sm:px-3.5",
                   step.isActive && "bg-[#1B7A5E]/12 text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]",
                   step.isCompleted &&
                     "text-[#111518] hover:bg-black/[0.04] dark:text-[#F3F5F7] dark:hover:bg-white/[0.06]",
@@ -67,13 +67,12 @@ export function StepperHeader({ steps, currentStep, onStepClick }: StepperHeader
         })}
       </div>
 
-      {/* Apple HIG clear page title & subtitle for active step */}
+      {/* Single clear step prompt without repeating the step label */}
       {activeStep && (
-        <div className="mt-5 text-center sm:mt-6">
+        <div className="mt-3.5 text-center sm:mt-4">
           <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-[#F3F5F7] sm:text-3xl">
-            {activeStep.title}
+            {activeStep.description}
           </h1>
-          <p className="mt-1 text-sm text-[#5C6670] dark:text-[#8E98A3]">{activeStep.description}</p>
         </div>
       )}
     </div>

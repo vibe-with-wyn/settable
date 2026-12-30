@@ -35,7 +35,7 @@ export const ShinyButton = ({ className, children, wantGradient = true, ...restP
       {/* <div className="shimmer z-10 "></div> */}
 
       <span className="z-10  opacity-0 group-hover:opacity-100 absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full group-hover:-translate-y-2 transition-all duration-300 ease-in-out">
-        Go ! 🚀
+        Go
       </span>
       <span className="z-10 opacity-100 group-hover:opacity-0 transition-opacity duration-300 ease-in-out">{children}</span>
       <span

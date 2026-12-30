@@ -78,8 +78,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ToolsPage() {
-  const t = await getI18n();
+export default async function ToolsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const [t, { locale }] = await Promise.all([getI18n(), params]);
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
@@ -93,12 +93,11 @@ export default async function ToolsPage() {
           const Icon = tool.icon;
           const title = tool.liveOverride?.title ?? t(`tools.${tool.id}.title` as keyof typeof t);
           const description = tool.liveOverride?.description ?? t(`tools.${tool.id}.description` as keyof typeof t);
-          const cta = tool.liveOverride?.cta ?? t("tools.try_now");
 
           return (
             <Link
               className="group flex flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-colors duration-150 hover:border-[#1B7A5E]/40 dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none dark:hover:border-[#22A07B]/45 !no-underline"
-              href={tool.href}
+              href={`/${locale}${tool.href}`}
               key={tool.id}
             >
               <div>
@@ -111,10 +110,6 @@ export default async function ToolsPage() {
 
                 <h2 className="text-lg font-bold tracking-tight text-[#111518] dark:text-white">{title}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{description}</p>
-              </div>
-
-              <div className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B]">
-                <span>{cta}</span>
               </div>
             </Link>
           );

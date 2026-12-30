@@ -34,7 +34,7 @@ export function AppPageSkeleton() {
 /** Nutrition page skeleton matching Calorie hero, 3-up Macros, Meal Tabs & Logged Meals */
 export function NutritionPageSkeleton() {
   return (
-    <div aria-busy="true" className="mx-auto w-full max-w-3xl space-y-5 py-6 sm:py-8">
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-5 py-6 sm:py-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-2">
           <Skeleton className="h-8 w-36" rounded="rounded-xl" />
@@ -134,7 +134,6 @@ export function ToolsPageSkeleton() {
               <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
               <Skeleton className="h-3.5 w-3/4" rounded="rounded-md" />
             </div>
-            <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
           </SkeletonCard>
         ))}
       </div>
@@ -201,11 +200,10 @@ export function ProfilePageSkeleton() {
 /** Pricing page skeleton */
 export function PricingPageSkeleton() {
   return (
-    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-8 py-10">
-      <div className="mx-auto flex max-w-xl flex-col items-center space-y-3 text-center">
-        <Skeleton className="h-7 w-44" rounded="rounded-full" />
-        <Skeleton className="h-10 w-96 max-w-full" rounded="rounded-xl" />
-        <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-2 text-left">
+        <Skeleton className="h-9 w-80 max-w-full" rounded="rounded-xl" />
+        <Skeleton className="h-4 w-96 max-w-full" rounded="rounded-lg" />
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         {[0, 1].map((i) => (

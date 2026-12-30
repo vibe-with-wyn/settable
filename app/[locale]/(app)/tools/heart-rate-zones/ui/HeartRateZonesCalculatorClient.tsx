@@ -6,9 +6,12 @@ import { useState, useEffect } from "react";
 import { useI18n } from "locales/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import "./styles.css";
+import type { HeartRateResults } from "../lib/utils";
+import { calculateHeartRateZones } from "../lib/utils";
+
 import { env } from "@/env";
 import { Slider } from "@/components/ui/slider";
+import { ActivityIcon } from "@/components/icons/iconoir";
 import { InArticle } from "@/components/ads";
 
 const simpleHeartRateSchema = z.object({
@@ -16,21 +19,6 @@ const simpleHeartRateSchema = z.object({
 });
 
 type SimpleHeartRateFormData = z.infer<typeof simpleHeartRateSchema>;
-
-interface HeartRateZone {
-  name: string;
-  minHR: number;
-  maxHR: number;
-  emoji: string;
-  color: string;
-  bgColor: string;
-  description: string;
-}
-
-interface HeartRateResults {
-  maxHeartRate: number;
-  zones: HeartRateZone[];
-}
 
 interface SEOFriendlyHeartRateCalculatorProps {
   defaultAge?: number;
@@ -50,131 +38,80 @@ export function HeartRateZonesCalculatorClient({ defaultAge = 30, defaultResults
 
   const age = watch("age");
 
-  const calculateZones = (currentAge: number) => {
-    // Calculate MHR
-    const maxHeartRate = 220 - currentAge;
-
-    // Simple zones with emojis and colors
-    const zones: HeartRateZone[] = [
-      {
-        name: t("tools.heart-rate-zones.zones.warm_up.name"),
-        minHR: Math.round(maxHeartRate * 0.5),
-        maxHR: Math.round(maxHeartRate * 0.6),
-        emoji: "🚶",
-        color: "text-blue-600",
-        bgColor: "bg-blue-100",
-        description: t("tools.heart-rate-zones.zones.warm_up.description"),
-      },
-      {
-        name: t("tools.heart-rate-zones.zones.fat_burn.name"),
-        minHR: Math.round(maxHeartRate * 0.6),
-        maxHR: Math.round(maxHeartRate * 0.7),
-        emoji: "🔥",
-        color: "text-green-600",
-        bgColor: "bg-green-100",
-        description: t("tools.heart-rate-zones.zones.fat_burn.description"),
-      },
-      {
-        name: t("tools.heart-rate-zones.zones.aerobic.name"),
-        minHR: Math.round(maxHeartRate * 0.7),
-        maxHR: Math.round(maxHeartRate * 0.8),
-        emoji: "🏃",
-        color: "text-yellow-600",
-        bgColor: "bg-yellow-100",
-        description: t("tools.heart-rate-zones.zones.aerobic.description"),
-      },
-      {
-        name: t("tools.heart-rate-zones.zones.anaerobic.name"),
-        minHR: Math.round(maxHeartRate * 0.8),
-        maxHR: Math.round(maxHeartRate * 0.9),
-        emoji: "💪",
-        color: "text-orange-500",
-        bgColor: "bg-orange-100",
-        description: t("tools.heart-rate-zones.zones.anaerobic.description"),
-      },
-      {
-        name: t("tools.heart-rate-zones.zones.vo2_max.name"),
-        minHR: Math.round(maxHeartRate * 0.9),
-        maxHR: maxHeartRate,
-        emoji: "🚀",
-        color: "text-red-600",
-        bgColor: "bg-red-100",
-        description: t("tools.heart-rate-zones.zones.vo2_max.description"),
-      },
-    ];
-
-    setResults({
-      maxHeartRate,
-      zones,
-    });
-  };
-
-  // Calculate on age change
   useEffect(() => {
     if (age && age >= 1 && age <= 120) {
-      calculateZones(age);
+      setResults(calculateHeartRateZones(age, t));
     }
-  }, [age]);
+  }, [age, t]);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      {/* Age input section - always visible */}
-      <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-3 sm:p-8">
-        <div className="text-center mb-6">
-          <div className="text-6xl mb-4 animate-heartbeat">🎂</div>
-          <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">{t("tools.heart-rate-zones.age")}</h2>
-          <p className="text-gray-600 dark:text-gray-300">{t("tools.heart-rate-zones.age_placeholder")}</p>
-        </div>
+    <div className="space-y-6">
+      {/* Top Row: Age Input + Max Heart Rate */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none md:col-span-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-[#111518] dark:text-white">{t("tools.heart-rate-zones.age")}</h2>
+              <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("tools.heart-rate-zones.age_placeholder")}</p>
+            </div>
+            <div className="font-display text-4xl font-bold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">
+              {age}
+            </div>
+          </div>
 
-        {/* Age slider */}
-        <div className="mb-4">
-          <div className="mb-5 text-center font-display text-6xl font-bold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">{age}</div>
-          <Slider
-            aria-label={t("tools.heart-rate-zones.age")}
-            max={120}
-            min={1}
-            onValueChange={([next]) => {
-              if (typeof next === "number") setValue("age", next);
-            }}
-            step={1}
-            value={[Math.min(120, Math.max(1, Number(age) || 30))]}
-          />
-          <div className="mt-2.5 flex justify-between text-xs font-medium tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
-            <span>1</span>
-            <span>120</span>
+          <div className="mt-6">
+            <Slider
+              aria-label={t("tools.heart-rate-zones.age")}
+              max={120}
+              min={1}
+              onValueChange={([next]) => {
+                if (typeof next === "number") setValue("age", next);
+              }}
+              step={1}
+              value={[Math.min(120, Math.max(1, Number(age) || 30))]}
+            />
+            <div className="mt-2.5 flex justify-between text-xs font-medium tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
+              <span>1</span>
+              <span>120</span>
+            </div>
           </div>
         </div>
+
+        {results && (
+          <div className="flex flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">
+              <ActivityIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+              <span>{t("tools.heart-rate-zones.results.max_heart_rate")}</span>
+            </div>
+            <div className="mt-4 flex items-baseline gap-1.5">
+              <span className="font-display text-5xl font-bold tabular-nums text-[#111518] dark:text-white">
+                {results.maxHeartRate}
+              </span>
+              <span className="text-sm font-medium text-[#5C6670] dark:text-[#8E98A3]">bpm</span>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Results section - always visible */}
+      {/* Results section */}
       {results && (
-        <div className="space-y-6 animate-fade-in-up">
-          {/* Max heart rate display */}
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-3 sm:p-8 text-center">
-            <div className="text-5xl mb-4 animate-heartbeat">💓</div>
-            <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
-              {t("tools.heart-rate-zones.results.max_heart_rate")}
-            </h3>
-            <div className="text-6xl font-bold text-red-500">{results.maxHeartRate}</div>
-            <div className="text-2xl text-gray-500">bpm</div>
-          </div>
-
+        <div className="space-y-6">
           {/* Heart rate zones */}
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-3 sm:p-8">
-            <h3 className="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white">
-              {t("tools.heart-rate-zones.results.target_zones")} 🎯
+          <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
+            <h3 className="text-lg font-bold text-[#111518] dark:text-white">
+              {t("tools.heart-rate-zones.results.target_zones")}
             </h3>
 
-            {/* Global zones visualization */}
-            <div className="mb-8 p-4 bg-gray-50 dark:bg-gray-700 rounded-2xl">
-              <div className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+            {/* Global zones bar */}
+            <div className="mt-5 rounded-2xl border border-black/[0.05] bg-[#F2F4F7]/70 p-4 dark:border-white/[0.07] dark:bg-black/50">
+              <div className="mb-2 text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">
                 {t("tools.heart-rate-zones.results.overview")}
               </div>
-              <div className="relative h-8 bg-white dark:bg-gray-600 rounded-full overflow-hidden">
+              <div className="relative h-4 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
                 {results.zones.map((zone) => (
                   <div
-                    className={`absolute h-full ${zone.color.replace("text-", "bg-")} opacity-80`}
-                    key={zone.name}
+                    className={`absolute h-full ${zone.barColor}`}
+                    key={zone.code}
                     style={{
                       left: `${(zone.minHR / results.maxHeartRate) * 100}%`,
                       width: `${((zone.maxHR - zone.minHR) / results.maxHeartRate) * 100}%`,
@@ -183,7 +120,7 @@ export function HeartRateZonesCalculatorClient({ defaultAge = 30, defaultResults
                   />
                 ))}
               </div>
-              <div className="flex justify-between text-xs text-gray-500 mt-1">
+              <div className="mt-2 flex justify-between text-xs tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
                 <span>0</span>
                 <span>{Math.round(results.maxHeartRate * 0.5)}</span>
                 <span>{Math.round(results.maxHeartRate * 0.75)}</span>
@@ -191,71 +128,64 @@ export function HeartRateZonesCalculatorClient({ defaultAge = 30, defaultResults
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="mt-5 space-y-3">
               {results.zones.map((zone) => (
                 <div
-                  className={`${zone.bgColor} rounded-2xl p-6 transform transition-all hover:scale-105 cursor-pointer card-hover`}
-                  key={zone.name}
+                  className="rounded-2xl border border-black/[0.06] bg-[#F2F4F7]/50 p-4 dark:border-white/[0.07] dark:bg-black/45 sm:p-5"
+                  key={zone.code}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="text-5xl">{zone.emoji}</div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-bold tabular-nums ${zone.badgeColor}`}
+                      >
+                        {zone.code}
+                      </span>
                       <div>
-                        <h4 className={`text-xl font-bold ${zone.color}`}>{zone.name}</h4>
-                        <p className="text-gray-600 text-sm mt-1">{zone.description}</p>
+                        <h4 className="text-base font-bold text-[#111518] dark:text-white">{zone.name}</h4>
+                        <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">{zone.description}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className={`text-3xl font-bold ${zone.color}`}>
+                      <div className={`font-display text-2xl font-bold tabular-nums ${zone.color}`}>
                         {zone.minHR}-{zone.maxHR}
                       </div>
-                      <div className="text-gray-500 text-sm">bpm</div>
+                      <div className="text-xs text-[#5C6670] dark:text-[#8E98A3]">
+                        bpm ({Math.round((zone.maxHR / results.maxHeartRate) * 100)}% max HR)
+                      </div>
                     </div>
                   </div>
 
-                  {/* Visual progress bar */}
-                  <div className="mt-4">
-                    <div className="bg-gray-200 dark:bg-gray-600 rounded-full h-3 overflow-hidden">
-                      <div
-                        className={`h-full ${zone.color.replace("text-", "bg-")} transition-all`}
-                        style={{
-                          width: `${(zone.maxHR / results.maxHeartRate) * 100}%`,
-                        }}
-                      />
-                    </div>
-                    <div className="text-xs text-gray-500 mt-1 text-right">
-                      {Math.round((zone.maxHR / results.maxHeartRate) * 100)}% de FCM
-                    </div>
+                  <div className="mt-3.5 h-1.5 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.09]">
+                    <div
+                      className={`h-full rounded-full ${zone.barColor}`}
+                      style={{
+                        width: `${(zone.maxHR / results.maxHeartRate) * 100}%`,
+                      }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          {env.NEXT_PUBLIC_IN_ARTICLE_HEART_ZONES_AD_SLOT_3 && <InArticle adSlot={env.NEXT_PUBLIC_IN_ARTICLE_HEART_ZONES_AD_SLOT_3} />}
-          {/* Simple tips */}
-          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-3xl p-3 sm:p-8">
-            <div className="text-center mb-6">
-              <div className="text-5xl mb-2">💡</div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{t("tools.heart-rate-zones.tips.title")}</h3>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 flex items-start gap-3">
-                <span className="text-2xl">✅</span>
-                <p className="text-gray-700 dark:text-gray-300">{t("tools.heart-rate-zones.tips.tip1")}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 flex items-start gap-3">
-                <span className="text-2xl">⏱️</span>
-                <p className="text-gray-700 dark:text-gray-300">{t("tools.heart-rate-zones.tips.tip2")}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 flex items-start gap-3">
-                <span className="text-2xl">📈</span>
-                <p className="text-gray-700 dark:text-gray-300">{t("tools.heart-rate-zones.tips.tip3")}</p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 flex items-start gap-3">
-                <span className="text-2xl">🏥</span>
-                <p className="text-gray-700 dark:text-gray-300">{t("tools.heart-rate-zones.tips.tip4")}</p>
-              </div>
+          {env.NEXT_PUBLIC_IN_ARTICLE_HEART_ZONES_AD_SLOT_3 && <InArticle adSlot={env.NEXT_PUBLIC_IN_ARTICLE_HEART_ZONES_AD_SLOT_3} />}
+
+          {/* Training Tips */}
+          <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
+            <h3 className="text-lg font-bold text-[#111518] dark:text-white">{t("tools.heart-rate-zones.tips.title")}</h3>
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {(["tip1", "tip2", "tip3", "tip4"] as const).map((key, idx) => (
+                <div
+                  className="rounded-2xl border border-black/[0.05] bg-[#F2F4F7]/60 p-4 dark:border-white/[0.07] dark:bg-black/45"
+                  key={key}
+                >
+                  <span className="text-xs font-semibold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">0{idx + 1}</span>
+                  <p className="mt-1 text-sm leading-relaxed text-[#5C6670] dark:text-[#9CA6B0]">
+                    {t(`tools.heart-rate-zones.tips.${key}` as keyof typeof t)}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
