@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useI18n } from "locales/client";
 import { ExerciseAttributeValueEnum } from "@prisma/client";
 
@@ -33,17 +34,16 @@ const MuscleIllustration = ({
   const getMuscleClasses = (muscle: ExerciseAttributeValueEnum) => {
     const isSelected = selectedMuscles.includes(muscle);
     return cn(
-      "cursor-pointer transition-all duration-100 ease-out",
-      isSelected ? "fill-blue-500 " : "fill-slate-400 group-hover:fill-blue-400",
+      "cursor-pointer transition-colors duration-150 ease-out",
+      isSelected
+        ? "fill-[#1B7A5E] dark:fill-[#22A07B]"
+        : "fill-[#C2CBD5] dark:fill-[#333C48] group-hover:fill-[#1B7A5E]/65 dark:group-hover:fill-[#22A07B]/70",
     );
   };
 
   return (
     <svg
-      // From md up, the figure is capped to the height left once the header, the stepper, the
-      // sticky buttons, the footer and the bottom nav are counted (28.5rem), so the whole step
-      // fits the viewport without scrolling. Never under 18rem, so muscles stay easy to click.
-      className="h-auto w-full md:max-h-[max(18rem,calc(100dvh-28.5rem))]"
+      className="h-auto w-full max-w-[460px] md:max-h-[max(19rem,calc(100dvh-25rem))]"
       id="muscle-illustration"
       viewBox="0 0 535 462"
       xmlns="http://www.w3.org/2000/svg"
@@ -421,9 +421,8 @@ const MuscleIllustration = ({
              450.03,457.91 443.94,458.85 440.43,458.85
              440.43,458.85 440.43,458.85 440.43,458.85
              440.43,458.85 440.43,458.85 440.43,458.85 Z"
-        fill="#f5f5f5"
+        className="fill-[#E7ECF2] stroke-[#C7D0DA] dark:fill-[#1D232A] dark:stroke-[#2E3742]"
         id="path14"
-        stroke="black"
         strokeWidth="1"
       />
 
@@ -461,7 +460,7 @@ const MuscleIllustration = ({
              392.01,30.52 389.55,31.22 389.55,31.22
              388.06,31.26 386.60,33.77 387.21,35.14
              387.98,36.86 388.74,38.59 389.54,40.30"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path34"
         stroke="black"
         strokeWidth="0"
@@ -483,7 +482,7 @@ const MuscleIllustration = ({
              389.71,436.39 390.08,433.57 390.41,430.74
              390.74,427.81 391.09,424.87 390.37,421.93
              389.82,419.70 388.93,417.66 386.48,416.75"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path52"
         stroke="black"
         strokeWidth="0"
@@ -505,7 +504,7 @@ const MuscleIllustration = ({
              456.83,445.50 463.09,446.82 466.76,442.64
              468.79,440.32 468.99,437.86 468.16,435.70
              467.07,432.86 464.17,430.56 461.30,429.86"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path72"
         stroke="black"
         strokeWidth="0"
@@ -561,7 +560,7 @@ const MuscleIllustration = ({
              521.91,232.67 524.05,233.10 526.17,233.54
              527.85,233.90 529.25,233.38 530.26,232.04
              531.00,231.06 530.90,230.69 529.77,230.19"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path76"
         stroke="black"
         strokeWidth="0"
@@ -617,7 +616,7 @@ const MuscleIllustration = ({
              325.63,232.42 326.86,230.06 326.46,227.61
              326.52,224.80 326.60,221.99 326.60,219.18
              326.59,218.78 326.23,218.20 325.88,218.03"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path90"
         stroke="black"
         strokeWidth="0"
@@ -941,9 +940,8 @@ const MuscleIllustration = ({
              178.93,455.92 177.99,457.03 176.62,457.64
              172.09,459.65 167.66,461.45 163.05,461.45
              163.05,461.45 163.05,461.45 163.05,461.45 Z"
-        fill="#f5f5f5"
+        className="fill-[#E7ECF2] stroke-[#C7D0DA] dark:fill-[#1D232A] dark:stroke-[#2E3742]"
         id="path104"
-        stroke="black"
         strokeWidth="1"
       />
 
@@ -972,7 +970,7 @@ const MuscleIllustration = ({
              113.35,82.13 113.38,80.59 113.19,79.09
              112.70,75.08 111.25,71.36 109.79,67.61
              108.67,64.75 106.98,62.76 104.03,61.80"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path132"
         stroke="black"
         strokeWidth="0"
@@ -989,7 +987,7 @@ const MuscleIllustration = ({
              122.75,63.25 121.75,63.79 121.34,64.56
              119.17,68.65 117.42,72.93 116.64,77.52
              116.30,79.53 116.30,81.61 116.30,83.66"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path134"
         stroke="black"
         strokeWidth="0"
@@ -1005,7 +1003,7 @@ const MuscleIllustration = ({
              119.45,66.09 119.73,65.33 120.03,64.57
              120.03,64.57 109.53,64.57 109.53,64.57
              109.63,64.87 109.71,65.19 109.84,65.48"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path136"
         stroke="black"
         strokeWidth="0"
@@ -1035,7 +1033,7 @@ const MuscleIllustration = ({
              95.11,32.06 92.71,33.36 92.71,33.36
              91.34,33.53 89.84,35.83 90.38,37.06
              91.35,39.25 92.36,41.43 93.39,43.60"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path162"
         stroke="black"
         strokeWidth="0"
@@ -1059,7 +1057,7 @@ const MuscleIllustration = ({
              90.87,436.24 91.07,433.24 91.28,430.24
              91.44,427.99 90.67,426.17 89.11,424.48
              85.68,420.73 81.85,417.26 79.71,412.49"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path164"
         stroke="black"
         strokeWidth="0"
@@ -1084,7 +1082,7 @@ const MuscleIllustration = ({
              160.83,460.64 167.33,458.36 175.35,454.81
              177.15,454.00 176.13,451.81 174.35,449.57
              172.14,446.78 168.74,443.92 168.23,443.60"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path190"
         stroke="black"
         strokeWidth="0"
@@ -1143,7 +1141,7 @@ const MuscleIllustration = ({
              31.12,242.80 35.83,236.53 35.83,236.53
              38.95,232.60 39.35,229.23 37.74,224.61
              37.19,223.07 36.88,221.32 36.97,219.69"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         id="path202"
         stroke="black"
         strokeWidth="0"
@@ -1201,7 +1199,7 @@ const MuscleIllustration = ({
              216.95,231.59 219.40,232.12 221.80,232.65
              223.33,232.41 224.57,231.80 225.25,230.44
              225.40,230.13 225.23,229.33 225.01,229.23"
-        fill="#757575"
+        className="fill-[#9BA6B4] dark:fill-[#495462]"
         stroke="black"
         strokeWidth="0"
       />
@@ -1212,16 +1210,51 @@ const MuscleIllustration = ({
 export function MuscleSelection({ onToggleMuscle, selectedMuscles }: MuscleSelectionProps) {
   const t = useI18n();
 
+  const formatMuscleName = (muscle: ExerciseAttributeValueEnum) => {
+    const key = `workout_builder.muscles.${muscle.toLowerCase()}`;
+    try {
+      const translated = (t as unknown as (k: string) => string)(key);
+      if (translated && typeof translated === "string" && translated !== key) return translated;
+    } catch {
+      // Fallback below
+    }
+    return muscle
+      .toLowerCase()
+      .split("_")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+  };
+
   return (
-    <div className="space-y-3">
-      <div className="text-center">
-        <p className="text-slate-600 dark:text-slate-300 text-sm italic">{t("workout_builder.selection.muscle_selection_description")}</p>
-      </div>
+    <div className="mx-auto w-full max-w-3xl space-y-4">
+      <div className="rounded-[24px] border border-black/[0.06] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none sm:px-8 sm:py-6">
+        <p className="mb-4 text-center text-xs font-medium text-[#5C6670] dark:text-[#8E98A3] sm:text-sm">
+          {t("workout_builder.selection.muscle_selection_description")}
+        </p>
 
-      <div className="flex justify-center">
-        <MuscleIllustration onToggleMuscle={onToggleMuscle} selectedMuscles={selectedMuscles} />
-      </div>
+        <div className="flex justify-center">
+          <MuscleIllustration onToggleMuscle={onToggleMuscle} selectedMuscles={selectedMuscles} />
+        </div>
 
+        {/* Selected muscle pills with 1-tap remove */}
+        <div className="mt-5 flex min-h-[34px] flex-wrap items-center justify-center gap-2">
+          {selectedMuscles.length === 0 ? (
+            <span className="text-xs text-[#8E98A3] dark:text-[#5C6670]">Tap any muscle group on the front or back diagram</span>
+          ) : (
+            selectedMuscles.map((muscle) => (
+              <button
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1B7A5E]/12 px-3 py-1 text-xs font-semibold text-[#1B7A5E] transition-colors hover:bg-[#1B7A5E]/20 dark:bg-[#22A07B]/18 dark:text-[#22A07B] dark:hover:bg-[#22A07B]/25"
+                key={muscle}
+                onClick={() => onToggleMuscle(muscle)}
+                type="button"
+              >
+                <span>{formatMuscleName(muscle)}</span>
+                <X className="h-3 w-3" />
+              </button>
+            ))
+          )}
+        </div>
+      </div>
     </div>
   );
 }

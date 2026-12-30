@@ -16,16 +16,19 @@ import { env } from "@/env";
  */
 export class StripeProvider implements PaymentProvider {
   name = "stripe";
-  private stripe: Stripe;
+  private stripeInstance: Stripe | null = null;
 
-  constructor() {
-    if (!env.STRIPE_SECRET_KEY) {
-      throw new Error("STRIPE_SECRET_KEY is required");
+  private get stripe(): Stripe {
+    if (!this.stripeInstance) {
+      if (!env.STRIPE_SECRET_KEY) {
+        throw new Error("STRIPE_SECRET_KEY is required");
+      }
+
+      this.stripeInstance = new Stripe(env.STRIPE_SECRET_KEY, {
+        apiVersion: "2025-05-28.basil",
+      });
     }
-
-    this.stripe = new Stripe(env.STRIPE_SECRET_KEY, {
-      apiVersion: "2025-05-28.basil",
-    });
+    return this.stripeInstance;
   }
 
   /**

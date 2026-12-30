@@ -133,10 +133,10 @@ export const ExercisesSelection = ({
 
   if (isLoading) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center py-10">
+      <div className="flex flex-1 flex-col items-center justify-center py-12">
         <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto text-blue-600" />
-          <p className="mt-4 text-slate-600 dark:text-slate-400">{t("workout_builder.loading.exercises")}</p>
+          <Loader2 className="mx-auto h-7 w-7 animate-spin text-[#1B7A5E] dark:text-[#22A07B]" />
+          <p className="mt-3 text-sm text-[#5C6670] dark:text-[#8E98A3]">{t("workout_builder.loading.exercises")}</p>
         </div>
       </div>
     );
@@ -145,8 +145,7 @@ export const ExercisesSelection = ({
   return (
     <div className="flex flex-1 flex-col">
       {flatExercises.length > 0 ? (
-        <div className="w-full max-w-4xl mx-auto">
-          {/* Liste des exercices drag and drop */}
+        <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-[22px] border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none">
           <DndContext
             collisionDetection={closestCenter}
             modifiers={modifiers}
@@ -157,7 +156,7 @@ export const ExercisesSelection = ({
             sensors={sensors}
           >
             <SortableContext items={sortableItems}>
-              <div className="bg-white dark:bg-slate-900 rounded-t-lg border border-b-0 border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div>
                 {flatExercises.map((item) => (
                   <ExerciseListItem
                     exercise={item.exercise}
@@ -178,15 +177,16 @@ export const ExercisesSelection = ({
               {activeItem ? <ExerciseListItemOverlay exercise={activeItem.exercise} muscle={activeItem.muscle} /> : null}
             </DragOverlay>
           </DndContext>
-          <div className="border border-t-0 border-slate-200 dark:border-slate-800 rounded-b-lg bg-white dark:bg-slate-900">
+          <div>
             <button
-              className="w-full flex items-center gap-3 py-4 px-4 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950 transition-colors"
+              className="flex min-h-[52px] w-full items-center gap-3 px-4 py-3.5 text-sm font-semibold text-[#1B7A5E] transition-colors hover:bg-[#1B7A5E]/[0.06] dark:text-[#22A07B] dark:hover:bg-[#22A07B]/[0.08]"
               onClick={onAdd}
+              type="button"
             >
-              <div className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center">
-                <Plus className="h-4 w-4 text-white" />
-              </div>
-              <span className="font-medium">{t("commons.add")}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#06140f]">
+                <Plus className="h-4 w-4" />
+              </span>
+              <span>{t("commons.add")}</span>
             </button>
           </div>
         </div>

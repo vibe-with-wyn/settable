@@ -8,6 +8,7 @@ import { useCurrentLocale, useI18n } from "locales/client";
 import { cn } from "@/shared/lib/utils";
 import { paths } from "@/shared/constants/paths";
 
+// Mobile-only Apple HIG frosted-glass tab bar (desktop uses top navigation in Header).
 export function BottomNavigation() {
   const pathname = usePathname();
   const t = useI18n();
@@ -19,7 +20,6 @@ export function BottomNavigation() {
       label: t("bottom_navigation.workouts"),
       href: paths.root,
       icon: Dumbbell,
-      description: t("bottom_navigation.workouts_tooltip"),
       isActive: pathname === paths.root || pathname === `/${locale}`,
     },
     {
@@ -27,15 +27,13 @@ export function BottomNavigation() {
       label: "Nutrition",
       href: `/${locale}/nutrition`,
       icon: Utensils,
-      description: "Daily calories, macros, barcode scan & AI meal log",
       isActive: pathname.includes("/nutrition"),
     },
     {
       id: "programs",
       label: t("bottom_navigation.programs"),
-      href: `${paths.programs}`,
+      href: paths.programs,
       icon: Grid,
-      description: t("bottom_navigation.programs_tooltip"),
       isActive: pathname.includes(paths.programs),
     },
     {
@@ -43,7 +41,6 @@ export function BottomNavigation() {
       label: t("bottom_navigation.statistics"),
       href: `/${locale}/statistics`,
       icon: Activity,
-      description: t("bottom_navigation.statistics_tooltip"),
       isActive: pathname.includes("/statistics"),
     },
     {
@@ -51,61 +48,45 @@ export function BottomNavigation() {
       label: t("bottom_navigation.tools"),
       href: `/${locale}/tools`,
       icon: Hammer,
-      description: t("bottom_navigation.tools_tooltip"),
       isActive: pathname.includes("/tools"),
     },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-1/2 z-nav w-full max-w-3xl -translate-x-1/2 bg-[#F8F9FA]/95 dark:bg-[#111315]/95 backdrop-blur-xl border-t border-[#DCE2E6] dark:border-[#282E34]">
-      <div className="relative flex h-16 items-center px-1 sm:px-3">
-        <div className="flex w-full justify-around items-center gap-1 sm:gap-2">
-          {tabs.map((tab) => {
-            const isActive = tab.isActive;
-            const IconComponent = tab.icon;
+    <nav
+      aria-label="Mobile Navigation"
+      className="fixed inset-x-0 bottom-0 z-nav border-t border-black/[0.07] bg-[#F2F4F7]/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0B0D0F]/85 md:hidden"
+    >
+      <div className="mx-auto flex h-16 max-w-lg items-center justify-around px-2">
+        {tabs.map((tab) => {
+          const isActive = tab.isActive;
+          const IconComponent = tab.icon;
 
-            return (
-              <Link
+          return (
+            <Link
+              className={cn(
+                "flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 transition-colors duration-150",
+                isActive
+                  ? "text-[#1B7A5E] dark:text-[#22A07B]"
+                  : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-[#F3F5F7]",
+              )}
+              href={tab.href}
+              key={tab.id}
+            >
+              <span
                 className={cn(
-                  "group relative flex flex-col items-center gap-0.5 sm:gap-1 flex-1 min-w-0 px-1 sm:px-3 py-1.5 rounded-xl transition-colors duration-150",
-                  isActive
-                    ? "bg-[#E6F4EF] dark:bg-[#132B24] text-[#1B7A5E] dark:text-[#22A07B]"
-                    : "text-[#5C6670] dark:text-[#94A0AB] hover:bg-[#EDF0F2] dark:hover:bg-[#1A1E22] hover:text-[#161A1D] dark:hover:text-[#F1F3F5]",
+                  "flex h-7 w-11 items-center justify-center rounded-full transition-colors duration-150",
+                  isActive && "bg-[#1B7A5E]/14 dark:bg-[#22A07B]/20",
                 )}
-                href={tab.href}
-                key={tab.id}
               >
-                {isActive && (
-                  <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-[#1B7A5E] dark:bg-[#22A07B]" />
-                )}
-
-                <div
-                  className={cn(
-                    "relative flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-colors duration-150",
-                    isActive
-                      ? "bg-[#1B7A5E] dark:bg-[#22A07B] text-white dark:text-[#0B1411]"
-                      : "text-current",
-                  )}
-                >
-                  <IconComponent size={isActive ? 15 : 14} strokeWidth={isActive ? 2.4 : 2} />
-                </div>
-
-                <span className="text-[10px] sm:text-xs font-semibold leading-tight truncate max-w-full text-center">
-                  {tab.label}
-                </span>
-
-                <div
-                  className={cn(
-                    "absolute -top-10 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-[#161A1D] text-[#F8F9FA] text-xs rounded-lg opacity-0 pointer-events-none transition-all duration-150 whitespace-nowrap z-50",
-                    "hidden sm:block sm:group-hover:opacity-100 sm:group-hover:-translate-y-1",
-                  )}
-                >
-                  {tab.description}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+                <IconComponent size={18} strokeWidth={isActive ? 2.3 : 1.8} />
+              </span>
+              <span className={cn("max-w-full truncate text-[10px] leading-tight", isActive ? "font-semibold" : "font-medium")}>
+                {tab.label}
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );

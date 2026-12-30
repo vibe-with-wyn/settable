@@ -159,11 +159,11 @@ export default function WorkoutStreakHeader({ className, streakCount = DEFAULT_S
   // Handle loading state
   if (sessionsLoading) {
     return (
-      <div aria-label="Loading workout streak" className={`flex gap-1 ${className}`} role="status">
+      <div aria-label="Loading workout streak" className={cn("flex items-center gap-1", className)} role="status">
         {[...Array(streakCount)].map((_, i) => (
           <div
             aria-hidden="true"
-            className="w-4 h-4 sm:w-6 sm:h-6 rounded-sm sm:rounded-md bg-base-300 animate-pulse transition-colors duration-200"
+            className="h-2.5 w-2.5 rounded-full bg-black/[0.08] dark:bg-white/[0.1] animate-pulse"
             key={i}
           />
         ))}
@@ -174,13 +174,9 @@ export default function WorkoutStreakHeader({ className, streakCount = DEFAULT_S
   // Handle error state
   if (sessionsError) {
     return (
-      <div aria-label="Error loading workout streak" className={`flex gap-1 ${className}`} role="alert">
+      <div aria-label="Error loading workout streak" className={cn("flex items-center gap-1", className)} role="alert">
         {[...Array(streakCount)].map((_, i) => (
-          <div
-            aria-hidden="true"
-            className="w-4 h-4 sm:w-6 sm:h-6 rounded-sm sm:rounded-md bg-error/20 border border-error/30 transition-colors duration-200"
-            key={i}
-          />
+          <div aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-red-500/30" key={i} />
         ))}
       </div>
     );
@@ -189,20 +185,24 @@ export default function WorkoutStreakHeader({ className, streakCount = DEFAULT_S
   return (
     <div
       aria-label={`Workout streak: ${streakData.currentStreak} day${streakData.currentStreak !== 1 ? "s" : ""}, ${streakData.totalWorkouts} workouts in last ${streakCount} days`}
-      className={cn("flex gap-1 sm:mr-2", className)}
+      className={cn(
+        "flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/70 px-2.5 py-1.5 dark:border-white/[0.07] dark:bg-[#15181C]",
+        className,
+      )}
       role="img"
     >
       {streakData.days.map((day) => {
-        const title = `${day.date}: ${day.hasWorkout ? "✅️" : "❌️"}`;
+        const title = `${day.date}: ${day.hasWorkout ? "Workout logged" : "Rest day"}`;
 
         return (
           <div
             aria-label={`${day.date}: ${day.hasWorkout ? "Workout completed" : "No workout"}`}
-            className={`w-4 h-4 sm:w-6 sm:h-6 rounded-sm sm:rounded-md transition-all duration-200 ease-in-out tooltip tooltip-bottom hover:scale-110 cursor-pointer focus:ring-2 focus:ring-offset-1 focus:outline-none ${
+            className={cn(
+              "h-2.5 w-2.5 rounded-full transition-transform duration-150 tooltip tooltip-bottom hover:scale-125 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E]",
               day.hasWorkout
-                ? "bg-emerald-400 dark:bg-emerald-500 shadow-sm hover:shadow-md hover:brightness-110 focus:ring-emerald-300"
-                : "bg-gray-300 dark:bg-gray-600 border border-gray-400 dark:border-gray-500 hover:bg-gray-400 dark:hover:bg-gray-500 focus:ring-gray-300 dark:focus:ring-gray-400"
-            }`}
+                ? "bg-[#1B7A5E] dark:bg-[#22A07B]"
+                : "bg-black/[0.12] dark:bg-white/[0.14]",
+            )}
             data-tip={title}
             key={day.date}
             role="button"

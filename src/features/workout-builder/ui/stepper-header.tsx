@@ -7,164 +7,75 @@ import { StepperStepProps } from "../types";
 
 import { cn } from "@/shared/lib/utils";
 
-
 interface StepperHeaderProps {
   steps: StepperStepProps[];
   currentStep: number;
   onStepClick?: (stepNumber: number) => void;
 }
 
-function StepperStep({
-  description,
-  isActive,
-  isCompleted,
-  stepNumber,
-  title,
-  currentStep,
-  onStepClick,
-}: StepperStepProps & { currentStep: number; onStepClick?: (stepNumber: number) => void }) {
-  const canClick = stepNumber < currentStep || isCompleted;
-
-  const handleClick = () => {
-    if (canClick && onStepClick) {
-      onStepClick(stepNumber);
-    }
-  };
-
-  return (
-    <>
-      {/* Layout mobile - vertical avec texte à droite */}
-      <div className="flex items-center text-left md:hidden">
-        {/* Cercle */}
-        <div
-          className={cn(
-            "flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-200 flex-shrink-0",
-            {
-              "border-green-500 bg-green-500 text-white": isCompleted,
-              "border-blue-500 bg-blue-500 text-white": isActive,
-              "border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-500":
-                !isActive && !isCompleted,
-            },
-            canClick ? "cursor-pointer" : "cursor-default",
-          )}
-          onClick={handleClick}
-        >
-          {isCompleted ? <Check className="h-6 w-6" /> : <span className="text-sm font-semibold">{stepNumber}</span>}
-        </div>
-
-        {/* Contenu textuel à droite */}
-        <div className="ml-4">
-          <h3
-            className={cn("font-semibold text-sm transition-colors", {
-              "text-green-600 dark:text-green-400": isCompleted,
-              "text-blue-600 dark:text-blue-400": isActive,
-              "text-gray-500 dark:text-gray-400": !isActive && !isCompleted,
-            })}
-          >
-            {title}
-          </h3>
-          <p
-            className={cn(
-              "text-xs mt-1 transition-colors",
-              isActive || isCompleted ? "text-gray-600 dark:text-gray-300" : "text-gray-400 dark:text-gray-500",
-            )}
-          >
-            {description}
-          </p>
-        </div>
-      </div>
-
-      {/* Layout desktop - horizontal avec texte en bas */}
-      <div className="hidden md:flex flex-col items-center text-center">
-        {/* Cercle */}
-        <div
-          className={cn(
-            "flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-200",
-            {
-              "border-green-500 bg-green-500 text-white": isCompleted,
-              "border-blue-500 bg-blue-500 text-white": isActive,
-              "border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-500":
-                !isActive && !isCompleted,
-            },
-            canClick ? "cursor-pointer" : "cursor-default",
-          )}
-          onClick={handleClick}
-        >
-          {isCompleted ? <Check className="h-6 w-6" /> : <span className="text-sm font-semibold">{stepNumber}</span>}
-        </div>
-
-        {/* Contenu textuel en bas */}
-        <div className="mt-3">
-          <h3
-            className={cn("font-semibold text-sm transition-colors", {
-              "text-green-600 dark:text-green-400": isCompleted,
-              "text-blue-600 dark:text-blue-400": isActive,
-              "text-gray-500 dark:text-gray-400": !isActive && !isCompleted,
-            })}
-          >
-            {title}
-          </h3>
-          <p
-            className={cn(
-              "text-xs mt-1 transition-colors",
-              isActive || isCompleted ? "text-gray-600 dark:text-gray-300" : "text-gray-400 dark:text-gray-500",
-            )}
-          >
-            {description}
-          </p>
-        </div>
-      </div>
-    </>
-  );
-}
-
 export function StepperHeader({ steps, currentStep, onStepClick }: StepperHeaderProps) {
+  const activeStep = steps.find((s) => s.stepNumber === currentStep) ?? steps[0];
+
   return (
-    <div className="w-full my-6 px-2 sm:px-6">
-      {/* Layout mobile - vertical */}
-      <div className="flex flex-col space-y-6 md:hidden">
-        {steps.map((step, index) => (
-          <div className="relative" key={step.stepNumber}>
-            <StepperStep {...step} currentStep={currentStep} onStepClick={onStepClick} />
+    <div className="w-full pb-5 pt-6 sm:pb-6 sm:pt-8">
+      {/* Compact Apple HIG horizontal step bar (works cleanly on mobile & desktop) */}
+      <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
+        {steps.map((step, index) => {
+          const canClick = step.stepNumber < currentStep || step.isCompleted;
 
-            {/* Ligne de connexion verticale */}
-            {index < steps.length - 1 && (
-              <div className="absolute left-6 top-12 w-0.5 h-6 -translate-x-0.5">
-                <div
+          return (
+            <React.Fragment key={step.stepNumber}>
+              <button
+                className={cn(
+                  "group flex min-h-[40px] items-center gap-2 rounded-full px-2.5 py-1.5 text-left transition-colors duration-150 sm:px-3.5",
+                  step.isActive && "bg-[#1B7A5E]/12 text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]",
+                  step.isCompleted &&
+                    "text-[#111518] hover:bg-black/[0.04] dark:text-[#F3F5F7] dark:hover:bg-white/[0.06]",
+                  !step.isActive && !step.isCompleted && "text-[#8E98A3] dark:text-[#5C6670]",
+                  canClick ? "cursor-pointer" : "cursor-default",
+                )}
+                disabled={!canClick}
+                onClick={() => canClick && onStepClick?.(step.stepNumber)}
+                type="button"
+              >
+                <span
                   className={cn(
-                    "w-full h-full transition-colors duration-300",
-                    step.isCompleted ? "bg-green-500" : "bg-gray-300 dark:bg-gray-600",
+                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums transition-colors",
+                    step.isCompleted && "bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#06140f]",
+                    step.isActive && "bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#06140f]",
+                    !step.isActive &&
+                      !step.isCompleted &&
+                      "border border-black/[0.12] bg-white text-[#5C6670] dark:border-white/[0.12] dark:bg-[#15181C] dark:text-[#8E98A3]",
+                  )}
+                >
+                  {step.isCompleted ? <Check className="h-3.5 w-3.5" strokeWidth={2.7} /> : step.stepNumber}
+                </span>
+                <span className="text-xs font-semibold sm:text-sm">{step.title}</span>
+              </button>
+
+              {index < steps.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "h-[2px] flex-1 rounded-full transition-colors duration-200",
+                    step.isCompleted ? "bg-[#1B7A5E] dark:bg-[#22A07B]" : "bg-black/[0.08] dark:bg-white/[0.09]",
                   )}
                 />
-              </div>
-            )}
-          </div>
-        ))}
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
 
-      {/* Layout desktop - horizontal */}
-      <div className="hidden md:flex items-start">
-        {steps.map((step, index) => (
-          <React.Fragment key={step.stepNumber}>
-            {/* Étape */}
-            <div className="flex flex-col items-center">
-              <StepperStep {...step} currentStep={currentStep} onStepClick={onStepClick} />
-            </div>
-
-            {/* Ligne de connexion horizontale */}
-            {index < steps.length - 1 && (
-              <div className="flex-1 flex items-center pt-6">
-                <div
-                  className={cn(
-                    "w-full h-1 transition-colors duration-300",
-                    step.isCompleted ? "bg-green-500" : "bg-gray-300 dark:bg-gray-600",
-                  )}
-                />
-              </div>
-            )}
-          </React.Fragment>
-        ))}
-      </div>
+      {/* Apple HIG clear page title & subtitle for active step */}
+      {activeStep && (
+        <div className="mt-5 text-center sm:mt-6">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-[#F3F5F7] sm:text-3xl">
+            {activeStep.title}
+          </h1>
+          <p className="mt-1 text-sm text-[#5C6670] dark:text-[#8E98A3]">{activeStep.description}</p>
+        </div>
+      )}
     </div>
   );
 }

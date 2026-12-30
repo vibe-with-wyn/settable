@@ -358,15 +358,12 @@ export function WorkoutStepper() {
   };
 
   return (
-    <div className="flex w-full max-w-6xl flex-1 flex-col mx-auto">
+    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col">
       {renderTopBanner()}
 
       <StepperHeader currentStep={currentStep} onStepClick={handleStepClick} steps={steps} />
 
-      {/* flex-1: on a short step, the navigation buttons rest at the bottom of the card and the
-          step content is centered in the space left. The exercise list (step 3) fills the area
-          itself and stays aligned to the top, so it does not move when exercises are added. */}
-      <div className="flex flex-1 flex-col justify-center px-2 sm:px-6">{renderStepContent()}</div>
+      <div className="flex flex-1 flex-col justify-start py-2">{renderStepContent()}</div>
 
       <WorkoutBuilderFooter
         bottomBanner={renderBottomBanner()}

@@ -15,16 +15,16 @@ export interface ChangelogNotificationBadgeProps {
 }
 
 const sizeClasses = {
-  small: "w-2 h-2 sm:w-3 sm:h-3",
-  medium: "w-3 h-3",
-  large: "w-4 h-4",
+  small: "w-2 h-2",
+  medium: "w-2.5 h-2.5",
+  large: "w-3 h-3",
 };
 
 const variantClasses = {
-  primary: "bg-blue-500 dark:bg-blue-400",
+  primary: "bg-[#1B7A5E] dark:bg-[#22A07B]",
   secondary: "bg-gray-500 dark:bg-gray-400",
-  success: "bg-green-500 dark:bg-green-400",
-  warning: "bg-yellow-500 dark:bg-yellow-400",
+  success: "bg-[#1B7A5E] dark:bg-[#22A07B]",
+  warning: "bg-amber-500 dark:bg-amber-400",
   error: "bg-red-500 dark:bg-red-400",
 };
 

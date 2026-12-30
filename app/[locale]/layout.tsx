@@ -242,12 +242,13 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
       <html className="h-full" dir="ltr" lang={locale} suppressHydrationWarning>
         <head>
           <meta charSet="UTF-8" />
-          <meta content="width=device-width, initial-scale=1, maximum-scale=1 viewport-fit=cover" name="viewport" />
+          <meta content="light dark" name="color-scheme" />
+          <meta content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" name="viewport" />
           <AdScripts />
 
           {/* PWA Meta Tags */}
           <meta content="yes" name="apple-mobile-web-app-capable" />
-          <meta content="default" name="apple-mobile-web-app-status-bar-style" />
+          <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style" />
           <meta content="Settable" name="apple-mobile-web-app-title" />
           <meta content="yes" name="mobile-web-app-capable" />
           <meta content="#1B7A5E" name="msapplication-TileColor" />
@@ -256,8 +257,9 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
           {/* PWA Manifest */}
           <link href={`/${locale}/manifest.json`} rel="manifest" />
 
-          {/* Theme color for PWA */}
-          <meta content="#1B7A5E" name="theme-color" />
+          {/* Adaptive Theme Colors for Light & Dark OLED */}
+          <meta content="#F2F4F7" media="(prefers-color-scheme: light)" name="theme-color" />
+          <meta content="#0B0D0F" media="(prefers-color-scheme: dark)" name="theme-color" />
 
           {/* Google Analytics 4 */}
           {env.NEXT_PUBLIC_GA4_MEASUREMENT_ID && (
@@ -284,8 +286,7 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
 
         <body
           className={cn(
-            "min-h-dvh w-full bg-[#F8F9FA] text-[#161A1D] dark:bg-[#111315] dark:text-[#F1F3F5] antialiased",
-            "bg-hero-light dark:bg-hero-dark",
+            "min-h-dvh w-full bg-settable-canvas text-[#111518] dark:text-[#F3F5F7] antialiased selection:bg-[#1B7A5E]/20 dark:selection:bg-[#22A07B]/25",
             GeistMono.variable,
             GeistSans.variable,
             inter.variable,

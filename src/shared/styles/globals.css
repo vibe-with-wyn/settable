@@ -11,6 +11,8 @@
 /* Google AdSense Styles - Prevent "No slot size for availableWidth=0" error */
 
 :root {
+  color-scheme: light;
+  accent-color: #1b7a5e;
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
@@ -53,17 +55,17 @@
   --color-accent-orange: #ffedd5;
   --color-accent-red: #cf0026;
 
-  /* 60% Dominant & 30% Structure (Light) */
+  /* 60% Dominant & 30% Structure (Light — Apple HIG Grouped Canvas) */
   --color-base-100: #ffffff;
-  --color-base-200: #f8f9fa;
-  --color-base-300: #edf0f2;
-  --color-base-content: #161a1d;
+  --color-base-200: #f2f4f7;
+  --color-base-300: #e8ecef;
+  --color-base-content: #111518;
   --color-primary-content: #ffffff;
-  --color-secondary: #edf0f2;
-  --color-secondary-content: #161a1d;
+  --color-secondary: #e8ecef;
+  --color-secondary-content: #111518;
   --color-accent-content: #ffffff;
-  --color-neutral: #edf0f2;
-  --color-neutral-content: #161a1d;
+  --color-neutral: #e8ecef;
+  --color-neutral-content: #111518;
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -121,19 +123,21 @@
 }
 
 .dark {
-  /* Settable 60/30/10 Brand Tokens (Dark) */
-  --color-base-100: #1a1e22;
-  --color-base-200: #111315;
-  --color-base-300: #282e34;
-  --color-base-content: #f1f3f5;
+  color-scheme: dark;
+  accent-color: #22a07b;
+  /* Settable 60/30/10 Brand Tokens (Dark — SmartGym OLED Canvas) */
+  --color-base-100: #15181c;
+  --color-base-200: #0b0d0f;
+  --color-base-300: #1e2329;
+  --color-base-content: #f3f5f7;
   --color-primary: #22a07b;
-  --color-primary-content: #0b1411;
-  --color-secondary: #1a1e22;
-  --color-secondary-content: #f1f3f5;
+  --color-primary-content: #06140f;
+  --color-secondary: #15181c;
+  --color-secondary-content: #f3f5f7;
   --color-accent: #22a07b;
-  --color-accent-content: #0b1411;
-  --color-neutral: #1a1e22;
-  --color-neutral-content: #f1f3f5;
+  --color-accent-content: #06140f;
+  --color-neutral: #15181c;
+  --color-neutral-content: #f3f5f7;
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -145,26 +149,26 @@
 }
 
 @layer components {
-  /* Muscle illustration styles */
+  /* Muscle illustration styles — Pine Emerald Apple HIG palette */
   .muscle-enabled {
-    @apply fill-blue-300 stroke-blue-500 cursor-pointer;
+    @apply fill-[#99D6C2] stroke-[#1B7A5E] cursor-pointer;
   }
 
   .muscle-enabled:hover {
-    @apply fill-blue-400 stroke-blue-600;
+    @apply fill-[#22A07B] stroke-[#15634C];
   }
 
   .muscle-active {
-    @apply fill-emerald-400 stroke-emerald-600;
+    @apply fill-[#1B7A5E] dark:fill-[#22A07B] stroke-[#15634C] dark:stroke-[#1B7A5E];
     stroke-width: 1 !important;
   }
 
   .muscle-active:hover {
-    @apply fill-emerald-500 stroke-emerald-700;
+    @apply fill-[#15634C] dark:fill-[#1D8C6B];
   }
 
   .muscle-hover {
-    @apply fill-slate-300 stroke-slate-600;
+    @apply fill-[#CBD5E1] stroke-[#64748B];
   }
 
   .muscle-loading {
@@ -323,14 +327,12 @@
   @apply ltr:lg:ml-[60px] rtl:lg:mr-[60px];
 }
 
-.bg-hero-light {
-  background-color: #f8f9fa;
-  background-image: radial-gradient(circle at 88% 8%, rgba(27, 122, 94, 0.06) 0%, transparent 45%);
+.bg-settable-canvas {
+  background-color: #f2f4f7;
 }
 
-.bg-hero-dark {
-  background-color: #111315;
-  background-image: radial-gradient(circle at 88% 8%, rgba(34, 160, 123, 0.08) 0%, transparent 45%);
+.dark .bg-settable-canvas {
+  background-color: #0b0d0f;
 }
 
 @keyframes fade-in-up {
