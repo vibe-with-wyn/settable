@@ -1,7 +1,7 @@
 export const LocalizedMetadata = {
   en: {
     title: "Settable",
-    description: "Modern workout tracker and daily nutrition log — sets, macros, and progress in one calm workspace",
+    description: "Log workouts, scan food barcodes, and track daily macros and strength progress in one place.",
     keywords: [
       "fitness",
       "workout tracker",

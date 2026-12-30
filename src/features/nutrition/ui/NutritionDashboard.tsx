@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Barcode, ChevronLeft, ChevronRight, Plus, Search, Sparkles, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Search, Trash2 } from "lucide-react";
 
 import type { NormalizedFood } from "../lib/food-lookup";
 import { BarcodeScannerModal } from "./BarcodeScannerModal";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { ScanBarcodeIcon, SparksIcon } from "@/components/icons/iconoir";
 
 type MealTypeKey = "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
 
@@ -293,7 +296,7 @@ export function NutritionDashboard() {
             onClick={() => setScannerOpen(true)}
             type="button"
           >
-            <Barcode className="h-4 w-4" />
+            <ScanBarcodeIcon className="h-4 w-4" />
             Scan
           </button>
         </div>
@@ -361,25 +364,21 @@ export function NutritionDashboard() {
         {/* Plain-text AI Quick Log */}
         <form className="space-y-2" onSubmit={handleAiParse}>
           <div className="flex gap-2">
-            <input
-              className="min-h-[44px] flex-1 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-3.5 py-2.5 text-sm text-[#111518] placeholder:text-[#8E98A3] focus:border-[#1B7A5E] focus:outline-none dark:border-white/[0.08] dark:bg-[#0B0D0F] dark:text-[#F3F5F7] dark:focus:border-[#22A07B]"
+            <Input
+              aria-label="Quick AI meal log"
               onChange={(e) => setAiInput(e.target.value)}
               placeholder='Quick AI log: "2 scrambled eggs, 1 toast, black coffee"'
               type="text"
               value={aiInput}
             />
-            <button
-              className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[#1B7A5E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] disabled:bg-[#1B7A5E]/35 disabled:text-white/80 dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B] dark:disabled:bg-[#22A07B]/25 dark:disabled:text-[#F3F5F7]/65"
-              disabled={aiLoading || !aiInput.trim()}
-              type="submit"
-            >
-              <Sparkles className="h-4 w-4" />
+            <Button className="shrink-0" disabled={aiLoading || !aiInput.trim()} type="submit">
+              <SparksIcon className="h-4 w-4" />
               {aiLoading ? "Parsing..." : "Log"}
-            </button>
+            </Button>
           </div>
           {showByok && (
-            <input
-              className="min-h-[40px] w-full rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-3.5 py-2 text-xs text-[#111518] dark:border-white/[0.08] dark:bg-[#0B0D0F] dark:text-[#F3F5F7]"
+            <Input
+              aria-label="Optional Gemini API key"
               onChange={(e) => setByokKey(e.target.value)}
               placeholder="Optional: paste your free Gemini API key (never stored on server)"
               type="password"
@@ -390,21 +389,18 @@ export function NutritionDashboard() {
 
         {/* Free USDA + Open Food Facts Search */}
         <form className="flex gap-2" onSubmit={handleSearch}>
-          <input
-            className="min-h-[44px] flex-1 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-3.5 py-2.5 text-sm text-[#111518] placeholder:text-[#8E98A3] focus:border-[#1B7A5E] focus:outline-none dark:border-white/[0.08] dark:bg-[#0B0D0F] dark:text-[#F3F5F7] dark:focus:border-[#22A07B]"
+          <Input
+            aria-label="Search food database"
+            iconLeft={<Search className="h-4 w-4" />}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search free USDA & Open Food Facts database..."
-            type="text"
+            type="search"
             value={searchQuery}
           />
-          <button
-            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-4 py-2.5 text-sm font-semibold text-[#111518] transition-colors hover:border-[#1B7A5E]/50 dark:border-white/[0.08] dark:bg-[#1E2329] dark:text-[#F3F5F7] dark:hover:border-[#22A07B]/50"
-            disabled={searching}
-            type="submit"
-          >
+          <Button className="shrink-0" disabled={searching} type="submit" variant="secondary">
             <Search className="h-4 w-4" />
             {searching ? "..." : "Search"}
-          </button>
+          </Button>
         </form>
 
         {feedback && <p className="text-xs text-[#5C6670] dark:text-[#94A0AB]">{feedback}</p>}

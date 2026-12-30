@@ -1,9 +1,9 @@
 "use client";
 
 import { useBoolean } from "usehooks-ts";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { Plus, Loader2, X, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Plus, Star } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import { useQuery } from "@tanstack/react-query";
 import { ExerciseAttributeValueEnum } from "@prisma/client";
@@ -13,6 +13,10 @@ import { getExercisesByMuscleAction } from "../actions/get-exercises-by-muscle.a
 
 import { FavoriteButton } from "@/features/workout-builder/ui/favorite-button";
 import { useFavoritesModal } from "@/features/workout-builder/hooks/use-favorites-modal";
+import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { SettableLogo } from "@/components/brand/SettableLogo";
 
 interface AddExerciseModalProps {
   isOpen: boolean;
@@ -55,31 +59,17 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
     enabled: isOpen && selectedEquipment.length > 0,
   });
 
-  // Use the favorites hook
   const { favoriteExercises, isFavorite, handleToggleFavorite } = useFavoritesModal({
     isOpen,
     muscleGroups: muscleGroups || [],
   });
 
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    if (isOpen) {
-      document.addEventListener("keydown", handleEsc);
-      return () => document.removeEventListener("keydown", handleEsc);
-    }
-  }, [isOpen, onClose]);
-
   const handleAddExercise = (exercise: ExerciseWithAttributes, muscle: ExerciseAttributeValueEnum) => {
-    // If we're in the stepper, add to the workout builder store
     const muscleGroupIndex = exercisesByMuscle.findIndex((group) => group.muscle === muscle);
 
     if (muscleGroupIndex === -1) {
-      const newExercisesByMuscle = [...exercisesByMuscle, { muscle, exercises: [exercise] }];
-      setExercisesByMuscle(newExercisesByMuscle);
+      setExercisesByMuscle([...exercisesByMuscle, { muscle, exercises: [exercise] }]);
     } else {
-      // Check if exercise already exists in this muscle group to avoid duplicates
       const existingExercises = exercisesByMuscle[muscleGroupIndex].exercises;
       const exerciseExists = existingExercises.some((ex: ExerciseWithAttributes) => ex.id === exercise.id);
 
@@ -93,7 +83,6 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
       }
     }
 
-    // Only add to exercisesOrder if not already present to avoid duplicates
     const newExercisesOrder = exercisesOrder.includes(exercise.id) ? exercisesOrder : [...exercisesOrder, exercise.id];
     setExercisesOrder(newExercisesOrder);
 
@@ -105,142 +94,97 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
     return t(("workout_builder.muscles." + muscleKey) as keyof typeof t);
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div aria-labelledby="modal-title" aria-modal="true" className="modal modal-open" role="dialog">
-      <div className="modal-box max-w-4xl max-h-[95vh] overflow-hidden flex flex-col p-0 w-full bg-white dark:bg-gray-900">
-        {/* Header moderne avec mascotte */}
-        <div className="bg-gradient-to-r from-blue-500 to-purple-600 dark:from-blue-600 dark:to-purple-700 p-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="relative">
-              <Image
-                alt="Settable"
-                className="rounded-full"
-                height={40}
-                src="/brand/settable-mark.svg"
-                width={40}
-              />
-            </div>
-            <h1 className="text-2xl font-bold text-white" id="modal-title">
-              {t("workout_builder.addExercise")}
-            </h1>
-          </div>
-          <button
-            aria-label={t("commons.close")}
-            className="btn btn-circle btn-sm bg-white/20 hover:bg-white/30 text-white border-0 transition-colors duration-200 ease-in-out"
-            onClick={onClose}
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      open={isOpen}
+    >
+      <DialogContent className="flex max-h-[88dvh] max-w-2xl flex-col gap-0 overflow-hidden p-0">
+        {/* Clean Apple HIG / SmartGym OLED Header */}
+        <DialogHeader className="border-b border-black/[0.06] px-6 py-5 dark:border-white/[0.08]">
+          <DialogTitle className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/12 dark:bg-[#22A07B]/18">
+              <SettableLogo className="h-5 w-5" size={20} />
+            </span>
+            <span>{t("workout_builder.addExercise")}</span>
+          </DialogTitle>
+        </DialogHeader>
 
-        {/* Contenu principal */}
-        <div className="flex-1 overflow-y-auto p-2 sm:p-4 bg-gray-50 dark:bg-gray-800">
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto overscroll-contain bg-[#F2F4F7]/60 p-4 dark:bg-black/45 sm:p-5">
           {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-16 space-y-4">
-              <Loader2 className="h-12 w-12 animate-spin text-blue-500" />
-              <p className="text-xl text-gray-600 dark:text-gray-300 font-medium">{t("commons.loading")}...</p>
-            </div>
+            <ExerciseListSkeleton rows={5} />
           ) : (
             <div className="space-y-3">
               {/* Favorites Section */}
               {favoriteExercises.length > 0 && (
-                <div className="bg-white dark:bg-gray-900 rounded-xl border border-yellow-200 dark:border-yellow-700 overflow-hidden">
-                  {/* Favorites Header (Accordion Button) */}
+                <div className="overflow-hidden rounded-2xl border border-amber-500/25 bg-white dark:border-amber-400/20 dark:bg-[#121417]">
                   <button
                     aria-controls="favorites-section"
                     aria-expanded={isFavoritesExpanded}
-                    className="w-full p-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/30 dark:to-orange-900/30 hover:from-yellow-100 hover:to-orange-100 dark:hover:from-yellow-800/40 dark:hover:to-orange-800/40 transition-colors duration-200 ease-in-out flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                    className="flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
                     onClick={() => (isFavoritesExpanded ? closeFavorites() : openFavorites())}
+                    type="button"
                   >
-                    <div className="flex items-center space-x-3">
-                      <div className="w-3 h-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full"></div>
-                      <span className="text-lg font-bold text-gray-900 dark:text-white">{t("commons.favorites")}</span>
-                      <span className="text-sm font-medium text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-800/50 px-2 py-1 rounded-full">
+                    <div className="flex items-center gap-2.5">
+                      <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                      <span className="font-display text-base font-bold text-[#111518] dark:text-white">{t("commons.favorites")}</span>
+                      <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-700 dark:text-amber-300">
                         {favoriteExercises.length}
                       </span>
                     </div>
                     {isFavoritesExpanded ? (
-                      <ChevronUp className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                      <ChevronUp className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
                     ) : (
-                      <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                      <ChevronDown className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
                     )}
                   </button>
 
-                  {/* Favorites Content */}
                   {isFavoritesExpanded && (
-                    <div className="divide-y divide-gray-100 dark:divide-gray-800" id="favorites-section">
+                    <div className="divide-y divide-black/[0.06] border-t border-black/[0.06] dark:divide-white/[0.07] dark:border-white/[0.07]" id="favorites-section">
                       {favoriteExercises.map((exercise) => (
                         <div
-                          aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                          className="p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200 ease-in-out cursor-pointer group"
+                          className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
                           key={exercise.id}
-                          onClick={() => {
-                            const { muscle, ...exerciseWithoutMuscle } = exercise;
-                            handleAddExercise(exerciseWithoutMuscle as ExerciseWithAttributes, muscle);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
+                        >
+                          {exercise.fullVideoImageUrl && (
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-black">
+                              <Image
+                                alt={exercise.nameEn || ""}
+                                className="h-full w-full scale-[1.35] object-cover"
+                                height={48}
+                                loading="lazy"
+                                src={exercise.fullVideoImageUrl}
+                                width={48}
+                              />
+                            </div>
+                          )}
+
+                          <FavoriteButton
+                            exerciseId={exercise.id}
+                            isFavorite={isFavorite(exercise.id)}
+                            onToggle={handleToggleFavorite}
+                          />
+
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-[#111518] dark:text-white">
+                              {locale === "fr" ? exercise.name : exercise.nameEn || exercise.name}
+                            </p>
+                          </div>
+
+                          <Button
+                            onClick={() => {
                               const { muscle, ...exerciseWithoutMuscle } = exercise;
                               handleAddExercise(exerciseWithoutMuscle as ExerciseWithAttributes, muscle);
-                            }
-                          }}
-                          role="button"
-                          tabIndex={0}
-                        >
-                          <div className="flex items-center gap-2 sm:gap-4">
-                            <div className="flex flex-col sm:flex-row">
-                              {/* Image de l'exercice avec bordure colorée */}
-                              <div className="relative">
-                                {exercise.fullVideoImageUrl && (
-                                  <div className="relative h-16 w-16 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-700 border-2 border-yellow-200 dark:border-yellow-600 group-hover:border-yellow-400 group-hover:shadow-lg transition-[border-color,box-shadow] duration-200">
-                                    <Image
-                                      alt={exercise.nameEn || ""}
-                                      className="w-full h-full object-cover scale-[1.5]"
-                                      height={64}
-                                      loading="lazy"
-                                      src={exercise.fullVideoImageUrl}
-                                      width={64}
-                                    />
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* Favorite Button */}
-                              <div className="flex items-center justify-center">
-                                <FavoriteButton
-                                  exerciseId={exercise.id}
-                                  isFavorite={isFavorite(exercise.id)}
-                                  onToggle={handleToggleFavorite}
-                                />
-                              </div>
-                            </div>
-
-                            <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                              {/* Nom de l'exercice */}
-                              <div className="flex-1">
-                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-yellow-600 dark:group-hover:text-yellow-400 transition-colors leading-tight">
-                                  {locale === "fr" ? exercise.name : exercise.nameEn || exercise.name}
-                                </h3>
-                              </div>
-
-                              {/* Bouton d'ajout moderne */}
-                              <button
-                                aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                                className="btn btn-sm sm:btn-md bg-green-500 hover:bg-green-600 text-white border-0 transition-[transform,background-color,box-shadow] duration-200 ease-in-out group-hover:scale-105 shadow-sm hover:shadow-md"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  const { muscle, ...exerciseWithoutMuscle } = exercise;
-                                  handleAddExercise(exerciseWithoutMuscle as ExerciseWithAttributes, muscle);
-                                }}
-                              >
-                                <Plus className="h-4 w-4 sm:h-5 sm:w-5" />
-                                <span className="ml-1 font-medium">{t("commons.add")}</span>
-                              </button>
-                            </div>
-                          </div>
+                            }}
+                            size="small"
+                            type="button"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            <span>{t("commons.add")}</span>
+                          </Button>
                         </div>
                       ))}
                     </div>
@@ -251,104 +195,71 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
               {/* Muscle Groups */}
               {muscleGroups?.map((group) => (
                 <div
-                  className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+                  className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white dark:border-white/[0.08] dark:bg-[#121417]"
                   key={group.muscle}
                 >
-                  {/* Bouton de groupe musculaire */}
                   <button
                     aria-controls={`muscle-${group.muscle}`}
                     aria-expanded={expandedMuscle === group.muscle}
-                    className="w-full p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 hover:from-blue-100 hover:to-purple-100 dark:hover:from-blue-800/40 dark:hover:to-purple-800/40 transition-colors duration-200 ease-in-out flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
                     onClick={() => setExpandedMuscle(expandedMuscle === group.muscle ? null : group.muscle)}
+                    type="button"
                   >
-                    <div className="flex items-center space-x-3">
-                      <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
-                      <span className="text-lg font-bold text-gray-900 dark:text-white">{getMuscleLabel(group.muscle)}</span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#1B7A5E] dark:bg-[#22A07B]" />
+                      <span className="font-display text-base font-bold text-[#111518] dark:text-white">{getMuscleLabel(group.muscle)}</span>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="text-sm font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-800/50 px-2 py-1 rounded-full">
+                    <div className="flex items-center gap-2.5">
+                      <span className="rounded-full bg-[#1B7A5E]/12 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
                         {group.exercises.length}
                       </span>
                       {expandedMuscle === group.muscle ? (
-                        <ChevronUp className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                        <ChevronUp className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
                       ) : (
-                        <ChevronDown className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                        <ChevronDown className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
                       )}
                     </div>
                   </button>
 
-                  {/* Liste des exercices */}
                   {expandedMuscle === group.muscle && (
-                    <div className="divide-y divide-gray-100 dark:divide-gray-800" id={`muscle-${group.muscle}`}>
+                    <div
+                      className="divide-y divide-black/[0.06] border-t border-black/[0.06] dark:divide-white/[0.07] dark:border-white/[0.07]"
+                      id={`muscle-${group.muscle}`}
+                    >
                       {group.exercises.map((exercise) => (
                         <div
-                          aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                          className="p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200 ease-in-out cursor-pointer group"
+                          className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
                           key={exercise.id}
-                          onClick={() => handleAddExercise(exercise, group.muscle)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              handleAddExercise(exercise, group.muscle);
-                            }
-                          }}
-                          role="button"
-                          tabIndex={0}
                         >
-                          <div className="flex items-center gap-4">
-                            <div className="flex flex-col sm:flex-row">
-                              {/* Image de l'exercice avec bordure colorée */}
-                              <div className="relative">
-                                {exercise.fullVideoImageUrl && (
-                                  <div className="relative h-16 w-16 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-700 border-2 border-gray-400 dark:border-gray-600 group-hover:border-green-400 group-hover:shadow-lg transition-[border-color,box-shadow] duration-200">
-                                    <Image
-                                      alt={exercise.nameEn}
-                                      className="w-full h-full object-cover scale-[1.5]"
-                                      height={64}
-                                      loading="lazy"
-                                      src={exercise.fullVideoImageUrl}
-                                      width={64}
-                                    />
-                                  </div>
-                                )}
-                                {/* Badge de réussite */}
-                                <div className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                                  <span className="text-xs font-bold text-yellow-900">B</span>
-                                </div>
-                              </div>
-
-                              {/* Favorite Button */}
-                              <div className="flex items-center justify-center">
-                                <FavoriteButton
-                                  exerciseId={exercise.id}
-                                  isFavorite={isFavorite(exercise.id)}
-                                  onToggle={handleToggleFavorite}
-                                />
-                              </div>
+                          {exercise.fullVideoImageUrl && (
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-black">
+                              <Image
+                                alt={exercise.nameEn || exercise.name}
+                                className="h-full w-full scale-[1.35] object-cover"
+                                height={48}
+                                loading="lazy"
+                                src={exercise.fullVideoImageUrl}
+                                width={48}
+                              />
                             </div>
+                          )}
 
-                            <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                              {/* Nom de l'exercice */}
-                              <div className="flex-1">
-                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors leading-tight">
-                                  {locale === "fr" ? exercise.name : exercise.nameEn || exercise.name}
-                                </h3>
-                              </div>
+                          <FavoriteButton
+                            exerciseId={exercise.id}
+                            isFavorite={isFavorite(exercise.id)}
+                            onToggle={handleToggleFavorite}
+                          />
 
-                              {/* Bouton d'ajout moderne */}
-                              <button
-                                aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                                className="btn btn-sm sm:btn-md bg-green-500 hover:bg-green-600 text-white border-0 transition-[transform,background-color,box-shadow] duration-200 ease-in-out group-hover:scale-105 shadow-sm hover:shadow-md"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleAddExercise(exercise, group.muscle);
-                                }}
-                              >
-                                <Plus className="h-4 w-4 sm:h-5 sm:w-5" />
-                                <span className="ml-1 font-medium">{t("commons.add")}</span>
-                              </button>
-                            </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-[#111518] dark:text-white">
+                              {locale === "fr" ? exercise.name : exercise.nameEn || exercise.name}
+                            </p>
                           </div>
+
+                          <Button onClick={() => handleAddExercise(exercise, group.muscle)} size="small" type="button">
+                            <Plus className="h-3.5 w-3.5" />
+                            <span>{t("commons.add")}</span>
+                          </Button>
                         </div>
                       ))}
                     </div>
@@ -359,18 +270,12 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
           )}
         </div>
 
-        <div className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-4">
-          <button
-            aria-label={t("commons.close")}
-            className="btn btn-md bg-red-500 hover:bg-red-600 w-full text-white border-0 transition-colors duration-200 ease-in-out"
-            onClick={onClose}
-          >
-            <X className="h-4 w-4" />
-            <span className="ml-2 font-medium">{t("commons.close")}</span>
-          </button>
-        </div>
-      </div>
-      <div className="modal-backdrop bg-black/60 backdrop-blur-sm" onClick={onClose} />
-    </div>
+        <DialogFooter className="border-t border-black/[0.06] px-6 py-4 dark:border-white/[0.08]">
+          <Button className="w-full sm:w-auto" onClick={onClose} type="button" variant="secondary">
+            {t("commons.close")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };

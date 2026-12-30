@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { MoonIcon, SunIcon } from "lucide-react";
+
+import { HalfMoonIcon, SunLightIcon } from "@/components/icons/iconoir";
 
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -17,7 +18,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <button aria-label="Toggle theme" className={buttonClass} type="button">
-        <MoonIcon className={iconClass} />
+        <HalfMoonIcon className={iconClass} />
       </button>
     );
   }
@@ -30,7 +31,7 @@ export function ThemeToggle() {
         onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
         type="button"
       >
-        {resolvedTheme === "light" ? <MoonIcon className={iconClass} /> : <SunIcon className={iconClass} />}
+        {resolvedTheme === "light" ? <HalfMoonIcon className={iconClass} /> : <SunLightIcon className={iconClass} />}
       </button>
     </div>
   );

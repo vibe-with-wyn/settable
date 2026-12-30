@@ -2,9 +2,15 @@
 
 import { z } from "zod";
 import { useState } from "react";
-import { X } from "lucide-react";
 
 import { addWeekToProgram } from "../actions/add-week.action";
+
+import { Textarea } from "@/components/ui/textarea";
+import { Loader } from "@/components/ui/loader";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const weekSchema = z.object({
@@ -30,6 +36,15 @@ interface AddWeekModalProps {
   programId: string;
   nextWeekNumber: number;
 }
+
+const LANG_TABS = [
+  { id: "fr", label: "FR", titleKey: "title" as const, descKey: "description" as const, titleLabel: "Titre (Français)", descLabel: "Description (Français)" },
+  { id: "en", label: "EN", titleKey: "titleEn" as const, descKey: "descriptionEn" as const, titleLabel: "Title (English)", descLabel: "Description (English)" },
+  { id: "es", label: "ES", titleKey: "titleEs" as const, descKey: "descriptionEs" as const, titleLabel: "Título (Español)", descLabel: "Descripción (Español)" },
+  { id: "pt", label: "PT", titleKey: "titlePt" as const, descKey: "descriptionPt" as const, titleLabel: "Título (Português)", descLabel: "Descrição (Português)" },
+  { id: "ru", label: "RU", titleKey: "titleRu" as const, descKey: "descriptionRu" as const, titleLabel: "Название (Русский)", descLabel: "Описание (Русский)" },
+  { id: "zh", label: "ZH", titleKey: "titleZhCn" as const, descKey: "descriptionZhCn" as const, titleLabel: "标题 (中文)", descLabel: "描述 (中文)" },
+];
 
 export function AddWeekModal({ open, onOpenChange, programId, nextWeekNumber }: AddWeekModalProps) {
   const [isLoading, setIsLoading] = useState(false);
@@ -60,7 +75,7 @@ export function AddWeekModal({ open, onOpenChange, programId, nextWeekNumber }: 
       });
 
       onOpenChange(false);
-      window.location.reload(); // Refresh to show new week
+      window.location.reload();
     } catch (error) {
       console.error("Error adding week:", error);
       alert("Erreur lors de l'ajout de la semaine");
@@ -74,252 +89,78 @@ export function AddWeekModal({ open, onOpenChange, programId, nextWeekNumber }: 
     onOpenChange(false);
   };
 
-  if (!open) return null;
+  const currentLang = LANG_TABS.find((tab) => tab.id === activeTab) ?? LANG_TABS[0];
 
   return (
-    <div className="modal modal-open modal-middle !mt-0">
-      <div className="modal-box max-w-4xl overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-lg">Ajouter une semaine</h3>
-          <button className="btn btn-sm btn-circle btn-ghost" onClick={handleClose}>
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) handleClose();
+      }}
+      open={open}
+    >
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Ajouter une semaine</DialogTitle>
+        </DialogHeader>
 
-        <form onSubmit={handleSubmit}>
-          <div className="space-y-6">
-            {/* Language Tabs */}
-            <div className="tabs tabs-boxed">
-              <button className={`tab ${activeTab === "fr" ? "tab-active" : ""}`} onClick={() => setActiveTab("fr")} type="button">
-                🇫🇷 FR
+        <form className="space-y-5" onSubmit={handleSubmit}>
+          <div className="flex gap-1 rounded-xl bg-[#F2F4F7] p-1 dark:bg-black">
+            {LANG_TABS.map((tab) => (
+              <button
+                className={`min-h-[34px] flex-1 rounded-lg text-xs font-semibold transition-colors ${
+                  activeTab === tab.id
+                    ? "bg-white text-[#1B7A5E] shadow-sm dark:bg-[#1A1D22] dark:text-[#22A07B]"
+                    : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white"
+                }`}
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                type="button"
+              >
+                {tab.label}
               </button>
-              <button className={`tab ${activeTab === "en" ? "tab-active" : ""}`} onClick={() => setActiveTab("en")} type="button">
-                🇺🇸 EN
-              </button>
-              <button className={`tab ${activeTab === "es" ? "tab-active" : ""}`} onClick={() => setActiveTab("es")} type="button">
-                🇪🇸 ES
-              </button>
-              <button className={`tab ${activeTab === "pt" ? "tab-active" : ""}`} onClick={() => setActiveTab("pt")} type="button">
-                🇵🇹 PT
-              </button>
-              <button className={`tab ${activeTab === "ru" ? "tab-active" : ""}`} onClick={() => setActiveTab("ru")} type="button">
-                🇷🇺 RU
-              </button>
-              <button className={`tab ${activeTab === "zh" ? "tab-active" : ""}`} onClick={() => setActiveTab("zh")} type="button">
-                🇨🇳 ZH
-              </button>
-            </div>
-
-            {/* French Fields */}
-            {activeTab === "fr" && (
-              <div className="space-y-4">
-                <div>
-                  <label className="label">
-                    <span className="label-text">Titre (Français)</span>
-                  </label>
-                  <input
-                    className="input input-bordered w-full"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    placeholder={`Semaine ${nextWeekNumber}`}
-                    required
-                    type="text"
-                    value={formData.title}
-                  />
-                </div>
-                <div>
-                  <label className="label">
-                    <span className="label-text">Description (Français)</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full h-24"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder="Description de cette semaine..."
-                    value={formData.description}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* English Fields */}
-            {activeTab === "en" && (
-              <div className="space-y-4">
-                <div>
-                  <label className="label">
-                    <span className="label-text">Title (English)</span>
-                  </label>
-                  <input
-                    className="input input-bordered w-full"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, titleEn: e.target.value })}
-                    placeholder={`Week ${nextWeekNumber}`}
-                    required
-                    type="text"
-                    value={formData.titleEn}
-                  />
-                </div>
-                <div>
-                  <label className="label">
-                    <span className="label-text">Description (English)</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full h-24"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, descriptionEn: e.target.value })}
-                    placeholder="Week description..."
-                    value={formData.descriptionEn}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Spanish Fields */}
-            {activeTab === "es" && (
-              <div className="space-y-4">
-                <div>
-                  <label className="label">
-                    <span className="label-text">Título (Español)</span>
-                  </label>
-                  <input
-                    className="input input-bordered w-full"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, titleEs: e.target.value })}
-                    placeholder={`Semana ${nextWeekNumber}`}
-                    required
-                    type="text"
-                    value={formData.titleEs}
-                  />
-                </div>
-                <div>
-                  <label className="label">
-                    <span className="label-text">Descripción (Español)</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full h-24"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, descriptionEs: e.target.value })}
-                    placeholder="Descripción de la semana..."
-                    value={formData.descriptionEs}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Portuguese Fields */}
-            {activeTab === "pt" && (
-              <div className="space-y-4">
-                <div>
-                  <label className="label">
-                    <span className="label-text">Título (Português)</span>
-                  </label>
-                  <input
-                    className="input input-bordered w-full"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, titlePt: e.target.value })}
-                    placeholder={`Semana ${nextWeekNumber}`}
-                    required
-                    type="text"
-                    value={formData.titlePt}
-                  />
-                </div>
-                <div>
-                  <label className="label">
-                    <span className="label-text">Descrição (Português)</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full h-24"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, descriptionPt: e.target.value })}
-                    placeholder="Descrição da semana..."
-                    value={formData.descriptionPt}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Russian Fields */}
-            {activeTab === "ru" && (
-              <div className="space-y-4">
-                <div>
-                  <label className="label">
-                    <span className="label-text">Название (Русский)</span>
-                  </label>
-                  <input
-                    className="input input-bordered w-full"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, titleRu: e.target.value })}
-                    placeholder={`Неделя ${nextWeekNumber}`}
-                    required
-                    type="text"
-                    value={formData.titleRu}
-                  />
-                </div>
-                <div>
-                  <label className="label">
-                    <span className="label-text">Описание (Русский)</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full h-24"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, descriptionRu: e.target.value })}
-                    placeholder="Описание недели..."
-                    value={formData.descriptionRu}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Chinese Fields */}
-            {activeTab === "zh" && (
-              <div className="space-y-4">
-                <div>
-                  <label className="label">
-                    <span className="label-text">标题 (中文)</span>
-                  </label>
-                  <input
-                    className="input input-bordered w-full"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, titleZhCn: e.target.value })}
-                    placeholder={`第${nextWeekNumber}周`}
-                    required
-                    type="text"
-                    value={formData.titleZhCn}
-                  />
-                </div>
-                <div>
-                  <label className="label">
-                    <span className="label-text">描述 (中文)</span>
-                  </label>
-                  <textarea
-                    className="textarea textarea-bordered w-full h-24"
-                    disabled={isLoading}
-                    onChange={(e) => setFormData({ ...formData, descriptionZhCn: e.target.value })}
-                    placeholder="本周描述..."
-                    value={formData.descriptionZhCn}
-                  />
-                </div>
-              </div>
-            )}
+            ))}
           </div>
 
-          <div className="modal-action">
-            <button className="btn btn-ghost" disabled={isLoading} onClick={handleClose} type="button">
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor={`add-week-title-${currentLang.id}`}>{currentLang.titleLabel}</Label>
+              <Input
+                disabled={isLoading}
+                id={`add-week-title-${currentLang.id}`}
+                onChange={(e) => setFormData({ ...formData, [currentLang.titleKey]: e.target.value })}
+                required
+                type="text"
+                value={formData[currentLang.titleKey]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor={`add-week-desc-${currentLang.id}`}>{currentLang.descLabel}</Label>
+              <Textarea
+                disabled={isLoading}
+                id={`add-week-desc-${currentLang.id}`}
+                onChange={(e) => setFormData({ ...formData, [currentLang.descKey]: e.target.value })}
+                value={formData[currentLang.descKey] ?? ""}
+              />
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button disabled={isLoading} onClick={handleClose} type="button" variant="secondary">
               Annuler
-            </button>
-            <button className="btn btn-primary" disabled={isLoading} type="submit">
+            </Button>
+            <Button disabled={isLoading} type="submit">
               {isLoading ? (
                 <>
-                  <span className="loading loading-spinner loading-sm"></span>
-                  Ajout...
+                  <Loader size={16} />
+                  <span>Ajout...</span>
                 </>
               ) : (
                 "Ajouter la semaine"
               )}
-            </button>
-          </div>
+            </Button>
+          </DialogFooter>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

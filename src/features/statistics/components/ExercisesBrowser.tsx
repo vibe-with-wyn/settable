@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import debounce from "lodash.debounce";
 import { useI18n } from "locales/client";
 import { useQuery } from "@tanstack/react-query";
@@ -24,6 +24,9 @@ import { useUserSubscription } from "@/features/ads/hooks/useUserSubscription";
 import { ExerciseWithAttributes } from "@/entities/exercise/types/exercise.types";
 import { getExerciseAttributesValueOf } from "@/entities/exercise/shared/muscles";
 import { SimpleSelect, SelectOption } from "@/components/ui/simple-select";
+import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 // API service for fetching exercises
 const fetchExercises = async (params: { page?: number; limit?: number; search?: string; muscle?: string; equipment?: string }) => {
@@ -130,18 +133,19 @@ const ExerciseSelectionModal: React.FC<{
   };
 
   return (
-    <div className={`modal ${isOpen ? "modal-open" : ""}`}>
-      <div className="modal-box mt-32 w-full max-w-2xl h-full max-h-screen flex flex-col p-4 sm:p-6">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold">{t("statistics.select_exercise")}</h2>
-          <button className="btn btn-ghost btn-sm" onClick={onClose}>
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      open={isOpen}
+    >
+      <DialogContent className="flex max-h-[86dvh] max-w-2xl flex-col gap-4 overflow-hidden p-5 sm:p-6">
+        <DialogHeader>
+          <DialogTitle>{t("statistics.select_exercise")}</DialogTitle>
+        </DialogHeader>
+
         {/* Filters */}
-        <div className="space-y-4 mb-4">
-          {/* Equipment Filter */}
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <SimpleSelect
             aria-label="Filter by equipment"
             className="w-full"
@@ -150,7 +154,6 @@ const ExerciseSelectionModal: React.FC<{
             value={selectedEquipment}
           />
 
-          {/* Muscle Filter */}
           <SimpleSelect
             aria-label="Filter by muscle group"
             className="w-full"
@@ -159,71 +162,69 @@ const ExerciseSelectionModal: React.FC<{
             value={selectedMuscle}
           />
 
-          {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-            <input
-              className="input input-bordered w-ful placeholder:text-gray-500 dark:placeholder:text-gray-600 w-full"
+          <div className="sm:col-span-2">
+            <Input
+              aria-label={t("statistics.search_exercises")}
+              iconLeft={<Search className="h-4 w-4" />}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder={t("statistics.search_exercises")}
+              type="search"
             />
           </div>
         </div>
 
         {/* Exercise List */}
-        <div className="flex-1 overflow-y-auto">
-          {isLoading && (
-            <div className="flex justify-center py-8">
-              <span className="loading loading-spinner loading-lg"></span>
-            </div>
-          )}
+        <div className="flex-1 overflow-y-auto overscroll-contain pr-1">
+          {isLoading && <ExerciseListSkeleton rows={5} />}
 
           {error && (
-            <div className="text-center py-8">
-              <p className="text-error">{t("statistics.error_loading_exercises")}</p>
+            <div className="py-8 text-center">
+              <p className="text-sm font-medium text-red-600 dark:text-red-400">{t("statistics.error_loading_exercises")}</p>
             </div>
           )}
 
           {!isLoading && exercises.length === 0 && (
-            <div className="text-center py-8">
-              <p className="text-gray-500">{t("statistics.no_exercises_found")}</p>
+            <div className="py-10 text-center">
+              <p className="text-sm text-[#5C6670] dark:text-[#8E98A3]">{t("statistics.no_exercises_found")}</p>
             </div>
           )}
 
-          <div className="space-y-2">
-            {exercises.map((exercise: ExerciseWithAttributes) => {
-              const primaryMuscles = getExerciseAttributesValueOf(exercise, ExerciseAttributeNameEnum.PRIMARY_MUSCLE);
-              const primaryMuscleLabel = primaryMuscles.map((muscle) => getAttributeValueLabel(muscle, t)).join(", ");
+          {exercises.length > 0 && (
+            <div className="divide-y divide-black/[0.06] overflow-hidden rounded-2xl border border-black/[0.06] dark:divide-white/[0.07] dark:border-white/[0.08]">
+              {exercises.map((exercise: ExerciseWithAttributes) => {
+                const primaryMuscles = getExerciseAttributesValueOf(exercise, ExerciseAttributeNameEnum.PRIMARY_MUSCLE);
+                const primaryMuscleLabel = primaryMuscles.map((muscle) => getAttributeValueLabel(muscle, t)).join(", ");
 
-              return (
-                <div
-                  className="flex items-center gap-4 p-3 hover:bg-base-200 rounded-lg cursor-pointer"
-                  key={exercise.id}
-                  onClick={() => handleExerciseSelect(exercise)}
-                >
-                  <div className="w-16 h-16 bg-base-200 rounded-full flex items-center justify-center overflow-hidden border border-gray-400 dark:border-gray-600">
-                    {exercise.fullVideoImageUrl && (
-                      <Image
-                        alt={exercise.name || ""}
-                        className="object-cover h-full w-full scale-150"
-                        height={64}
-                        src={exercise.fullVideoImageUrl}
-                        width={64}
-                      />
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold">{exercise.name}</h4>
-                    <p className="text-sm text-gray-500">{primaryMuscleLabel}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                return (
+                  <button
+                    className="flex w-full items-center gap-3.5 bg-white px-3.5 py-3 text-left transition-colors hover:bg-[#F2F4F7] dark:bg-[#121417] dark:hover:bg-white/[0.05]"
+                    key={exercise.id}
+                    onClick={() => handleExerciseSelect(exercise)}
+                    type="button"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-black">
+                      {exercise.fullVideoImageUrl && (
+                        <Image
+                          alt={exercise.name || ""}
+                          className="h-full w-full scale-125 object-cover"
+                          height={48}
+                          src={exercise.fullVideoImageUrl}
+                          width={48}
+                        />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="truncate text-sm font-semibold text-[#111518] dark:text-white">{exercise.name}</h4>
+                      <p className="truncate text-xs text-[#5C6670] dark:text-[#8E98A3]">{primaryMuscleLabel}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
-      <div className="modal-backdrop" onClick={onClose}></div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { Activity, Calculator, ChevronRight, Dumbbell, Heart, Scale, Syringe } from "lucide-react";
+import { ChevronRight, Syringe } from "lucide-react";
 import { getI18n } from "locales/server";
+
+import { CalculatorIcon, GymIcon, HeartIcon, ScanBarcodeIcon, StatsUpSquareIcon } from "@/components/icons/iconoir";
 
 interface FitnessTool {
   id: string;
@@ -20,30 +22,30 @@ interface FitnessTool {
 const FITNESS_TOOLS: FitnessTool[] = [
   {
     id: "calorie-calculator",
-    icon: Calculator,
+    icon: CalculatorIcon,
     iconBg: "bg-[#3B82F6]/15 text-[#2563EB] dark:bg-[#3B82F6]/20 dark:text-[#60A5FA]",
     href: "/tools/calorie-calculator",
   },
   {
     id: "bmi-calculator",
-    icon: Heart,
+    icon: HeartIcon,
     iconBg: "bg-[#EF4444]/15 text-[#DC2626] dark:bg-[#EF4444]/20 dark:text-[#F87171]",
     href: "/tools/bmi-calculator",
   },
   {
     id: "macro-calculator",
-    icon: Scale,
+    icon: ScanBarcodeIcon,
     iconBg: "bg-[#1B7A5E]/15 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]",
     href: "/nutrition",
     liveOverride: {
       title: "Macro & Barcode Tracker",
-      description: "Scan food barcodes, search USDA & Open Food Facts, and log daily calories and macros free.",
+      description: "Scan food barcodes, search USDA and Open Food Facts, and log daily calories and macros.",
       cta: "Open Tracker",
     },
   },
   {
     id: "heart-rate-calculator",
-    icon: Activity,
+    icon: StatsUpSquareIcon,
     iconBg: "bg-[#8B5CF6]/15 text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#A78BFA]",
     href: "/tools/heart-rate-zones",
   },
@@ -55,13 +57,13 @@ const FITNESS_TOOLS: FitnessTool[] = [
   },
   {
     id: "one-rep-max",
-    icon: Dumbbell,
+    icon: GymIcon,
     iconBg: "bg-[#F59E0B]/15 text-[#D97706] dark:bg-[#F59E0B]/20 dark:text-[#FBBF24]",
     href: "/statistics",
     liveOverride: {
-      title: "1RM & Volume Analytics",
-      description: "Track estimated 1-rep max progression and weekly lifting volume automatically from your workouts.",
-      cta: "View Analytics",
+      title: "1RM & Volume Charts",
+      description: "Estimated 1-rep max and weekly volume pulled straight from your logged sets.",
+      cta: "View Charts",
     },
   },
 ];

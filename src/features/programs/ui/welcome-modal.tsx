@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
-import { Trophy, Target, Calendar, Zap, X } from "lucide-react";
+import { useEffect } from "react";
+import { Calendar, Target, Trophy, Zap } from "lucide-react";
 import { useI18n } from "locales/client";
 import confetti from "canvas-confetti";
 
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { SettableLogo } from "@/components/brand/SettableLogo";
 
 interface WelcomeModalProps {
   isOpen: boolean;
@@ -27,139 +28,97 @@ export function WelcomeModal({
   programDuration,
   programFrequency,
 }: WelcomeModalProps) {
-  const [isAnimating, setIsAnimating] = useState(false);
   const t = useI18n();
 
   useEffect(() => {
-    if (isOpen) {
-      setIsAnimating(true);
-      // Trigger confetti animation
-      setTimeout(() => {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ["#4F8EF7", "#25CB78", "#FFD700"],
-        });
-      }, 300);
-    }
+    if (!isOpen) return;
+    const timer = setTimeout(() => {
+      confetti({
+        particleCount: 90,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ["#1B7A5E", "#22A07B", "#F59E0B"],
+      });
+    }, 250);
+    return () => clearTimeout(timer);
   }, [isOpen]);
-
-  if (!isOpen) return null;
 
   const handleJoin = () => {
     confetti({
-      particleCount: 200,
-      spread: 120,
+      particleCount: 160,
+      spread: 110,
       origin: { y: 0.5 },
-      colors: ["#4F8EF7", "#25CB78", "#FFD700"],
+      colors: ["#1B7A5E", "#22A07B", "#F59E0B"],
     });
     setTimeout(() => {
       onJoin();
-    }, 800);
+    }, 550);
   };
 
   return (
-    <div className="fixed inset-0 z-modal flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div
-        className={`relative w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl transform transition-all duration-500 ${
-          isAnimating ? "scale-100 opacity-100" : "scale-95 opacity-0"
-        }`}
-      >
-        {/* Close button */}
-        <button
-          className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          onClick={onClose}
-        >
-          <X className="text-gray-500" size={20} />
-        </button>
-
-        {/* Content */}
-        <div className="p-6 space-y-6">
-          {/* Header with mascot */}
-          <div className="text-center">
-            <div className="relative inline-block mb-4">
-              <div className="w-24 h-24 mx-auto relative animate-bounce">
-                <Image
-                  alt="Settable"
-                  className="object-contain"
-                  height={96}
-                  src="/brand/settable-mark.svg"
-                  width={96}
-                />
-              </div>
-              <div className="absolute -top-2 -right-2 w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center animate-pulse">
-                <Trophy className="text-white" size={16} />
-              </div>
-            </div>
-
-            <h2 className="text-2xl font-bold mb-2 bg-gradient-to-r from-[#4F8EF7] to-[#25CB78] bg-clip-text text-transparent">
-              {t("programs.welcome_modal.welcome_title", { programTitle })}
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400">{t("programs.welcome_modal.subtitle")}</p>
+    <Dialog
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
+      open={isOpen}
+    >
+      <DialogContent className="max-w-md">
+        <div className="flex flex-col items-center pt-1 text-center">
+          <div className="relative mb-4 flex h-20 w-20 items-center justify-center rounded-[24px] border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.09] dark:bg-black">
+            <SettableLogo className="h-11 w-11" size={44} />
+            <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow-sm">
+              <Trophy className="h-3.5 w-3.5" />
+            </span>
           </div>
 
-          {/* Program quick info */}
-          <div className="bg-gradient-to-r from-[#4F8EF7]/10 to-[#25CB78]/10 rounded-xl p-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#4F8EF7] rounded-lg flex items-center justify-center">
-                <Zap className="text-white" size={16} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{t("programs.welcome_modal.level_label")}</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{programLevel}</p>
-              </div>
-            </div>
+          <DialogHeader className="items-center pr-0 text-center">
+            <DialogTitle className="text-2xl">{t("programs.welcome_modal.welcome_title", { programTitle })}</DialogTitle>
+            <DialogDescription>{t("programs.welcome_modal.subtitle")}</DialogDescription>
+          </DialogHeader>
+        </div>
 
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#25CB78] rounded-lg flex items-center justify-center">
-                <Calendar className="text-white" size={16} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{t("programs.welcome_modal.duration_label")}</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{programDuration}</p>
-              </div>
+        {/* Program quick info */}
+        <div className="space-y-3 rounded-2xl border border-black/[0.06] bg-[#F2F4F7] p-4 dark:border-white/[0.08] dark:bg-black/70">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/14 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+              <Zap className="h-4 w-4" />
             </div>
-
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#4F8EF7] rounded-lg flex items-center justify-center">
-                <Target className="text-white" size={16} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{t("programs.welcome_modal.frequency_label")}</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{programFrequency}</p>
-              </div>
+            <div>
+              <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("programs.welcome_modal.level_label")}</p>
+              <p className="text-sm font-semibold text-[#111518] dark:text-white">{programLevel}</p>
             </div>
           </div>
 
-          {/* Tips */}
-          {/* <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4">
-            <div className="flex gap-3">
-              <Image alt="Tip" className="object-contain" height={32} src="/brand/settable-mark.svg" width={32} />
-              <div className="text-sm">
-                <p className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">Astuce du coach</p>
-                <p className="text-yellow-700 dark:text-yellow-300">
-                  Commence doucement et augmente l&apos;intensité progressivement. La régularité est la clé du succès !
-                </p>
-              </div>
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/14 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+              <Calendar className="h-4 w-4" />
             </div>
-          </div> */}
+            <div>
+              <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("programs.welcome_modal.duration_label")}</p>
+              <p className="text-sm font-semibold text-[#111518] dark:text-white">{programDuration}</p>
+            </div>
+          </div>
 
-          {/* Actions */}
-          <div className="flex gap-3">
-            <Button className="flex-1" onClick={onClose} size="large" variant="outline">
-              {t("programs.welcome_modal.later_button")}
-            </Button>
-            <Button
-              className="flex-1 bg-gradient-to-r from-[#4F8EF7] to-[#25CB78] hover:from-[#4F8EF7]/80 hover:to-[#25CB78]/80 text-white border-0"
-              onClick={handleJoin}
-              size="large"
-            >
-              {t("programs.welcome_modal.start_button")}
-            </Button>
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/14 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+              <Target className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("programs.welcome_modal.frequency_label")}</p>
+              <p className="text-sm font-semibold text-[#111518] dark:text-white">{programFrequency}</p>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+
+        <DialogFooter className="sm:justify-stretch">
+          <Button className="flex-1" onClick={onClose} size="large" type="button" variant="secondary">
+            {t("programs.welcome_modal.later_button")}
+          </Button>
+          <Button className="flex-1" onClick={handleJoin} size="large" type="button">
+            {t("programs.welcome_modal.start_button")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

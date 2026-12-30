@@ -10,10 +10,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const isEnglish = locale === "en";
   // OG images use "zh" for zh-CN (the file is default-og-image_zh.jpg)
   const ogImageLocale = locale === "zh-CN" ? "zh" : locale;
-  const title = isEnglish ? "Build Your Perfect Workout" : "Créez Votre Entraînement Parfait";
+  const title = isEnglish ? "Build a Workout" : "Créez Votre Entraînement";
   const description = isEnglish
-    ? "Create free workout routines with our comprehensive exercise database. Track your progress and achieve your fitness goals. 🏋️"
-    : "Créez des routines d'entraînement gratuites avec notre base de données d'exercices complète. Suivez vos progrès et atteignez vos objectifs fitness. 🏋️";
+    ? "Pick your equipment, target muscles, and log every set with 800+ exercises, free charts, and daily macro tracking."
+    : "Créez des routines d'entraînement gratuites avec notre base d'exercices complète et suivez vos séances.";
 
   return {
     title,

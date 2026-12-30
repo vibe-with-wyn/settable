@@ -30,7 +30,7 @@ export function WorkoutBuilderFooter({
   const isFinalStep = currentStep === totalSteps;
 
   return (
-    <div className="sticky bottom-16 z-sticky mt-6 w-full pb-3 pt-2 md:bottom-4">
+    <div className="sticky bottom-[72px] z-sticky mt-6 w-full pb-2 pt-2 md:bottom-[84px]">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-3 [&>:empty]:hidden">
         {bottomBanner}
 

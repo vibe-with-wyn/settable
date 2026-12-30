@@ -1,27 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import {
-  Activity,
-  Crown,
-  Dumbbell,
-  Grid,
-  Hammer,
-  LogIn,
-  LogOut,
-  Sparkles,
-  Upload,
-  User,
-  UserPlus,
-  Utensils,
-} from "lucide-react";
-import { useCurrentLocale, useI18n } from "locales/client";
+import { Crown, LogIn, LogOut, UserPlus } from "lucide-react";
+import { useI18n } from "locales/client";
 
 import { LanguageSelector } from "@/widgets/language-selector/language-selector";
-import { cn } from "@/shared/lib/utils";
 import { usePremiumStatus } from "@/shared/lib/premium/use-premium";
-import { paths } from "@/shared/constants/paths";
 import { ThemeToggle } from "@/features/theme/ThemeToggle";
 import { ReleaseNotesDialog } from "@/features/release-notes";
 import WorkoutStreakHeader from "@/features/layout/workout-streak-header";
@@ -29,11 +13,10 @@ import { useLogout } from "@/features/auth/model/useLogout";
 import { useSession } from "@/features/auth/lib/auth-client";
 import { WorkoutImportModal } from "@/features/workout-import/ui/WorkoutImportModal";
 import { Link } from "@/components/ui/link";
+import { SparksIcon, UploadIcon, UserIcon } from "@/components/icons/iconoir";
 import { SettableLogo } from "@/components/brand/SettableLogo";
 
 export const Header = () => {
-  const pathname = usePathname();
-  const locale = useCurrentLocale();
   const session = useSession();
   const logout = useLogout();
   const t = useI18n();
@@ -63,44 +46,6 @@ export const Header = () => {
     };
   }, [menuOpen]);
 
-  const navTabs = [
-    {
-      id: "workouts",
-      label: t("bottom_navigation.workouts"),
-      href: paths.root,
-      icon: Dumbbell,
-      isActive: pathname === paths.root || pathname === `/${locale}`,
-    },
-    {
-      id: "nutrition",
-      label: "Nutrition",
-      href: `/${locale}/nutrition`,
-      icon: Utensils,
-      isActive: pathname.includes("/nutrition"),
-    },
-    {
-      id: "programs",
-      label: t("bottom_navigation.programs"),
-      href: paths.programs,
-      icon: Grid,
-      isActive: pathname.includes(paths.programs),
-    },
-    {
-      id: "statistics",
-      label: t("bottom_navigation.statistics"),
-      href: `/${locale}/statistics`,
-      icon: Activity,
-      isActive: pathname.includes("/statistics"),
-    },
-    {
-      id: "tools",
-      label: t("bottom_navigation.tools"),
-      href: `/${locale}/tools`,
-      icon: Hammer,
-      isActive: pathname.includes("/tools"),
-    },
-  ];
-
   const handleSignOut = () => {
     setMenuOpen(false);
     logout.mutate();
@@ -119,45 +64,25 @@ export const Header = () => {
             <span className="font-display text-[21px] font-bold tracking-[-0.02em] text-[#111518] dark:text-white">Settable</span>
           </Link>
 
-          {/* Desktop Primary Navigation (Apple HIG clean segmented bar) */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-            {navTabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <Link
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 !no-underline",
-                    tab.isActive
-                      ? "bg-[#1B7A5E]/12 font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]"
-                      : "text-[#5C6670] hover:bg-black/[0.04] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-white",
-                  )}
-                  href={tab.href}
-                  key={tab.id}
-                >
-                  <Icon className="h-3.5 w-3.5" strokeWidth={tab.isActive ? 2.25 : 1.9} />
-                  <span>{tab.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right Utilities */}
-          <div className="flex items-center gap-1 sm:gap-1.5">
-            <WorkoutStreakHeader className="mr-1 hidden sm:flex" />
+          {/* Right Global Utilities & Account Cluster */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <WorkoutStreakHeader className="mr-0.5 hidden sm:flex" />
 
             <button
               aria-label="Import workout CSV"
-              className="hidden h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 text-xs font-semibold text-[#111518] transition-colors duration-150 hover:border-[#1B7A5E]/40 hover:text-[#1B7A5E] dark:border-white/[0.09] dark:bg-[#121417] dark:text-white dark:hover:border-[#22A07B]/50 dark:hover:text-[#22A07B] lg:inline-flex"
+              className="hidden h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 text-xs font-semibold text-[#111518] transition-[background-color,border-color,color,transform] duration-150 hover:border-[#1B7A5E]/40 hover:text-[#1B7A5E] active:scale-[0.98] dark:border-white/[0.09] dark:bg-[#121417] dark:text-white dark:hover:border-[#22A07B]/50 dark:hover:text-[#22A07B] sm:inline-flex"
               onClick={() => setImportOpen(true)}
               type="button"
             >
-              <Upload className="h-3.5 w-3.5 text-[#1B7A5E] dark:text-[#22A07B]" />
+              <UploadIcon className="h-3.5 w-3.5 text-[#1B7A5E] dark:text-[#22A07B]" />
               Import CSV
             </button>
 
-            <ReleaseNotesDialog />
-            <ThemeToggle />
-            <LanguageSelector />
+            <div className="flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/80 p-0.5 dark:border-white/[0.08] dark:bg-[#121417]/80">
+              <ReleaseNotesDialog />
+              <ThemeToggle />
+              <LanguageSelector />
+            </div>
 
             {/* Custom Apple HIG Account Popover (no DaisyUI dropdown) */}
             <div className="relative ml-0.5" ref={menuRef}>
@@ -169,7 +94,7 @@ export const Header = () => {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 type="button"
               >
-                {userAvatar || <User className="h-4 w-4" />}
+                {userAvatar || <UserIcon className="h-4 w-4" />}
                 {isPremium && (
                   <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-400">
                     <Crown className="h-2.5 w-2.5 text-amber-950" />
@@ -188,7 +113,7 @@ export const Header = () => {
                     onClick={() => setMenuOpen(false)}
                     role="menuitem"
                   >
-                    <User className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
+                    <UserIcon className="h-4 w-4 text-[#5C6670] dark:text-[#8E98A3]" />
                     <span>{t("commons.profile")}</span>
                   </Link>
 
@@ -201,7 +126,7 @@ export const Header = () => {
                     role="menuitem"
                     type="button"
                   >
-                    <Upload className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+                    <UploadIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
                     <span>Import CSV</span>
                   </button>
 
@@ -235,7 +160,7 @@ export const Header = () => {
                       </>
                     ) : (
                       <>
-                        <Sparkles className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+                        <SparksIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
                         <span>Settable Pro</span>
                       </>
                     )}

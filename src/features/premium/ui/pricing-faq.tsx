@@ -5,34 +5,34 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 
 const FAQ_ITEMS = [
   {
-    question: "Is Settable really free right now?",
+    question: "Is Settable free right now?",
     answer:
-      "Yes. During v1 Early Access, every feature in Settable — workouts, progress charts, camera barcode scanning, macro tracking, and CSV import — is 100% free with no credit card required.",
+      "Yes. During v1 Early Access, everything live in Settable (workouts, progress charts, camera barcode scanning, macro tracking, and CSV import) is free with no card required.",
   },
   {
-    question: "Will barcode scanning or workout history ever be locked behind a paywall?",
+    question: "Will barcode scanning or workout history ever move behind a paywall?",
     answer:
-      "No. Unlimited workout logging, full history, basic progress charts, barcode scanning, Open Food Facts / USDA search, and Strong/Hevy/FitNotes CSV import and export stay free permanently.",
+      "No. Unlimited workout logging, full history, basic progress charts, barcode scanning, Open Food Facts and USDA search, and Strong/Hevy/FitNotes CSV import and export stay free.",
   },
   {
     question: "What will Settable Pro include when it launches?",
     answer:
-      "Settable Pro is planned at $7.99/month or $49/year (USD) and focuses on ongoing AI and coaching tools: unlimited hosted AI meal logging, weekly adaptive calorie and macro targets, full structured training programs, and deeper muscle-volume analytics.",
+      "Settable Pro is planned at $7.99/month or $49/year (USD) and covers hosted AI meal logging, weekly adaptive calorie and macro targets, full multi-week training programs, and deeper muscle-volume charts.",
   },
   {
     question: "How will Pro billing work on the web?",
     answer:
-      "When Pro opens, checkout and subscription management will run securely through Polar.sh (Merchant of Record), supporting major cards with automatic US sales tax and EU/UK VAT handling and one-click cancellation.",
+      "When Pro opens, checkout and subscription management will run through Polar.sh (Merchant of Record), supporting major cards with automatic US sales tax and EU/UK VAT handling and one-click cancellation.",
   },
   {
     question: "Can I import my workouts from Strong, Hevy, or FitNotes?",
     answer:
-      "Yes, it is already built in. Open the menu in the top-right corner, click Import CSV, and drop your Strong, Hevy, or FitNotes export file to bring your history straight into Settable.",
+      "Yes. Click Import CSV in the top bar (or open the top-right account menu on mobile) and upload your Strong, Hevy, or FitNotes export file.",
   },
   {
     question: "Do I need an App Store download to use Settable at the gym?",
     answer:
-      "No. Settable is built as a web-first Progressive Web App (PWA). Open it in Safari on iPhone or Chrome on Android and choose Add to Home Screen for a full-screen app experience.",
+      "No. Settable is a web app (PWA). Open it in Safari on iPhone or Chrome on Android and tap Add to Home Screen for a full-screen layout.",
   },
 ];
 

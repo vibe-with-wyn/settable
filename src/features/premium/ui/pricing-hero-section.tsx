@@ -7,23 +7,23 @@ import { SettableLogo } from "@/components/brand/SettableLogo";
 const PILLARS = [
   {
     icon: BarChart3,
-    title: "Unlimited Logs & Stats",
-    subtitle: "Full history, PRs, 1RM & volume charts free",
+    title: "Unlimited logs & charts",
+    subtitle: "Full history, PRs, estimated 1RM, and weekly volume",
   },
   {
     icon: ScanBarcode,
-    title: "Free Barcode & Macros",
-    subtitle: "Open Food Facts & USDA lookup, zero paywall",
+    title: "Free barcode & macros",
+    subtitle: "Open Food Facts and USDA food search with no paywall",
   },
   {
     icon: Upload,
-    title: "1-Click CSV Migration",
-    subtitle: "Import from Strong, Hevy, or FitNotes anytime",
+    title: "One-click CSV import",
+    subtitle: "Bring your history from Strong, Hevy, or FitNotes",
   },
   {
     icon: Smartphone,
-    title: "Web-First PWA",
-    subtitle: "Install on iOS or Android straight from your browser",
+    title: "Web app (PWA)",
+    subtitle: "Add to your home screen on iOS or Android from the browser",
   },
 ];
 
@@ -35,17 +35,17 @@ export function PricingHeroSection() {
           <div className="inline-flex items-center gap-2 rounded-full border border-[#1B7A5E]/20 bg-[#1B7A5E]/10 px-4 py-1.5 dark:border-[#22A07B]/25 dark:bg-[#22A07B]/15">
             <SettableLogo className="h-4 w-4" size={16} />
             <span className="text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B]">
-              Early Access · 100% Free to Start
+              Early Access · Free right now
             </span>
           </div>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-[#111518] dark:text-[#F3F5F7] md:text-5xl">
-            Simple pricing. No paywalls on the basics.
+            Simple pricing. The basics stay free.
           </h1>
 
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#5C6670] dark:text-[#8E98A3] md:text-lg">
-            Log every set, scan barcodes, track macros, and import your workout history for free. Optional Settable Pro features
-            launch later via Polar.sh once we roll out hosted AI logging and adaptive targets.
+            Log every set, scan barcodes, track macros, and import your old workout CSVs for free. Optional Settable Pro features
+            launch later through Polar.sh once hosted AI logging and adaptive targets are ready.
           </p>
 
           <div className="grid grid-cols-1 gap-3 pt-2 text-left sm:grid-cols-2 md:grid-cols-4">
