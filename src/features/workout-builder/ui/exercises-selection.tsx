@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Loader2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useI18n } from "locales/client";
 import { arrayMove, SortableContext } from "@dnd-kit/sortable";
 import { restrictToVerticalAxis, restrictToParentElement } from "@dnd-kit/modifiers";
@@ -22,6 +22,7 @@ import { ExerciseListItem, ExerciseListItemOverlay } from "./exercise-list-item"
 import type { ExerciseWithAttributes } from "../types";
 
 import { useDragFeedback } from "@/shared/hooks/use-drag-feedback";
+import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
 
 interface ExercisesSelectionProps {
   isLoading: boolean;
@@ -133,11 +134,8 @@ export const ExercisesSelection = ({
 
   if (isLoading) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center py-12">
-        <div className="text-center">
-          <Loader2 className="mx-auto h-7 w-7 animate-spin text-[#1B7A5E] dark:text-[#22A07B]" />
-          <p className="mt-3 text-sm text-[#5C6670] dark:text-[#8E98A3]">{t("workout_builder.loading.exercises")}</p>
-        </div>
+      <div className="flex flex-1 flex-col py-4">
+        <ExerciseListSkeleton rows={5} />
       </div>
     );
   }
