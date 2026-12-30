@@ -1,5 +1,4 @@
 import { Barlow_Semi_Condensed, Instrument_Sans } from "next/font/google";
-import { GeistMono } from "geist/font/mono";
 import { Providers } from "app/[locale]/providers";
 
 import { Suspense, type ReactNode } from "react";
@@ -240,7 +239,7 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
   return (
     <>
       <html
-        className={cn("h-full", instrumentSans.variable, barlowSemiCondensed.variable, GeistMono.variable)}
+        className={cn("h-full", instrumentSans.variable, barlowSemiCondensed.variable)}
         dir="ltr"
         lang={locale}
         suppressHydrationWarning
@@ -298,10 +297,11 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
           <Providers locale={locale}>
             <ServiceWorkerRegistration />
             <FavoriteExercisesSynchronizer />
-            <WorkoutSessionsSynchronizer />
+            <Suspense fallback={null}>
+              <WorkoutSessionsSynchronizer />
+            </Suspense>
             <ThemeSynchronizer />
-            {/* <AdSenseAutoAds /> */}
-            <AdBlockerForPremium />
+            {env.NEXT_PUBLIC_SHOW_ADS && <AdBlockerForPremium />}
             <Suspense fallback={null}>
               <NextTopLoader delay={140} />
             </Suspense>

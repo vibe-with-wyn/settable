@@ -115,7 +115,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
           <div className="flex items-center gap-4">
             <div className="relative">
               <Image
-                alt="Workout Cool mascotte"
+                alt="Settable"
                 className="rounded-full"
                 height={40}
                 src="/brand/settable-mark.svg"
@@ -128,7 +128,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
           </div>
           <button
             aria-label={t("commons.close")}
-            className="btn btn-circle btn-sm bg-white/20 hover:bg-white/30 text-white border-0 transition-all duration-200 ease-in-out"
+            className="btn btn-circle btn-sm bg-white/20 hover:bg-white/30 text-white border-0 transition-colors duration-200 ease-in-out"
             onClick={onClose}
           >
             <X className="h-4 w-4" />
@@ -151,7 +151,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                   <button
                     aria-controls="favorites-section"
                     aria-expanded={isFavoritesExpanded}
-                    className="w-full p-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/30 dark:to-orange-900/30 hover:from-yellow-100 hover:to-orange-100 dark:hover:from-yellow-800/40 dark:hover:to-orange-800/40 transition-all duration-200 ease-in-out flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                    className="w-full p-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/30 dark:to-orange-900/30 hover:from-yellow-100 hover:to-orange-100 dark:hover:from-yellow-800/40 dark:hover:to-orange-800/40 transition-colors duration-200 ease-in-out flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-yellow-500"
                     onClick={() => (isFavoritesExpanded ? closeFavorites() : openFavorites())}
                   >
                     <div className="flex items-center space-x-3">
@@ -174,7 +174,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                       {favoriteExercises.map((exercise) => (
                         <div
                           aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                          className="p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200 ease-in-out cursor-pointer group"
+                          className="p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200 ease-in-out cursor-pointer group"
                           key={exercise.id}
                           onClick={() => {
                             const { muscle, ...exerciseWithoutMuscle } = exercise;
@@ -195,7 +195,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                               {/* Image de l'exercice avec bordure colorée */}
                               <div className="relative">
                                 {exercise.fullVideoImageUrl && (
-                                  <div className="relative h-16 w-16 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-700 border-2 border-yellow-200 dark:border-yellow-600 group-hover:border-yellow-400 group-hover:shadow-lg transition-all duration-200">
+                                  <div className="relative h-16 w-16 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-700 border-2 border-yellow-200 dark:border-yellow-600 group-hover:border-yellow-400 group-hover:shadow-lg transition-[border-color,box-shadow] duration-200">
                                     <Image
                                       alt={exercise.nameEn || ""}
                                       className="w-full h-full object-cover scale-[1.5]"
@@ -229,7 +229,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                               {/* Bouton d'ajout moderne */}
                               <button
                                 aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                                className="btn btn-sm sm:btn-md bg-green-500 hover:bg-green-600 text-white border-0 transition-all duration-200 ease-in-out group-hover:scale-105 shadow-sm hover:shadow-md"
+                                className="btn btn-sm sm:btn-md bg-green-500 hover:bg-green-600 text-white border-0 transition-[transform,background-color,box-shadow] duration-200 ease-in-out group-hover:scale-105 shadow-sm hover:shadow-md"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   const { muscle, ...exerciseWithoutMuscle } = exercise;
@@ -258,7 +258,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                   <button
                     aria-controls={`muscle-${group.muscle}`}
                     aria-expanded={expandedMuscle === group.muscle}
-                    className="w-full p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 hover:from-blue-100 hover:to-purple-100 dark:hover:from-blue-800/40 dark:hover:to-purple-800/40 transition-all duration-200 ease-in-out flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 hover:from-blue-100 hover:to-purple-100 dark:hover:from-blue-800/40 dark:hover:to-purple-800/40 transition-colors duration-200 ease-in-out flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-blue-500"
                     onClick={() => setExpandedMuscle(expandedMuscle === group.muscle ? null : group.muscle)}
                   >
                     <div className="flex items-center space-x-3">
@@ -283,7 +283,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                       {group.exercises.map((exercise) => (
                         <div
                           aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                          className="p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200 ease-in-out cursor-pointer group"
+                          className="p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200 ease-in-out cursor-pointer group"
                           key={exercise.id}
                           onClick={() => handleAddExercise(exercise, group.muscle)}
                           onKeyDown={(e) => {
@@ -300,7 +300,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                               {/* Image de l'exercice avec bordure colorée */}
                               <div className="relative">
                                 {exercise.fullVideoImageUrl && (
-                                  <div className="relative h-16 w-16 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-700 border-2 border-gray-400 dark:border-gray-600 group-hover:border-green-400 group-hover:shadow-lg transition-all duration-200">
+                                  <div className="relative h-16 w-16 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-700 border-2 border-gray-400 dark:border-gray-600 group-hover:border-green-400 group-hover:shadow-lg transition-[border-color,box-shadow] duration-200">
                                     <Image
                                       alt={exercise.nameEn}
                                       className="w-full h-full object-cover scale-[1.5]"
@@ -338,7 +338,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
                               {/* Bouton d'ajout moderne */}
                               <button
                                 aria-label={`Ajouter ${locale === "en" ? exercise.nameEn || exercise.name : exercise.name}`}
-                                className="btn btn-sm sm:btn-md bg-green-500 hover:bg-green-600 text-white border-0 transition-all duration-200 ease-in-out group-hover:scale-105 shadow-sm hover:shadow-md"
+                                className="btn btn-sm sm:btn-md bg-green-500 hover:bg-green-600 text-white border-0 transition-[transform,background-color,box-shadow] duration-200 ease-in-out group-hover:scale-105 shadow-sm hover:shadow-md"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleAddExercise(exercise, group.muscle);
@@ -362,7 +362,7 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
         <div className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-4">
           <button
             aria-label={t("commons.close")}
-            className="btn btn-md bg-red-500 hover:bg-red-600 w-full text-white border-0 transition-all duration-200 ease-in-out"
+            className="btn btn-md bg-red-500 hover:bg-red-600 w-full text-white border-0 transition-colors duration-200 ease-in-out"
             onClick={onClose}
           >
             <X className="h-4 w-4" />

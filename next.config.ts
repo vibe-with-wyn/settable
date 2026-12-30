@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Disables Turbopack's qfilter disk cache which requires BMI2 CPU instructions
+    // and panics on CPUs without BMI2 during `next dev`.
+    turbopackFileSystemCacheForDev: false,
+    optimizePackageImports: [
+      "lucide-react",
+      "recharts",
+      "framer-motion",
+      "@dnd-kit/core",
+      "@dnd-kit/sortable",
+      "@dnd-kit/modifiers",
+    ],
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

@@ -8,7 +8,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { addSessionToWeek } from "../actions/add-session.action";
 
-import { generateSlugsForAllLanguages } from "@/shared/lib/slug";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -99,21 +98,10 @@ export function AddSessionModal({ open, onOpenChange, weekId, nextSessionNumber 
   const onSubmit = async (data: SessionFormData) => {
     setIsLoading(true);
     try {
-      // Generate slugs from titles
-      const slugs = generateSlugsForAllLanguages({
-        title: data.title,
-        titleEn: data.titleEn,
-        titleEs: data.titleEs,
-        titlePt: data.titlePt,
-        titleRu: data.titleRu,
-        titleZhCn: data.titleZhCn,
-      });
-
       await addSessionToWeek({
         weekId,
         sessionNumber: nextSessionNumber,
         ...data,
-        ...slugs,
       });
 
       reset();

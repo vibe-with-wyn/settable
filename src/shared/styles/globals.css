@@ -5,8 +5,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@plugin "daisyui";
-
 @layer base {
   body {
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
@@ -487,18 +485,6 @@
 
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
-}
-
-.animate-bounce {
-  animation: bounce 1s ease-in-out infinite;
-}
-
-.animate-pulse {
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.animate-spin {
-  animation: spin 2s linear infinite;
 }
 
 /* Delay classes for staggered animations */

@@ -197,6 +197,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography"), require("daisyui")],
+  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography"), require("daisyui")({ logs: false })],
 };
 export default config;

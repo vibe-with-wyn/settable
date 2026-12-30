@@ -6,15 +6,28 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
+const d1ClientCache = new WeakMap<D1Database, PrismaClient>();
+
+function getOrCreateD1Client(d1Binding: D1Database): PrismaClient {
+  let client = d1ClientCache.get(d1Binding);
+  if (!client) {
+    const adapter = new PrismaD1(d1Binding);
+    client = new PrismaClient({ adapter } as never);
+    d1ClientCache.set(d1Binding, client);
+  }
+  return client;
+}
+
 /**
  * Returns a PrismaClient bound to Cloudflare D1 when running inside a
  * Cloudflare Worker (via OpenNext's cloudflare context), or a standard
  * local SQLite PrismaClient during local Node development & Vitest runs.
+ * Clients are cached per D1Database binding via WeakMap to avoid re-instantiating
+ * PrismaClient on every property access.
  */
 export function getPrismaClient(d1Binding?: D1Database): PrismaClient {
   if (d1Binding) {
-    const adapter = new PrismaD1(d1Binding);
-    return new PrismaClient({ adapter } as never);
+    return getOrCreateD1Client(d1Binding);
   }
 
   // Attempt to resolve Cloudflare D1 binding from OpenNext global context
@@ -22,8 +35,7 @@ export function getPrismaClient(d1Binding?: D1Database): PrismaClient {
     const cfSymbol = Symbol.for("__cloudflare-context__");
     const cfContext = (globalThis as Record<symbol, { env?: { DB?: D1Database } } | undefined>)[cfSymbol];
     if (cfContext?.env?.DB) {
-      const adapter = new PrismaD1(cfContext.env.DB);
-      return new PrismaClient({ adapter } as never);
+      return getOrCreateD1Client(cfContext.env.DB);
     }
   } catch {
     // Fallback to local SQLite outside Workers runtime
