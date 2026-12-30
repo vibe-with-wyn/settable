@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { Check, Play, ArrowRight, Trophy as TrophyIcon, Plus, Hourglass } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import confetti from "canvas-confetti";
@@ -10,7 +11,10 @@ import TrophyImg from "@public/images/trophy.png";
 
 import { FavoriteExerciseButton } from "../../workout-builder/ui/favorite-exercise-button";
 import { WorkoutSessionSet } from "./workout-session-set";
-import { ShareWorkoutButton } from "./share-workout-button";
+
+const ShareWorkoutButton = dynamic(() => import("./share-workout-button").then((m) => m.ShareWorkoutButton), {
+  ssr: false,
+});
 
 import { cn } from "@/shared/lib/utils";
 import { useWorkoutFeedback } from "@/shared/hooks/use-workout-feedback";
@@ -119,12 +123,12 @@ export function WorkoutSessionSets({
 
   const renderStepBackground = (idx: number, allSetsCompleted: boolean) => {
     if (allSetsCompleted) {
-      return "bg-green-500 border-green-500 shadow-lg shadow-green-500/30 transition-all duration-500";
+      return "bg-green-500 border-green-500 shadow-lg shadow-green-500/30 transition-colors duration-500";
     }
     if (idx === currentExerciseIndex) {
-      return "bg-gray-300 border-gray-400 dark:bg-slate-500 dark:border-slate-500 transition-all duration-300";
+      return "bg-gray-300 border-gray-400 dark:bg-slate-500 dark:border-slate-500 transition-colors duration-300";
     }
-    return "bg-slate-200 border-slate-200 transition-all duration-300";
+    return "bg-slate-200 border-slate-200 transition-colors duration-300";
   };
 
   const handleAddSet = () => {
@@ -255,7 +259,7 @@ export function WorkoutSessionSets({
                   <div className="flex flex-col md:flex-row gap-3 w-full mt-2 px-2">
                     <Button
                       aria-label="Ajouter une série"
-                      className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl border border-green-600 transition-all duration-200 active:scale-95 focus:ring-2 focus:ring-green-400"
+                      className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl border border-green-600 transition-[transform,background-color] duration-200 active:scale-95 focus:ring-2 focus:ring-green-400"
                       onClick={handleAddSet}
                     >
                       <Plus className="h-5 w-5" />
@@ -263,7 +267,7 @@ export function WorkoutSessionSets({
                     </Button>
                     <Button
                       aria-label="Exercice suivant"
-                      className="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-xl border border-blue-600 transition-all duration-200 active:scale-95 focus:ring-2 focus:ring-blue-400"
+                      className="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-xl border border-blue-600 transition-[transform,background-color] duration-200 active:scale-95 focus:ring-2 focus:ring-blue-400"
                       onClick={handleNextExercise}
                     >
                       <ArrowRight className="h-5 w-5" />
@@ -280,7 +284,7 @@ export function WorkoutSessionSets({
         <div className="flex justify-center mt-8 mb-24">
           <Button
             aria-label={t("workout_builder.session.finish_session")}
-            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-3 text-lg rounded-2xl border border-green-700 transition-all duration-200 active:scale-95 focus:ring-2 focus:ring-green-400"
+            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-3 text-lg rounded-2xl border border-green-700 transition-[transform,background-color] duration-200 active:scale-95 focus:ring-2 focus:ring-green-400"
             onClick={handleFinishSession}
           >
             <TrophyIcon className="h-6 w-6" />

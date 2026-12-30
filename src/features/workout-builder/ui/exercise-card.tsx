@@ -41,7 +41,7 @@ export function ExerciseCard({ exercise, muscle, onShuffle, onPick, onDelete }: 
 
   return (
     <TooltipProvider>
-      <Card className="group relative overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all duration-200 hover:border-blue-200 dark:hover:border-blue-800">
+      <Card className="group relative overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-[border-color,box-shadow] duration-200 hover:border-blue-200 dark:hover:border-blue-800">
         <CardHeader className="relative p-0">
           {/* Image/Vidéo thumbnail */}
           <div className="relative h-48 bg-gradient-to-br from-slate-200 to-slate-200 dark:from-slate-700 dark:to-slate-800">

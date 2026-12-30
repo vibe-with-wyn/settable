@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { ExerciseAttributeValueEnum, UserRole } from "@prisma/client";
 
 import { prisma } from "@/shared/lib/prisma";
+import { generateSlugsForAllLanguages } from "@/shared/lib/slug";
 import { auth } from "@/features/auth/lib/better-auth";
 
 interface UpdateSessionData {
@@ -15,12 +16,12 @@ interface UpdateSessionData {
   titlePt: string;
   titleRu: string;
   titleZhCn: string;
-  slug: string;
-  slugEn: string;
-  slugEs: string;
-  slugPt: string;
-  slugRu: string;
-  slugZhCn: string;
+  slug?: string;
+  slugEn?: string;
+  slugEs?: string;
+  slugPt?: string;
+  slugRu?: string;
+  slugZhCn?: string;
   description: string;
   descriptionEn: string;
   descriptionEs: string;
@@ -75,14 +76,23 @@ export async function updateSession(data: UpdateSessionData) {
     }
   }
 
+  const generatedSlugs = generateSlugsForAllLanguages({
+    title: data.title,
+    titleEn: data.titleEn,
+    titleEs: data.titleEs,
+    titlePt: data.titlePt,
+    titleRu: data.titleRu,
+    titleZhCn: data.titleZhCn,
+  });
+
   // Ensure all slugs are unique
   const uniqueSlugs = {
-    slug: await ensureUniqueSessionSlug(data.slug, "slug"),
-    slugEn: await ensureUniqueSessionSlug(data.slugEn, "slugEn"),
-    slugEs: await ensureUniqueSessionSlug(data.slugEs, "slugEs"),
-    slugPt: await ensureUniqueSessionSlug(data.slugPt, "slugPt"),
-    slugRu: await ensureUniqueSessionSlug(data.slugRu, "slugRu"),
-    slugZhCn: await ensureUniqueSessionSlug(data.slugZhCn, "slugZhCn"),
+    slug: await ensureUniqueSessionSlug(data.slug ?? generatedSlugs.slug, "slug"),
+    slugEn: await ensureUniqueSessionSlug(data.slugEn ?? generatedSlugs.slugEn, "slugEn"),
+    slugEs: await ensureUniqueSessionSlug(data.slugEs ?? generatedSlugs.slugEs, "slugEs"),
+    slugPt: await ensureUniqueSessionSlug(data.slugPt ?? generatedSlugs.slugPt, "slugPt"),
+    slugRu: await ensureUniqueSessionSlug(data.slugRu ?? generatedSlugs.slugRu, "slugRu"),
+    slugZhCn: await ensureUniqueSessionSlug(data.slugZhCn ?? generatedSlugs.slugZhCn, "slugZhCn"),
   };
 
   const updatedSession = await prisma.programSession.update({

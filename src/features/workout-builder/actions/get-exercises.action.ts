@@ -18,188 +18,198 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
+// Cache static ExerciseAttributeName IDs across requests (enum lookup rows never mutate)
+let cachedAttributeNameIds: {
+  primaryMuscleId: string;
+  secondaryMuscleId: string;
+  equipmentId: string;
+} | null = null;
+
+async function getAttributeNameIds() {
+  if (cachedAttributeNameIds) return cachedAttributeNameIds;
+
+  const rows = await prisma.exerciseAttributeName.findMany({
+    where: {
+      name: {
+        in: [
+          ExerciseAttributeNameEnum.PRIMARY_MUSCLE,
+          ExerciseAttributeNameEnum.SECONDARY_MUSCLE,
+          ExerciseAttributeNameEnum.EQUIPMENT,
+        ],
+      },
+    },
+    select: { id: true, name: true },
+  });
+
+  const byName = new Map(rows.map((r) => [r.name, r.id]));
+  const primaryMuscleId = byName.get(ExerciseAttributeNameEnum.PRIMARY_MUSCLE);
+  const secondaryMuscleId = byName.get(ExerciseAttributeNameEnum.SECONDARY_MUSCLE);
+  const equipmentId = byName.get(ExerciseAttributeNameEnum.EQUIPMENT);
+
+  if (!primaryMuscleId || !secondaryMuscleId || !equipmentId) {
+    throw new Error("Missing attributes in database");
+  }
+
+  cachedAttributeNameIds = { primaryMuscleId, secondaryMuscleId, equipmentId };
+  return cachedAttributeNameIds;
+}
+
 export const getExercisesAction = actionClient.schema(getExercisesSchema).action(async ({ parsedInput }) => {
   const { equipment, muscles, limit } = parsedInput;
 
   try {
-    // First, get the attribute name IDs once
-    const [primaryMuscleAttributeName, secondaryMuscleAttributeName, equipmentAttributeName] = await Promise.all([
-      prisma.exerciseAttributeName.findUnique({
-        where: { name: ExerciseAttributeNameEnum.PRIMARY_MUSCLE },
-      }),
-      prisma.exerciseAttributeName.findUnique({
-        where: { name: ExerciseAttributeNameEnum.SECONDARY_MUSCLE },
-      }),
-      prisma.exerciseAttributeName.findUnique({
-        where: { name: ExerciseAttributeNameEnum.EQUIPMENT },
-      }),
-    ]);
+    const { primaryMuscleId, secondaryMuscleId, equipmentId } = await getAttributeNameIds();
 
-    if (!primaryMuscleAttributeName || !secondaryMuscleAttributeName || !equipmentAttributeName) {
-      throw new Error("Missing attributes in database");
+    const MINIMUM_THRESHOLD = 20;
+    const TARGET_POOL_SIZE = Math.max(limit * 4, 30);
+
+    // Batched query #1: fetch primary exercises for ALL selected muscles in one round-trip
+    const primaryPool = await prisma.exercise.findMany({
+      where: {
+        AND: [
+          {
+            attributes: {
+              some: {
+                attributeNameId: primaryMuscleId,
+                attributeValue: { value: { in: muscles } },
+              },
+            },
+          },
+          {
+            attributes: {
+              some: {
+                attributeNameId: equipmentId,
+                attributeValue: { value: { in: equipment } },
+              },
+            },
+          },
+          {
+            NOT: {
+              attributes: {
+                some: { attributeValue: { value: "STRETCHING" } },
+              },
+            },
+          },
+        ],
+      },
+      include: {
+        attributes: {
+          include: {
+            attributeName: true,
+            attributeValue: true,
+          },
+        },
+      },
+      take: TARGET_POOL_SIZE * Math.max(1, muscles.length),
+    });
+
+    // Group primary exercises by muscle
+    const primaryByMuscle = new Map<string, typeof primaryPool>();
+    for (const m of muscles) primaryByMuscle.set(m, []);
+    for (const ex of primaryPool) {
+      for (const attr of ex.attributes) {
+        if (attr.attributeNameId === primaryMuscleId) {
+          const bucket = primaryByMuscle.get(attr.attributeValue.value);
+          if (bucket && bucket.length < TARGET_POOL_SIZE) {
+            bucket.push(ex);
+          }
+        }
+      }
     }
 
-    // Get exercises for each selected muscle using Hybrid Algorithm
-    const exercisesByMuscle = await Promise.all(
-      muscles.map(async (muscle) => {
-        const MINIMUM_THRESHOLD = 20;
-        const TARGET_POOL_SIZE = Math.max(limit * 4, 30); // Larger pool for better randomization
+    // Batched query #2 (only if any muscle fell below MINIMUM_THRESHOLD)
+    const musclesNeedingSecondary = muscles.filter((m) => (primaryByMuscle.get(m)?.length ?? 0) < MINIMUM_THRESHOLD);
+    const secondaryByMuscle = new Map<string, typeof primaryPool>();
+    for (const m of musclesNeedingSecondary) secondaryByMuscle.set(m, []);
 
-        // Step 1: Get exercises where muscle is PRIMARY
-        const primaryExercises = await prisma.exercise.findMany({
-          where: {
-            AND: [
-              {
-                attributes: {
-                  some: {
-                    attributeNameId: primaryMuscleAttributeName.id,
-                    attributeValue: {
-                      value: muscle,
-                    },
-                  },
-                },
-              },
-              {
-                attributes: {
-                  some: {
-                    attributeNameId: equipmentAttributeName.id,
-                    attributeValue: {
-                      value: {
-                        in: equipment,
-                      },
-                    },
-                  },
-                },
-              },
-              // Exclude stretching exercises
-              {
-                NOT: {
-                  attributes: {
-                    some: {
-                      attributeValue: {
-                        value: "STRETCHING",
-                      },
-                    },
-                  },
-                },
-              },
-            ],
-          },
-          include: {
-            attributes: {
-              include: {
-                attributeName: true,
-                attributeValue: true,
-              },
-            },
-          },
-          take: TARGET_POOL_SIZE,
-        });
-
-        let allExercises = [...primaryExercises];
-
-        // Step 2: If we don't have enough exercises, add SECONDARY muscle exercises
-        if (allExercises.length < MINIMUM_THRESHOLD) {
-          const secondaryExercises = await prisma.exercise.findMany({
-            where: {
-              AND: [
-                {
-                  attributes: {
-                    some: {
-                      attributeNameId: secondaryMuscleAttributeName.id,
-                      attributeValue: {
-                        value: muscle,
-                      },
-                    },
-                  },
-                },
-                {
-                  attributes: {
-                    some: {
-                      attributeNameId: equipmentAttributeName.id,
-                      attributeValue: {
-                        value: {
-                          in: equipment,
-                        },
-                      },
-                    },
-                  },
-                },
-                // Exclude exercises already found as primary
-                {
-                  id: {
-                    notIn: primaryExercises.map((ex) => ex.id),
-                  },
-                },
-                // Exclude stretching exercises
-                {
-                  NOT: {
-                    attributes: {
-                      some: {
-                        attributeValue: {
-                          value: "STRETCHING",
-                        },
-                      },
-                    },
-                  },
-                },
-              ],
-            },
-            include: {
+    if (musclesNeedingSecondary.length > 0) {
+      const secondaryPool = await prisma.exercise.findMany({
+        where: {
+          AND: [
+            {
               attributes: {
-                include: {
-                  attributeName: true,
-                  attributeValue: true,
+                some: {
+                  attributeNameId: secondaryMuscleId,
+                  attributeValue: { value: { in: musclesNeedingSecondary } },
                 },
               },
             },
-            take: TARGET_POOL_SIZE - primaryExercises.length,
-          });
+            {
+              attributes: {
+                some: {
+                  attributeNameId: equipmentId,
+                  attributeValue: { value: { in: equipment } },
+                },
+              },
+            },
+            {
+              NOT: {
+                attributes: {
+                  some: { attributeValue: { value: "STRETCHING" } },
+                },
+              },
+            },
+          ],
+        },
+        include: {
+          attributes: {
+            include: {
+              attributeName: true,
+              attributeValue: true,
+            },
+          },
+        },
+        take: TARGET_POOL_SIZE * musclesNeedingSecondary.length,
+      });
 
-          allExercises = [...allExercises, ...secondaryExercises];
+      for (const ex of secondaryPool) {
+        for (const attr of ex.attributes) {
+          if (attr.attributeNameId === secondaryMuscleId) {
+            const bucket = secondaryByMuscle.get(attr.attributeValue.value);
+            const primaries = primaryByMuscle.get(attr.attributeValue.value) ?? [];
+            if (bucket && bucket.length < TARGET_POOL_SIZE && !primaries.some((p) => p.id === ex.id)) {
+              bucket.push(ex);
+            }
+          }
+        }
+      }
+    }
+
+    // Step 3 & 4: Weighted randomization per muscle (favor 70% primary muscle exercises)
+    const exercisesByMuscle = muscles.map((muscle) => {
+      const primaryExercises = primaryByMuscle.get(muscle) ?? [];
+      const secondaryExercises = secondaryByMuscle.get(muscle) ?? [];
+
+      const shuffledPrimary = shuffleArray(primaryExercises);
+      const shuffledSecondary = shuffleArray(secondaryExercises);
+
+      const selectedExercises = [];
+      const primaryRatio = 0.7;
+      const targetPrimary = Math.ceil(limit * primaryRatio);
+      const targetSecondary = limit - targetPrimary;
+
+      selectedExercises.push(...shuffledPrimary.slice(0, Math.min(targetPrimary, shuffledPrimary.length)));
+
+      const remainingSlots = limit - selectedExercises.length;
+      if (remainingSlots > 0) {
+        if (shuffledSecondary.length > 0) {
+          selectedExercises.push(...shuffledSecondary.slice(0, Math.min(targetSecondary, shuffledSecondary.length)));
         }
 
-        // Step 3: Weighted randomization (favor primary muscle exercises)
-        const shuffledPrimary = shuffleArray(primaryExercises);
-        const shuffledSecondary = shuffleArray(allExercises.filter((ex) => !primaryExercises.some((primary) => primary.id === ex.id)));
-
-        // Step 4: Create final selection with weighted distribution
-        const selectedExercises = [];
-        const primaryRatio = 0.7; // 70% primary muscles when possible
-        const targetPrimary = Math.ceil(limit * primaryRatio);
-        const targetSecondary = limit - targetPrimary;
-
-        // Add primary muscle exercises first
-        selectedExercises.push(...shuffledPrimary.slice(0, Math.min(targetPrimary, shuffledPrimary.length)));
-
-        // Fill remaining slots with secondary or more primary exercises
-        const remainingSlots = limit - selectedExercises.length;
-        if (remainingSlots > 0) {
-          if (shuffledSecondary.length > 0) {
-            selectedExercises.push(...shuffledSecondary.slice(0, Math.min(targetSecondary, shuffledSecondary.length)));
-          }
-
-          // If still need more exercises, add more primary ones
-          const stillNeedMore = limit - selectedExercises.length;
-          if (stillNeedMore > 0 && shuffledPrimary.length > targetPrimary) {
-            selectedExercises.push(...shuffledPrimary.slice(targetPrimary, targetPrimary + stillNeedMore));
-          }
+        const stillNeedMore = limit - selectedExercises.length;
+        if (stillNeedMore > 0 && shuffledPrimary.length > targetPrimary) {
+          selectedExercises.push(...shuffledPrimary.slice(targetPrimary, targetPrimary + stillNeedMore));
         }
+      }
 
-        // Final shuffle to avoid predictable patterns
-        const finalExercises = shuffleArray(selectedExercises).slice(0, limit);
-
-        return {
-          muscle,
-          exercises: finalExercises,
-        };
-      }),
-    );
+      return {
+        muscle,
+        exercises: shuffleArray(selectedExercises).slice(0, limit),
+      };
+    });
 
     // Filter muscles that have no exercises
-    const filteredResults = exercisesByMuscle.filter((group) => group.exercises.length > 0);
-
-    return filteredResults;
+    return exercisesByMuscle.filter((group) => group.exercises.length > 0);
   } catch (error) {
     console.error("Error fetching exercises:", error);
     throw new Error("Error fetching exercises");

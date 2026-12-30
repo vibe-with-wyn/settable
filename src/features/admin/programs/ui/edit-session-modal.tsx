@@ -9,7 +9,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { SessionWithExercises } from "../types/program.types";
 import { updateSession } from "../actions/update-session.action";
 
-import { generateSlugsForAllLanguages } from "@/shared/lib/slug";
 import { asJsonArray } from "@/shared/lib/json-array";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
@@ -101,20 +100,9 @@ export function EditSessionModal({ open, onOpenChange, session }: EditSessionMod
   const onSubmit = async (data: SessionFormData) => {
     setIsLoading(true);
     try {
-      // Generate slugs from titles
-      const slugs = generateSlugsForAllLanguages({
-        title: data.title,
-        titleEn: data.titleEn,
-        titleEs: data.titleEs,
-        titlePt: data.titlePt,
-        titleRu: data.titleRu,
-        titleZhCn: data.titleZhCn,
-      });
-
       await updateSession({
         sessionId: session.id,
         ...data,
-        ...slugs,
       });
 
       onOpenChange(false);

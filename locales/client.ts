@@ -8,30 +8,12 @@ import type { TypedLocales } from "./types";
 export const languages = ["en", "fr", "es", "zh-CN", "ru", "pt"];
 
 const clientLocales = {
-    en: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      return import("./en");
-    },
-    fr: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      return import("./fr");
-    },
-    es: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      return import("./es");
-    },
-    "zh-CN": async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      return import("./zh-CN");
-    },
-    ru: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      return import("./ru");
-    },
-    pt: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      return import("./pt");
-    },
+  en: () => import("./en"),
+  fr: () => import("./fr"),
+  es: () => import("./es"),
+  "zh-CN": () => import("./zh-CN"),
+  ru: () => import("./ru"),
+  pt: () => import("./pt"),
 };
 
 // TypedLocales hands next-international a pre-flattened locale type: see locales/types.ts.

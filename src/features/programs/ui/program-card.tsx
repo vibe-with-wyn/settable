@@ -87,7 +87,7 @@ export async function ProgramCard({ program, size = "medium", locale }: ProgramC
       <Link
         aria-label={`${title} - ${t(`levels.${program.level}` as keyof typeof t)} program`}
         className={`
-          block rounded-2xl overflow-hidden transition-all duration-300 ease-out
+          block rounded-2xl overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-out
           bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900
           border-2 ${levelConfig.borderColor} hover:border-opacity-60
           shadow-sm hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-slate-900/50

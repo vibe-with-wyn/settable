@@ -54,7 +54,7 @@ export function WorkoutBuilderFooter({
             <RewardedAdGate onRewardGranted={onStartWorkout}>
               <button
                 className={cn(
-                  "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-all active:scale-[0.98]",
+                  "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,background-color,color] active:scale-[0.98]",
                   canContinue
                     ? "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
                     : "cursor-not-allowed bg-[#1B7A5E]/35 text-white/70 dark:bg-[#22A07B]/25 dark:text-[#F3F5F7]/40",
@@ -69,7 +69,7 @@ export function WorkoutBuilderFooter({
           ) : (
             <button
               className={cn(
-                "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-all active:scale-[0.98]",
+                "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,background-color,color] active:scale-[0.98]",
                 canContinue
                   ? "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
                   : "cursor-not-allowed bg-[#1B7A5E]/30 text-white/75 dark:bg-[#22A07B]/20 dark:text-[#F3F5F7]/40",

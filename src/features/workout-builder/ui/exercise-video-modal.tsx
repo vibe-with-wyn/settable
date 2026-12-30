@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { BarChart3, Play } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import { ExerciseAttributeNameEnum, ExerciseAttributeValueEnum } from "@prisma/client";
@@ -8,11 +9,23 @@ import type { ExerciseWithAttributes } from "@/entities/exercise/types/exercise.
 import { getYouTubeEmbedUrl } from "@/shared/lib/youtube";
 import { getAttributeValueLabel } from "@/shared/lib/attribute-value-translation";
 import { StatisticsTimeframe } from "@/shared/constants/statistics";
-import { ExerciseCharts } from "@/features/statistics/components/ExerciseStatisticsTab";
-import { TimeframeSelector } from "@/features/statistics/components";
+import { TimeframeSelector } from "@/features/statistics/components/TimeframeSelector";
 import { getExerciseAttributesValueOf } from "@/entities/exercise/shared/muscles";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
+const ExerciseCharts = dynamic(
+  () => import("@/features/statistics/components/ExerciseStatisticsTab").then((m) => m.ExerciseCharts),
+  {
+    ssr: false,
+    loading: () => (
+      <div aria-busy="true" className="space-y-4">
+        <Skeleton className="h-[260px] w-full" rounded="rounded-2xl" />
+      </div>
+    ),
+  },
+);
 
 interface ExerciseVideoModalProps {
   open: boolean;
@@ -141,9 +154,9 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
                 <TimeframeSelector className="shrink-0" onSelect={setSelectedTimeframe} selected={selectedTimeframe} />
               </div>
 
-              {/* Charts in card */}
+              {/* Charts in card — lazy-mounted only when statistics tab is active */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-700/50 bg-white dark:bg-slate-800/30 p-3 md:p-4">
-                <ExerciseCharts exerciseId={exercise.id} timeframe={selectedTimeframe} />
+                {activeTab === "statistics" && <ExerciseCharts exerciseId={exercise.id} timeframe={selectedTimeframe} />}
               </div>
             </div>
           </TabsContent>

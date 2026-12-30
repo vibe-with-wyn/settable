@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useQueryState } from "nuqs";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useI18n } from "locales/client";
 import Trophy from "@public/images/trophy.png";
 import { ExerciseAttributeValueEnum } from "@prisma/client";
@@ -12,23 +13,65 @@ import { StepperStepProps } from "../types";
 import { useWorkoutStepper } from "../hooks/use-workout-stepper";
 import { useWorkoutSession } from "../../workout-session/model/use-workout-session";
 import { StepperHeader } from "./stepper-header";
-import { MuscleSelection } from "./muscle-selection";
-import { ExercisesSelection } from "./exercises-selection";
 import { EquipmentSelection } from "./equipment-selection";
-import { AddExerciseModal } from "./add-exercise-modal";
 
 import type { ExerciseWithAttributes, WorkoutBuilderStep } from "../types";
 
 import useBoolean from "@/shared/hooks/useBoolean";
-import { WorkoutSessionSets } from "@/features/workout-session/ui/workout-session-sets";
-import { WorkoutSessionHeader } from "@/features/workout-session/ui/workout-session-header";
-import { ShareWorkoutButton } from "@/features/workout-session/ui/share-workout-button";
-import { DonationModal } from "@/features/workout-session/ui/donation-modal";
 import { useDonationModal } from "@/features/workout-session/hooks/use-donation-modal";
 import { WorkoutBuilderFooter } from "@/features/workout-builder/ui/workout-stepper-footer";
 import { env } from "@/env";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
 import { Button } from "@/components/ui/button";
 import { HorizontalTopBanner, HorizontalBottomBanner } from "@/components/ads";
+
+const MuscleSelection = dynamic(() => import("./muscle-selection").then((m) => m.MuscleSelection), {
+  loading: () => (
+    <div aria-busy="true" className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 py-6">
+      <Skeleton className="h-5 w-64" rounded="rounded-lg" />
+      <Skeleton className="h-[360px] w-full max-w-xl" rounded="rounded-[24px]" />
+    </div>
+  ),
+});
+
+const ExercisesSelection = dynamic(() => import("./exercises-selection").then((m) => m.ExercisesSelection), {
+  loading: () => (
+    <div className="flex flex-1 flex-col py-4">
+      <ExerciseListSkeleton rows={5} />
+    </div>
+  ),
+});
+
+const AddExerciseModal = dynamic(() => import("./add-exercise-modal").then((m) => m.AddExerciseModal), {
+  ssr: false,
+});
+
+const WorkoutSessionSets = dynamic(
+  () => import("@/features/workout-session/ui/workout-session-sets").then((m) => m.WorkoutSessionSets),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="py-6">
+        <ExerciseListSkeleton rows={4} />
+      </div>
+    ),
+  },
+);
+
+const WorkoutSessionHeader = dynamic(
+  () => import("@/features/workout-session/ui/workout-session-header").then((m) => m.WorkoutSessionHeader),
+  { ssr: false },
+);
+
+const ShareWorkoutButton = dynamic(
+  () => import("@/features/workout-session/ui/share-workout-button").then((m) => m.ShareWorkoutButton),
+  { ssr: false },
+);
+
+const DonationModal = dynamic(() => import("@/features/workout-session/ui/donation-modal").then((m) => m.DonationModal), {
+  ssr: false,
+});
 
 export function WorkoutStepper() {
   const { loadSessionFromLocal } = useWorkoutSession();
@@ -375,7 +418,9 @@ export function WorkoutStepper() {
         totalSteps={STEPPER_STEPS.length}
       />
 
-      <AddExerciseModal isOpen={addExerciseModal.value} onClose={addExerciseModal.setFalse} selectedEquipment={selectedEquipment} />
+      {addExerciseModal.value && (
+        <AddExerciseModal isOpen={addExerciseModal.value} onClose={addExerciseModal.setFalse} selectedEquipment={selectedEquipment} />
+      )}
     </div>
   );
 }

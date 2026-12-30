@@ -1,11 +1,10 @@
 "use client";
 
+import { useState, type PropsWithChildren } from "react";
+import dynamic from "next/dynamic";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { I18nProviderClient } from "locales/client";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-import type { PropsWithChildren } from "react";
 
 import { AnalyticsProvider } from "@/shared/lib/analytics/client";
 import { DialogRenderer } from "@/features/dialogs-provider/DialogProvider";
@@ -14,8 +13,23 @@ import { ToastSonner } from "@/components/ui/ToastSonner";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 
+const ReactQueryDevtools =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("@tanstack/react-query-devtools").then((m) => m.ReactQueryDevtools), { ssr: false })
+    : () => null;
 
-const queryClient = new QueryClient();
+function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 60 * 1000,
+        gcTime: 5 * 60 * 1000,
+        refetchOnWindowFocus: false,
+        retry: 1,
+      },
+    },
+  });
+}
 
 function LocaleDetector() {
   useAutoLocale();
@@ -23,6 +37,8 @@ function LocaleDetector() {
 }
 
 export const Providers = ({ children, locale }: PropsWithChildren<{ locale: string }>) => {
+  const [queryClient] = useState(makeQueryClient);
+
   return (
     <>
       <AnalyticsProvider />

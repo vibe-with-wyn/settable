@@ -92,34 +92,34 @@ export async function GET(request: NextRequest) {
       whereClause.AND = conditions;
     }
 
-    // Get total count for pagination
-    const totalCount = await prisma.exercise.count({ where: whereClause });
-
-    // Fetch exercises with pagination
-    const exercises = await prisma.exercise.findMany({
-      where: whereClause,
-      select: {
-        id: true,
-        name: true,
-        nameEn: true,
-        fullVideoUrl: true,
-        fullVideoImageUrl: true,
-        attributes: {
-          select: {
-            id: true,
-            attributeName: {
-              select: { name: true },
-            },
-            attributeValue: {
-              select: { value: true },
+    // Run count and paginated query concurrently to cut DB round-trip latency in half
+    const [totalCount, exercises] = await Promise.all([
+      prisma.exercise.count({ where: whereClause }),
+      prisma.exercise.findMany({
+        where: whereClause,
+        select: {
+          id: true,
+          name: true,
+          nameEn: true,
+          fullVideoUrl: true,
+          fullVideoImageUrl: true,
+          attributes: {
+            select: {
+              id: true,
+              attributeName: {
+                select: { name: true },
+              },
+              attributeValue: {
+                select: { value: true },
+              },
             },
           },
         },
-      },
-      orderBy: { name: "asc" },
-      skip,
-      take: limit,
-    });
+        orderBy: { name: "asc" },
+        skip,
+        take: limit,
+      }),
+    ]);
 
     // Calculate pagination metadata
     const totalPages = Math.ceil(totalCount / limit);

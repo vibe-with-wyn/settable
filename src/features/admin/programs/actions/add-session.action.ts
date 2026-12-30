@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { ExerciseAttributeValueEnum, UserRole } from "@prisma/client";
 
 import { prisma } from "@/shared/lib/prisma";
+import { generateSlugsForAllLanguages } from "@/shared/lib/slug";
 import { auth } from "@/features/auth/lib/better-auth";
 
 interface AddSessionData {
@@ -16,12 +17,12 @@ interface AddSessionData {
   titlePt: string;
   titleRu: string;
   titleZhCn: string;
-  slug: string;
-  slugEn: string;
-  slugEs: string;
-  slugPt: string;
-  slugRu: string;
-  slugZhCn: string;
+  slug?: string;
+  slugEn?: string;
+  slugEs?: string;
+  slugPt?: string;
+  slugRu?: string;
+  slugZhCn?: string;
   description: string;
   descriptionEn: string;
   descriptionEs: string;
@@ -57,6 +58,15 @@ export async function addSessionToWeek(data: AddSessionData) {
     throw new Error(`La séance ${data.sessionNumber} existe déjà dans cette semaine`);
   }
 
+  const generatedSlugs = generateSlugsForAllLanguages({
+    title: data.title,
+    titleEn: data.titleEn,
+    titleEs: data.titleEs,
+    titlePt: data.titlePt,
+    titleRu: data.titleRu,
+    titleZhCn: data.titleZhCn,
+  });
+
   const programSession = await prisma.programSession.create({
     data: {
       weekId: data.weekId,
@@ -67,12 +77,12 @@ export async function addSessionToWeek(data: AddSessionData) {
       titlePt: data.titlePt,
       titleRu: data.titleRu,
       titleZhCn: data.titleZhCn,
-      slug: data.slug,
-      slugEn: data.slugEn,
-      slugEs: data.slugEs,
-      slugPt: data.slugPt,
-      slugRu: data.slugRu,
-      slugZhCn: data.slugZhCn,
+      slug: data.slug ?? generatedSlugs.slug,
+      slugEn: data.slugEn ?? generatedSlugs.slugEn,
+      slugEs: data.slugEs ?? generatedSlugs.slugEs,
+      slugPt: data.slugPt ?? generatedSlugs.slugPt,
+      slugRu: data.slugRu ?? generatedSlugs.slugRu,
+      slugZhCn: data.slugZhCn ?? generatedSlugs.slugZhCn,
       description: data.description,
       descriptionEn: data.descriptionEn,
       descriptionEs: data.descriptionEs,

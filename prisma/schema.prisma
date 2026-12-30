@@ -81,6 +81,7 @@ model Session {
 
   impersonatedBy String?
 
+  @@index([userId])
   @@map("session")
 }
 
@@ -100,6 +101,7 @@ model Account {
   createdAt             DateTime
   updatedAt             DateTime
 
+  @@index([userId])
   @@map("account")
 }
 
@@ -194,6 +196,8 @@ model ExerciseAttribute {
   attributeValue ExerciseAttributeValue @relation(fields: [attributeValueId], references: [id])
 
   @@unique([exerciseId, attributeNameId, attributeValueId])
+  @@index([attributeNameId, attributeValueId])
+  @@index([attributeValueId])
   @@map("exercise_attributes")
 }
 
@@ -313,6 +317,7 @@ model WorkoutSession {
   // Program progress tracking
   userSessionProgress UserSessionProgress?
 
+  @@index([userId, startedAt])
   @@map("workout_sessions")
 }
 
@@ -325,6 +330,8 @@ model WorkoutSessionExercise {
   exercise         Exercise       @relation(fields: [exerciseId], references: [id])
   sets             WorkoutSet[]
 
+  @@index([workoutSessionId])
+  @@index([exerciseId])
   @@map("workout_session_exercises")
 }
 
@@ -340,6 +347,7 @@ model WorkoutSet {
   completed                Boolean                @default(false)
   workoutSessionExercise   WorkoutSessionExercise @relation(fields: [workoutSessionExerciseId], references: [id], onDelete: Cascade)
 
+  @@index([workoutSessionExerciseId])
   @@map("workout_sets")
 }
 
@@ -575,6 +583,7 @@ model Program {
   enrollments UserProgramEnrollment[]
   coaches     ProgramCoach[]
 
+  @@index([visibility, isActive])
   @@map("programs")
 }
 
