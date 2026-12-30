@@ -1,16 +1,15 @@
 "use client";
-import Image from "next/image";
+
 import { Check } from "lucide-react";
-import { useI18n, useCurrentLocale } from "locales/client";
+import { useI18n } from "locales/client";
 import { ExerciseAttributeValueEnum } from "@prisma/client";
 
 import { EQUIPMENT_CONFIG } from "../model/equipment-config";
+import { EquipmentIcon } from "./equipment-icon";
 
 import { getEquipmentTranslation } from "@/shared/lib/workout-session/equipments";
 import { cn } from "@/shared/lib/utils";
 import { useWorkoutFeedback } from "@/shared/hooks/use-workout-feedback";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 interface EquipmentSelectionProps {
   onClearEquipment: VoidFunction;
@@ -27,135 +26,88 @@ interface EquipmentCardProps {
 function EquipmentCard({ equipment, isSelected, onToggle }: EquipmentCardProps) {
   const t = useI18n();
   const { onTap } = useWorkoutFeedback();
-
   const translation = getEquipmentTranslation(equipment.value, t);
 
   return (
-    <Card
+    <button
+      aria-pressed={isSelected}
       className={cn(
-        // Base styles - Chess.com inspiration
-        "group relative overflow-hidden cursor-pointer",
-        "bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-800 dark:to-slate-900",
-        "border-2 border-slate-200 dark:border-slate-700",
-        "rounded-xl shadow-sm hover:shadow-xl",
-        // Transitions smooth
-        "transition-all duration-200 ease-out",
-        "hover:scale-[1.02] hover:-translate-y-1",
-        "active:scale-[0.97] active:translate-y-0 active:duration-75",
-        // Selected state
-        isSelected && [
-          "border-emerald-400 dark:border-emerald-500",
-          "bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-800/20",
-          "shadow-emerald-200/50 dark:shadow-emerald-900/50 shadow-lg",
-        ],
-        // Hover effects
-        !isSelected && "hover:border-slate-300 dark:hover:border-slate-600",
+        "equipment-card group relative flex min-h-[124px] w-full flex-col items-center justify-center gap-3 rounded-[22px] p-4 text-center transition-all duration-150 ease-out active:scale-[0.98] sm:min-h-[144px] sm:p-5",
+        isSelected
+          ? "bg-[#1B7A5E] text-white shadow-lg shadow-[#1B7A5E]/20 dark:bg-[#22A07B] dark:text-[#06140f] dark:shadow-[#22A07B]/20"
+          : "border border-black/[0.06] bg-white text-[#111518] shadow-[0_1px_2px_rgba(16,24,40,0.04)] hover:border-[#1B7A5E]/35 hover:bg-white dark:border-white/[0.07] dark:bg-[#15181C] dark:text-[#F3F5F7] dark:shadow-none dark:hover:border-[#22A07B]/40 dark:hover:bg-[#1A1F24]",
       )}
       onClick={() => {
         onTap();
         onToggle();
       }}
+      type="button"
     >
-      <CardContent className="p-2 sm:p-4 h-auto flex flex-col justify-center items-center relative">
-        <div
-          className={cn(
-            "absolute top-3 left-3 w-2 h-2 rounded-full transition-colors duration-200",
-            isSelected ? "bg-emerald-400" : "bg-slate-300 dark:bg-slate-600",
-          )}
-        />
-
-        {isSelected && (
-          <div className="absolute top-2 right-2">
-            <div className="absolute inset-0 bg-emerald-400 rounded-full animate-ping opacity-25" />
-            <Badge
-              className="relative bg-emerald-500 hover:bg-emerald-600 text-white border-0 h-6 w-6 p-0 flex items-center justify-center rounded-full"
-              variant="default"
-            >
-              <Check className="h-3 w-3" />
-            </Badge>
-          </div>
+      {/* Selection checkmark badge (Apple HIG / SmartGym instant state clarity) */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full transition-all duration-150",
+          isSelected
+            ? "scale-100 bg-white/25 text-white dark:bg-[#06140f]/20 dark:text-[#06140f]"
+            : "scale-90 border border-black/[0.12] bg-transparent opacity-60 dark:border-white/[0.16]",
         )}
+      >
+        {isSelected && <Check className="h-3 w-3" strokeWidth={3} />}
+      </span>
 
-        <div className="flex items-center justify-center mb-3">
-          <div className={cn("relative transition-transform duration-200 group-hover:scale-110", isSelected && "scale-105")}>
-            <Image
-              alt={`${translation.label} illustration`}
-              className="object-contain filter transition-all duration-200 group-hover:brightness-110"
-              height={48}
-              src={equipment.icon}
-              style={{
-                width: "6.25rem",
-                height: "5rem",
-              }}
-              width={64}
-            />
-          </div>
-        </div>
+      {/* Minimalist vector icon inside soft pill */}
+      <span
+        className={cn(
+          "flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-150 sm:h-14 sm:w-14",
+          isSelected
+            ? "bg-white/15 text-white dark:bg-[#06140f]/15 dark:text-[#06140f]"
+            : "bg-[#F2F4F7] text-[#111518] group-hover:text-[#1B7A5E] dark:bg-[#1E2329] dark:text-[#F3F5F7] dark:group-hover:text-[#22A07B]",
+        )}
+      >
+        <EquipmentIcon className="h-7 w-7 sm:h-8 sm:w-8" equipment={equipment.value} />
+      </span>
 
-        {/* Label centré - PLUS VISIBLE MAINTENANT */}
-        <div className="text-center">
-          <h3
-            className={cn(
-              "font-semibold text-sm transition-all duration-200",
-              "tracking-wide leading-tight",
-              isSelected
-                ? "text-emerald-700 dark:text-emerald-300"
-                : "text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-slate-200",
-            )}
-          >
-            {translation.label}
-          </h3>
-        </div>
-
-        {/* Progress bar subtile en bas */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-200 dark:bg-slate-700 overflow-hidden rounded-b-xl">
-          <div
-            className={cn(
-              "h-full transition-all duration-500 ease-out",
-              isSelected ? "w-full bg-gradient-to-r from-emerald-400 to-emerald-500" : "w-0 group-hover:w-1/3 bg-slate-400",
-            )}
-          />
-        </div>
-      </CardContent>
-    </Card>
+      <span
+        className={cn(
+          "text-sm font-semibold tracking-tight leading-snug",
+          isSelected ? "text-white dark:text-[#06140f]" : "text-[#111518] dark:text-[#F3F5F7]",
+        )}
+      >
+        {translation.label}
+      </span>
+    </button>
   );
 }
 
-export function EquipmentSelection({ onToggleEquipment, selectedEquipment }: EquipmentSelectionProps) {
-  const locale = useCurrentLocale();
-
+export function EquipmentSelection({ onClearEquipment, onToggleEquipment, selectedEquipment }: EquipmentSelectionProps) {
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {EQUIPMENT_CONFIG.map((equipment, index) => (
-          <div
-            className="animate-fade-in-up"
-            key={equipment.value}
-            style={{
-              animationDelay: `${index * 50}ms`,
-              animationFillMode: "both",
-            }}
+    <div className="mx-auto w-full max-w-3xl space-y-4">
+      {selectedEquipment.length > 0 && (
+        <div className="flex items-center justify-between px-1 text-xs text-[#5C6670] dark:text-[#8E98A3]">
+          <span className="font-medium tabular-nums">
+            {selectedEquipment.length} selected
+          </span>
+          <button
+            className="font-semibold text-[#1B7A5E] hover:underline dark:text-[#22A07B]"
+            onClick={onClearEquipment}
+            type="button"
           >
-            <EquipmentCard
-              equipment={equipment}
-              isSelected={selectedEquipment.includes(equipment.value)}
-              onToggle={() => onToggleEquipment(equipment.value)}
-            />
-          </div>
+            Clear selection
+          </button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {EQUIPMENT_CONFIG.map((equipment) => (
+          <EquipmentCard
+            equipment={equipment}
+            isSelected={selectedEquipment.includes(equipment.value)}
+            key={equipment.value}
+            onToggle={() => onToggleEquipment(equipment.value)}
+          />
         ))}
       </div>
-
-      {/* {locale === "fr" ? (
-        <NutripureAffiliateBanner />
-      ) : (
-        (env.NEXT_PUBLIC_EQUIPMENT_SELECTION_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_EQUIPMENT_SELECTION_PLACEMENT_ID) && (
-          <HorizontalBottomBanner
-            adSlot={env.NEXT_PUBLIC_EQUIPMENT_SELECTION_BANNER_AD_SLOT}
-            ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_EQUIPMENT_SELECTION_PLACEMENT_ID}
-          />
-        )
-      )} */}
-      {/* <ActionBar onClearEquipment={onClearEquipment} selectedCount={selectedEquipment.length} /> */}
     </div>
   );
 }

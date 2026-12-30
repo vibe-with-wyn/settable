@@ -157,24 +157,22 @@ export function PremiumUpgradeCard() {
       <PricingHeroSection />
 
       {!proCheckoutEnabled && (
-        <section className="border-b border-[#DCE2E6] bg-[#EDF0F2] dark:border-[#282E34] dark:bg-[#1A1E22]">
-          <div className="container mx-auto px-4 py-3 text-center text-sm text-[#161A1D] dark:text-[#F1F3F5]">
-            <span className="font-semibold text-[#1B7A5E] dark:text-[#22A07B]">v1 Early Access:</span> All current Settable
-            workouts, stats, barcode macro tracking, and CSV imports are <strong>100% free</strong> — no card required.
-          </div>
-        </section>
+        <div className="mx-auto max-w-3xl rounded-2xl border border-black/[0.06] bg-white px-4 py-3 text-center text-sm text-[#111518] shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:text-[#F3F5F7] dark:shadow-none">
+          <span className="font-semibold text-[#1B7A5E] dark:text-[#22A07B]">v1 Early Access:</span> All current Settable
+          workouts, stats, barcode macro tracking, and CSV imports are <strong>100% free</strong> — no card required.
+        </div>
       )}
 
-      <section className="py-12 md:py-16" data-section="plans">
-        <div className="container mx-auto px-4">
+      <section className="py-10 md:py-12" data-section="plans">
+        <div className="mx-auto">
           {/* Monthly / Yearly Toggle */}
           <div className="mb-10 flex items-center justify-center">
-            <div className="inline-flex items-center rounded-full border border-[#DCE2E6] bg-[#EDF0F2] p-1 dark:border-[#282E34] dark:bg-[#1A1E22]">
+            <div className="inline-flex items-center rounded-full border border-black/[0.07] bg-[#E8ECEF] p-1 dark:border-white/[0.08] dark:bg-[#15181C]">
               <button
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                   !isYearly
-                    ? "bg-white text-[#161A1D] shadow-sm dark:bg-[#111315] dark:text-[#F1F3F5]"
-                    : "text-[#5C6670] hover:text-[#161A1D] dark:text-[#9AA4AE] dark:hover:text-[#F1F3F5]"
+                    ? "bg-white text-[#111518] shadow-sm dark:bg-[#1E2329] dark:text-[#F3F5F7]"
+                    : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-[#F3F5F7]"
                 }`}
                 onClick={() => setIsYearly(false)}
                 type="button"
@@ -184,8 +182,8 @@ export function PremiumUpgradeCard() {
               <button
                 className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                   isYearly
-                    ? "bg-white text-[#161A1D] shadow-sm dark:bg-[#111315] dark:text-[#F1F3F5]"
-                    : "text-[#5C6670] hover:text-[#161A1D] dark:text-[#9AA4AE] dark:hover:text-[#F1F3F5]"
+                    ? "bg-white text-[#111518] shadow-sm dark:bg-[#1E2329] dark:text-[#F3F5F7]"
+                    : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-[#F3F5F7]"
                 }`}
                 onClick={() => setIsYearly(true)}
                 type="button"
@@ -199,9 +197,9 @@ export function PremiumUpgradeCard() {
           </div>
 
           {/* Two Plans Grid */}
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             {/* FREE PLAN */}
-            <div className="flex flex-col justify-between rounded-3xl border border-[#DCE2E6] bg-white p-6 dark:border-[#282E34] dark:bg-[#1A1E22] md:p-8">
+            <div className="flex flex-col justify-between rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none md:p-8">
               <div>
                 <div className="mb-4 inline-flex items-center rounded-full bg-[#EDF0F2] px-3 py-1 text-xs font-semibold text-[#161A1D] dark:bg-[#111315] dark:text-[#F1F3F5]">
                   Core Forever Free
@@ -240,7 +238,7 @@ export function PremiumUpgradeCard() {
             </div>
 
             {/* PRO PLAN */}
-            <div className="relative flex flex-col justify-between rounded-3xl border-2 border-[#1B7A5E] bg-white p-6 shadow-sm dark:border-[#22A07B] dark:bg-[#1A1E22] md:p-8">
+            <div className="relative flex flex-col justify-between rounded-[24px] border-2 border-[#1B7A5E] bg-white p-6 shadow-sm dark:border-[#22A07B] dark:bg-[#15181C] md:p-8">
               <div>
                 <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#1B7A5E] px-3 py-1 text-xs font-semibold text-white dark:bg-[#22A07B] dark:text-[#0B1210]">
                   <Sparkles className="h-3.5 w-3.5" />
@@ -318,7 +316,7 @@ export function PremiumUpgradeCard() {
           </div>
 
           {/* Trust Bar */}
-          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-4 rounded-2xl border border-[#DCE2E6] bg-white p-5 text-sm text-[#5C6670] dark:border-[#282E34] dark:bg-[#1A1E22] dark:text-[#9AA4AE] sm:grid-cols-2 md:grid-cols-4">
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 rounded-[20px] border border-black/[0.06] bg-white p-5 text-sm text-[#5C6670] shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:text-[#8E98A3] dark:shadow-none sm:grid-cols-2 md:grid-cols-4">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
               <span>Zero ads on any tier</span>

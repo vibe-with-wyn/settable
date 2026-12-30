@@ -4,37 +4,34 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { MoonIcon, SunIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
+  const iconClass = "h-[18px] w-[18px] text-[#5C6670] dark:text-[#8E98A3] transition-colors group-hover:text-[#111518] dark:group-hover:text-[#F3F5F7]";
+  const buttonClass =
+    "group flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E]";
+
   if (!mounted) {
     return (
-      <div className="tooltip tooltip-bottom" data-tip="Toggle theme">
-        <Button className="hover:bg-slate-200 rounded-full p-1 pr-1 sm:p-2 sm:pr-2" variant="ghost">
-          <MoonIcon className="text-blue-500 dark:text-blue-400 h-6 w-6" />
-        </Button>
-      </div>
+      <button aria-label="Toggle theme" className={buttonClass} type="button">
+        <MoonIcon className={iconClass} />
+      </button>
     );
   }
 
   return (
     <div className="tooltip tooltip-bottom" data-tip={resolvedTheme === "light" ? "Dark mode" : "Light mode"}>
-      <Button
-        className="hover:bg-slate-200 rounded-full p-1 pr-1 sm:p-2 sm:pr-2"
+      <button
+        aria-label={resolvedTheme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+        className={buttonClass}
         onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
-        variant="ghost"
+        type="button"
       >
-        {resolvedTheme === "light" ? (
-          <MoonIcon className="text-blue-500 dark:text-blue-400 h-6 w-6" />
-        ) : (
-          <SunIcon className="text-blue-500 dark:text-blue-400 h-6 w-6" />
-        )}
-      </Button>
+        {resolvedTheme === "light" ? <MoonIcon className={iconClass} /> : <SunIcon className={iconClass} />}
+      </button>
     </div>
   );
 }

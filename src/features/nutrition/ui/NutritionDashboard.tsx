@@ -227,25 +227,25 @@ export function NutritionDashboard() {
   const pct = (val: number, max: number) => Math.min(100, Math.round((val / Math.max(1, max)) * 100));
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 px-3 pb-24 pt-4">
+    <div className="mx-auto w-full max-w-3xl space-y-5 py-6 sm:py-8">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#161A1D] dark:text-[#F1F3F5]">Nutrition</h1>
-          <p className="text-xs text-[#5C6670] dark:text-[#94A0AB]">
-            {isCloudSynced ? "Synced to Settable D1" : "Saved locally on this device · Sign in anytime to sync"}
+          <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-[#F3F5F7] sm:text-3xl">Nutrition</h1>
+          <p className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">
+            {isCloudSynced ? "Synced to your account" : "Saved on this device · Sign in anytime to sync"}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <input
             aria-label="Log date"
-            className="rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#FFFFFF] dark:bg-[#1A1E22] px-3 py-1.5 text-sm font-medium text-[#161A1D] dark:text-[#F1F3F5] tabular-nums"
+            className="min-h-[42px] rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-sm font-medium text-[#111518] tabular-nums dark:border-white/[0.08] dark:bg-[#15181C] dark:text-[#F3F5F7]"
             onChange={(e) => setDate(e.target.value)}
             type="date"
             value={date}
           />
           <button
-            className="flex items-center gap-1.5 rounded-xl bg-[#1B7A5E] dark:bg-[#22A07B] px-3.5 py-2 text-sm font-semibold text-white dark:text-[#0B1411] hover:bg-[#15634C] transition-colors"
+            className="flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#1B7A5E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:scale-[0.98] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
             onClick={() => setScannerOpen(true)}
             type="button"
           >
@@ -255,37 +255,37 @@ export function NutritionDashboard() {
         </div>
       </div>
 
-      {/* Daily Macro Summary Card (60/30/10) */}
-      <section className="rounded-2xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#FFFFFF] dark:bg-[#1A1E22] p-5">
-        <div className="flex items-baseline justify-between mb-4">
+      {/* Daily Macro Summary Card (Apple HIG Grouped Inset) */}
+      <section className="rounded-[22px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none">
+        <div className="mb-4 flex items-baseline justify-between gap-2">
           <div>
-            <span className="text-3xl font-bold tabular-nums text-[#161A1D] dark:text-[#F1F3F5]">
+            <span className="text-3xl font-bold tabular-nums text-[#111518] dark:text-[#F3F5F7]">
               {Math.round(totals.calories)}
             </span>
-            <span className="ml-1.5 text-sm text-[#5C6670] dark:text-[#94A0AB] tabular-nums">
+            <span className="ml-1.5 text-sm tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
               / {targets.caloriesTarget} kcal
             </span>
           </div>
-          <span className="rounded-full bg-[#E6F4EF] dark:bg-[#132B24] px-3 py-1 text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B] tabular-nums">
+          <span className="rounded-full bg-[#1B7A5E]/12 px-3 py-1 text-xs font-semibold tabular-nums text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
             {Math.max(0, Math.round(targets.caloriesTarget - totals.calories))} left
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
           {[
             { label: "Protein", val: totals.protein, max: targets.proteinTarget, bar: "bg-[#1B7A5E] dark:bg-[#22A07B]" },
-            { label: "Carbs", val: totals.carbs, max: targets.carbsTarget, bar: "bg-[#2F6FED] dark:bg-[#5B92FF]" },
+            { label: "Carbs", val: totals.carbs, max: targets.carbsTarget, bar: "bg-[#3B82F6] dark:bg-[#60A5FA]" },
             { label: "Fat", val: totals.fat, max: targets.fatTarget, bar: "bg-[#D98A2B] dark:bg-[#F0A94E]" },
           ].map((m) => (
-            <div className="rounded-xl bg-[#EDF0F2] dark:bg-[#111315] p-3" key={m.label}>
-              <div className="flex justify-between text-xs text-[#5C6670] dark:text-[#94A0AB]">
-                <span>{m.label}</span>
-                <span className="font-semibold text-[#161A1D] dark:text-[#F1F3F5] tabular-nums">
+            <div className="rounded-2xl bg-[#F2F4F7] p-3 dark:bg-[#0B0D0F]" key={m.label}>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <span className="text-[11px] font-medium text-[#5C6670] dark:text-[#8E98A3]">{m.label}</span>
+                <span className="text-xs font-semibold tabular-nums text-[#111518] dark:text-[#F3F5F7]">
                   {Math.round(m.val)}/{m.max}g
                 </span>
               </div>
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#DCE2E6] dark:bg-[#282E34]">
-                <div className={`h-full rounded-full ${m.bar}`} style={{ width: `${pct(m.val, m.max)}%` }} />
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.08]">
+                <div className={`h-full rounded-full transition-all duration-300 ${m.bar}`} style={{ width: `${pct(m.val, m.max)}%` }} />
               </div>
             </div>
           ))}
@@ -293,14 +293,14 @@ export function NutritionDashboard() {
       </section>
 
       {/* Meal Selector + Quick AI & Search Controls */}
-      <section className="rounded-2xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#FFFFFF] dark:bg-[#1A1E22] p-5 space-y-4">
-        <div className="flex gap-1.5 rounded-xl bg-[#EDF0F2] dark:bg-[#111315] p-1">
+      <section className="space-y-4 rounded-[22px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none">
+        <div className="flex gap-1 rounded-xl bg-[#F2F4F7] p-1 dark:bg-[#0B0D0F]">
           {MEAL_TABS.map((tab) => (
             <button
-              className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${
                 mealType === tab.key
-                  ? "bg-[#FFFFFF] dark:bg-[#1A1E22] text-[#1B7A5E] dark:text-[#22A07B] shadow-sm"
-                  : "text-[#5C6670] dark:text-[#94A0AB]"
+                  ? "bg-white text-[#1B7A5E] shadow-sm dark:bg-[#1E2329] dark:text-[#22A07B]"
+                  : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-[#F3F5F7]"
               }`}
               key={tab.key}
               onClick={() => setMealType(tab.key)}
@@ -315,14 +315,14 @@ export function NutritionDashboard() {
         <form className="space-y-2" onSubmit={handleAiParse}>
           <div className="flex gap-2">
             <input
-              className="flex-1 rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#F8F9FA] dark:bg-[#111315] px-3.5 py-2.5 text-sm text-[#161A1D] dark:text-[#F1F3F5] focus:border-[#1B7A5E] focus:outline-none"
+              className="min-h-[44px] flex-1 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-3.5 py-2.5 text-sm text-[#111518] placeholder:text-[#8E98A3] focus:border-[#1B7A5E] focus:outline-none dark:border-white/[0.08] dark:bg-[#0B0D0F] dark:text-[#F3F5F7] dark:focus:border-[#22A07B]"
               onChange={(e) => setAiInput(e.target.value)}
               placeholder='Quick AI log: "2 scrambled eggs, 1 toast, black coffee"'
               type="text"
               value={aiInput}
             />
             <button
-              className="flex items-center gap-1.5 rounded-xl bg-[#1B7A5E] dark:bg-[#22A07B] px-4 py-2.5 text-sm font-semibold text-white dark:text-[#0B1411] hover:bg-[#15634C] disabled:opacity-50"
+              className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[#1B7A5E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] disabled:bg-[#1B7A5E]/35 disabled:text-white/80 dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B] dark:disabled:bg-[#22A07B]/25 dark:disabled:text-[#F3F5F7]/65"
               disabled={aiLoading || !aiInput.trim()}
               type="submit"
             >
@@ -332,7 +332,7 @@ export function NutritionDashboard() {
           </div>
           {showByok && (
             <input
-              className="w-full rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#F8F9FA] dark:bg-[#111315] px-3.5 py-2 text-xs text-[#161A1D] dark:text-[#F1F3F5]"
+              className="min-h-[40px] w-full rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-3.5 py-2 text-xs text-[#111518] dark:border-white/[0.08] dark:bg-[#0B0D0F] dark:text-[#F3F5F7]"
               onChange={(e) => setByokKey(e.target.value)}
               placeholder="Optional: paste your free Gemini API key (never stored on server)"
               type="password"
@@ -344,14 +344,14 @@ export function NutritionDashboard() {
         {/* Free USDA + Open Food Facts Search */}
         <form className="flex gap-2" onSubmit={handleSearch}>
           <input
-            className="flex-1 rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#F8F9FA] dark:bg-[#111315] px-3.5 py-2.5 text-sm text-[#161A1D] dark:text-[#F1F3F5] focus:border-[#1B7A5E] focus:outline-none"
+            className="min-h-[44px] flex-1 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-3.5 py-2.5 text-sm text-[#111518] placeholder:text-[#8E98A3] focus:border-[#1B7A5E] focus:outline-none dark:border-white/[0.08] dark:bg-[#0B0D0F] dark:text-[#F3F5F7] dark:focus:border-[#22A07B]"
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search free USDA & Open Food Facts database..."
             type="text"
             value={searchQuery}
           />
           <button
-            className="flex items-center gap-1.5 rounded-xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#EDF0F2] dark:bg-[#111315] px-4 py-2.5 text-sm font-semibold text-[#161A1D] dark:text-[#F1F3F5] hover:border-[#1B7A5E]"
+            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-4 py-2.5 text-sm font-semibold text-[#111518] transition-colors hover:border-[#1B7A5E]/50 dark:border-white/[0.08] dark:bg-[#1E2329] dark:text-[#F3F5F7] dark:hover:border-[#22A07B]/50"
             disabled={searching}
             type="submit"
           >
@@ -391,8 +391,8 @@ export function NutritionDashboard() {
       </section>
 
       {/* Logged Items for Selected Day */}
-      <section className="rounded-2xl border border-[#DCE2E6] dark:border-[#282E34] bg-[#FFFFFF] dark:bg-[#1A1E22] p-5">
-        <h2 className="mb-3 text-sm font-semibold text-[#5C6670] dark:text-[#94A0AB]">Logged Meals ({items.length})</h2>
+      <section className="rounded-[22px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none">
+        <h2 className="mb-3 text-sm font-semibold text-[#5C6670] dark:text-[#8E98A3]">Logged Meals ({items.length})</h2>
         {items.length === 0 ? (
           <p className="py-6 text-center text-sm text-[#5C6670] dark:text-[#94A0AB]">
             No meals logged for {date} yet. Scan a barcode, search a food, or type what you ate above.

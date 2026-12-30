@@ -55,15 +55,15 @@ export function LanguageSelector() {
     <div className="dropdown dropdown-end">
       <div className="tooltip tooltip-bottom" data-tip={t("commons.change_language")}>
         <div
-          className="btn btn-ghost btn-circle h-8 w-8 p-0 text-xl flex items-center justify-center hover:bg-slate-200 border-none dark:hover:bg-gray-800 rounded-full"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#5C6670] transition-colors hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-[#F3F5F7]"
           role="button"
           tabIndex={0}
         >
-          <Languages className="w-5 h-5 text-blue-500 dark:text-blue-400" />
+          <Languages className="h-[18px] w-[18px]" />
         </div>
       </div>
       <ul
-        className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 dark:bg-black dark:text-gray-200 rounded-box  border border-slate-200 dark:border-gray-800"
+        className="dropdown-content menu menu-sm z-50 mt-2.5 rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-xl backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#15181C]/95 dark:text-[#F3F5F7]"
         tabIndex={0}
       >
         {languages.map((language) => (

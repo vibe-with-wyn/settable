@@ -1,10 +1,11 @@
 "use client";
+
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { useI18n } from "locales/client";
 
 import type { ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { cn } from "@/shared/lib/utils";
 import { RewardedAdGate } from "@/components/ads/custom/RewardedAdGate";
 
 export function WorkoutBuilderFooter({
@@ -29,51 +30,57 @@ export function WorkoutBuilderFooter({
   const isFinalStep = currentStep === totalSteps;
 
   return (
-    <div className="w-full sticky bottom-16 z-sticky">
-      {/* Mobile layout - vertical stack */}
-      <div className="flex flex-col gap-4 px-2 sm:px-6 pt-3 pb-2 [&>:empty]:hidden">
+    <div className="sticky bottom-16 z-sticky mt-6 w-full pb-3 pt-2 md:bottom-4">
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-3 [&>:empty]:hidden">
         {bottomBanner}
-        {/* Center stats on top for mobile */}
 
-        {/* Navigation buttons */}
-        <div className={`min-h-12 flex items-center justify-between bg-white dark:bg-slate-900 w-full p-0.5 border border-slate-400 dark:border-slate-700 ${isFinalStep ? "flex-col sm:flex-row gap-2 sm:gap-3 rounded-2xl sm:rounded-full" : "flex-row gap-3 rounded-full"}`}>
-          {/* Previous button */}
-          <Button className={`flex-1 rounded-full min-h-12 ${isFinalStep ? "w-full" : ""}`} disabled={isFirstStep} onClick={onPrevious} size="default" variant="ghost">
-            <div className="flex items-center gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="font-medium">{t("workout_builder.navigation.previous")}</span>
-            </div>
-          </Button>
+        <div className="flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/85 p-1.5 shadow-lg shadow-black/[0.06] backdrop-blur-xl dark:border-white/[0.09] dark:bg-[#15181C]/90 dark:shadow-black/40">
+          <button
+            className={cn(
+              "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors",
+              isFirstStep
+                ? "cursor-not-allowed text-[#8E98A3]/60 dark:text-[#5C6670]/60"
+                : "text-[#111518] hover:bg-black/[0.05] dark:text-[#F3F5F7] dark:hover:bg-white/[0.07]",
+            )}
+            disabled={isFirstStep}
+            onClick={onPrevious}
+            type="button"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>{t("workout_builder.navigation.previous")}</span>
+          </button>
 
-          {/* Next/Start Workout button */}
           {isFinalStep && onStartWorkout ? (
             <RewardedAdGate onRewardGranted={onStartWorkout}>
-              <Button
-                asChild
-                className="flex-1 w-full rounded-full bg-green-600 hover:bg-green-700 min-h-12 dark:bg-green-500 dark:hover:bg-green-600"
+              <button
+                className={cn(
+                  "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-all active:scale-[0.98]",
+                  canContinue
+                    ? "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
+                    : "cursor-not-allowed bg-[#1B7A5E]/35 text-white/70 dark:bg-[#22A07B]/25 dark:text-[#F3F5F7]/40",
+                )}
                 disabled={!canContinue}
-                size="default"
-                variant="default"
+                type="button"
               >
-                <div className="flex items-center justify-center gap-2">
-                  <Play className="h-4 w-4" />
-                  <span className="font-semibold">{t("workout_builder.navigation.start_workout")}</span>
-                </div>
-              </Button>
+                <Play className="h-4 w-4 fill-current" />
+                <span>{t("workout_builder.navigation.start_workout")}</span>
+              </button>
             </RewardedAdGate>
           ) : (
-            <Button
-              className="flex-1 w-full rounded-full bg-blue-600 hover:bg-blue-700 min-h-12 dark:bg-blue-500 dark:hover:bg-blue-600"
+            <button
+              className={cn(
+                "flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-all active:scale-[0.98]",
+                canContinue
+                  ? "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#06140f] dark:hover:bg-[#1D8C6B]"
+                  : "cursor-not-allowed bg-[#1B7A5E]/30 text-white/75 dark:bg-[#22A07B]/20 dark:text-[#F3F5F7]/40",
+              )}
               disabled={!canContinue}
               onClick={onNext}
-              size="default"
-              variant="default"
+              type="button"
             >
-              <div className="flex items-center justify-center gap-2">
-                <span className="font-semibold">{t("workout_builder.navigation.continue")}</span>
-                <ArrowRight className="h-4 w-4" />
-              </div>
-            </Button>
+              <span>{t("workout_builder.navigation.continue")}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
           )}
         </div>
       </div>
