@@ -11,7 +11,7 @@ import { OneRepMaxChart } from "./OneRepMaxChart";
 import { cn } from "@/shared/lib/utils";
 import { formatDate } from "@/shared/lib/date";
 import { StatisticsTimeframe } from "@/shared/constants/statistics";
-import { Loader } from "@/components/ui/loader";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface ExerciseStatisticsTabProps {
@@ -19,6 +19,21 @@ interface ExerciseStatisticsTabProps {
   unit?: "kg" | "lbs";
   className?: string;
   timeframe: StatisticsTimeframe;
+}
+
+function ChartCardSkeleton() {
+  return (
+    <div
+      aria-busy="true"
+      className="space-y-4 rounded-[24px] border border-black/[0.06] bg-white p-5 dark:border-white/[0.08] dark:bg-[#121417]"
+    >
+      <div className="flex items-center justify-between">
+        <Skeleton className="h-5 w-44" rounded="rounded-lg" />
+        <Skeleton className="h-4 w-16" rounded="rounded-md" />
+      </div>
+      <Skeleton className="h-[244px] w-full" rounded="rounded-2xl" />
+    </div>
+  );
 }
 
 export function ExerciseCharts({ timeframe, exerciseId, unit = "kg", className }: ExerciseStatisticsTabProps) {
@@ -47,9 +62,7 @@ export function ExerciseCharts({ timeframe, exerciseId, unit = "kg", className }
           {/* Weight Progression Chart */}
           <div className="">
             {weightProgressionQuery.isLoading ? (
-              <div className="flex h-[300px] items-center justify-center rounded-lg bg-white shadow-sm">
-                <Loader />
-              </div>
+              <ChartCardSkeleton />
             ) : weightProgressionQuery.isError ? (
               <Alert variant="error">
                 <AlertDescription>{t("statistics.error_loading_weight_progression")}</AlertDescription>
@@ -62,9 +75,7 @@ export function ExerciseCharts({ timeframe, exerciseId, unit = "kg", className }
           {/* One Rep Max Chart */}
           <div>
             {oneRepMaxQuery.isLoading ? (
-              <div className="flex h-[300px] items-center justify-center rounded-lg bg-white shadow-sm">
-                <Loader />
-              </div>
+              <ChartCardSkeleton />
             ) : oneRepMaxQuery.isError ? (
               <Alert variant="error">
                 <AlertDescription>{t("statistics.error_loading_1rm")}</AlertDescription>
@@ -84,9 +95,7 @@ export function ExerciseCharts({ timeframe, exerciseId, unit = "kg", className }
           {/* Volume Chart */}
           <div>
             {volumeQuery.isLoading ? (
-              <div className="flex h-[300px] items-center justify-center rounded-lg bg-white shadow-sm">
-                <Loader />
-              </div>
+              <ChartCardSkeleton />
             ) : volumeQuery.isError ? (
               <Alert variant="error">
                 <AlertDescription>{t("statistics.error_loading_volume")}</AlertDescription>

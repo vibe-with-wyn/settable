@@ -2,7 +2,7 @@ import { Barlow_Semi_Condensed, Instrument_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { Providers } from "app/[locale]/providers";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 
 import { cn } from "@/shared/lib/utils";
@@ -302,7 +302,9 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
             <ThemeSynchronizer />
             {/* <AdSenseAutoAds /> */}
             <AdBlockerForPremium />
-            <NextTopLoader color="#1B7A5E" delay={100} showSpinner={false} />
+            <Suspense fallback={null}>
+              <NextTopLoader delay={140} />
+            </Suspense>
 
             {children}
             <Version />

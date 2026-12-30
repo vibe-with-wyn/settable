@@ -8,10 +8,15 @@ interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   rounded?: string;
 }
 
-export function Skeleton({ width, height, rounded = "rounded", className, ...props }: SkeletonProps) {
+/**
+ * Settable OLED / Apple HIG composite-only shimmer skeleton.
+ * Animates a GPU-composited ::after transform sweep without layout reflows.
+ */
+export function Skeleton({ width, height, rounded = "rounded-xl", className, ...props }: SkeletonProps) {
   return (
     <div
-      className={cn("animate-pulse bg-gray-200 dark:bg-gray-700", rounded, className)}
+      aria-hidden="true"
+      className={cn("skeleton-shimmer", rounded, className)}
       style={{
         width,
         height,

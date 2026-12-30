@@ -5,6 +5,7 @@ import { Barcode, ChevronLeft, ChevronRight, Plus, Search, Sparkles, Trash2 } fr
 
 import type { NormalizedFood } from "../lib/food-lookup";
 import { BarcodeScannerModal } from "./BarcodeScannerModal";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type MealTypeKey = "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
 
@@ -59,6 +60,7 @@ export function NutritionDashboard() {
   const [mealType, setMealType] = useState<MealTypeKey>("LUNCH");
   const [targets, setTargets] = useState<MacroTargets>(DEFAULT_TARGETS);
   const [items, setItems] = useState<LoggedFoodItem[]>([]);
+  const [isLoadingLogs, setIsLoadingLogs] = useState(true);
   const [isCloudSynced, setIsCloudSynced] = useState(false);
 
   // Search + AI + Barcode state
@@ -78,6 +80,7 @@ export function NutritionDashboard() {
   useEffect(() => {
     let active = true;
     async function load() {
+      setIsLoadingLogs(true);
       try {
         const res = await fetch(`/api/nutrition/logs?date=${encodeURIComponent(date)}`);
         if (res.ok) {
@@ -94,6 +97,7 @@ export function NutritionDashboard() {
               log.items.map((item) => ({ ...item, mealType: log.mealType })),
             );
             setItems(flat);
+            setIsLoadingLogs(false);
             return;
           }
         }
@@ -108,6 +112,8 @@ export function NutritionDashboard() {
         setItems(raw ? (JSON.parse(raw) as LoggedFoodItem[]) : []);
       } catch {
         setItems([]);
+      } finally {
+        if (active) setIsLoadingLogs(false);
       }
     }
     void load();
@@ -323,7 +329,10 @@ export function NutritionDashboard() {
                 </span>
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.08]">
-                <div className={`h-full rounded-full transition-all duration-300 ${m.bar}`} style={{ width: `${pct(m.val, m.max)}%` }} />
+                <div
+                  className={`h-full w-full origin-left rounded-full transition-transform duration-300 ease-out ${m.bar}`}
+                  style={{ transform: `scaleX(${pct(m.val, m.max) / 100})` }}
+                />
               </div>
             </div>
           ))}
@@ -400,7 +409,24 @@ export function NutritionDashboard() {
 
         {feedback && <p className="text-xs text-[#5C6670] dark:text-[#94A0AB]">{feedback}</p>}
 
-        {searchResults.length > 0 && (
+        {searching && (
+          <div
+            aria-busy="true"
+            className="divide-y divide-black/[0.06] overflow-hidden rounded-xl border border-black/[0.06] dark:divide-white/[0.07] dark:border-white/[0.08]"
+          >
+            {[0, 1, 2].map((i) => (
+              <div className="flex items-center justify-between gap-3 px-3.5 py-3" key={i}>
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <Skeleton className="h-4 w-44 max-w-full" rounded="rounded-md" />
+                  <Skeleton className="h-3 w-36" rounded="rounded-md" />
+                </div>
+                <Skeleton className="h-7 w-14 shrink-0" rounded="rounded-lg" />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!searching && searchResults.length > 0 && (
           <ul className="divide-y divide-[#EDF0F2] dark:divide-[#282E34] rounded-xl border border-[#DCE2E6] dark:border-[#282E34]">
             {searchResults.slice(0, 6).map((food) => (
               <li className="flex items-center justify-between gap-3 px-3.5 py-2.5" key={food.id}>
@@ -431,7 +457,22 @@ export function NutritionDashboard() {
       {/* Logged Items for Selected Day */}
       <section className="rounded-[22px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.07] dark:bg-[#15181C] dark:shadow-none">
         <h2 className="mb-3 text-sm font-semibold text-[#5C6670] dark:text-[#8E98A3]">Logged Meals ({items.length})</h2>
-        {items.length === 0 ? (
+        {isLoadingLogs ? (
+          <div aria-busy="true" className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+            {[0, 1, 2].map((i) => (
+              <div className="flex items-center justify-between gap-3 py-3" key={i}>
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="h-4 w-14" rounded="rounded" />
+                    <Skeleton className="h-4 w-40 max-w-full" rounded="rounded-md" />
+                  </div>
+                  <Skeleton className="h-3 w-36" rounded="rounded-md" />
+                </div>
+                <Skeleton className="h-8 w-8 shrink-0" rounded="rounded-lg" />
+              </div>
+            ))}
+          </div>
+        ) : items.length === 0 ? (
           <p className="py-6 text-center text-sm text-[#5C6670] dark:text-[#94A0AB]">
             No meals logged for {date} yet. Scan a barcode, search a food, or type what you ate above.
           </p>

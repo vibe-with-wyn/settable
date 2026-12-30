@@ -1,171 +1,120 @@
 "use client";
 
-import { useEffect } from "react";
-import * as NProgress from "nprogress";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+
+import { Loader } from "@/components/ui/loader";
 
 export type NextTopLoaderProps = {
-  /**
-   * Color for the TopLoader.
-   * @default "#29d"
-   */
   color?: string;
-  /**
-   * The initial position for the TopLoader in percentage, 0.08 is 8%.
-   * @default 0.08
-   */
   initialPosition?: number;
-  /**
-   * The increment delay speed in milliseconds.
-   * @default 200
-   */
   crawlSpeed?: number;
-  /**
-   * The height for the TopLoader in pixels (px).
-   * @default 3
-   */
   height?: number;
-  /**
-   * Auto increamenting behaviour for the TopLoader.
-   * @default true
-   */
   crawl?: boolean;
-  /**
-   * To show spinner or not.
-   * @default true
-   */
   showSpinner?: boolean;
-  /**
-   * Animation settings using easing (a CSS easing string).
-   * @default "ease"
-   */
   easing?: string;
-  /**
-   * Animation speed in ms for the TopLoader.
-   * @default 200
-   */
   speed?: number;
-  /**
-   * Defines a shadow for the TopLoader.
-   * @default "0 0 10px ${color},0 0 5px ${color}"
-   *
-   * @ you can disable it by setting it to `false`
-   */
   shadow?: string | false;
-  /**
-   * Timeout in ms before the TopLoader will appear.
-   *
-   * @default 0
-   */
   delay?: number;
 };
 
-const isAnchorOfCurrentUrl = (currentUrl: string, newUrl: string) => {
-  const currentUrlObj = new URL(currentUrl);
-  const newUrlObj = new URL(newUrl);
-  const currentHash = currentUrlObj.hash;
-  const newHash = newUrlObj.hash;
-
-  return (
-    currentUrlObj.hostname === newUrlObj.hostname &&
-    currentUrlObj.pathname === newUrlObj.pathname &&
-    currentUrlObj.search === newUrlObj.search &&
-    currentHash !== newHash &&
-    currentUrlObj.href.replace(currentHash, "") === newUrlObj.href.replace(newHash, "")
-  );
+const isSameDocumentHash = (currentUrl: string, newUrl: string) => {
+  try {
+    const a = new URL(currentUrl);
+    const b = new URL(newUrl);
+    return a.origin === b.origin && a.pathname === b.pathname && a.search === b.search && a.hash !== b.hash;
+  } catch {
+    return false;
+  }
 };
 
-export const NextTopLoader = ({
-  color = "#FF5722",
-  height = 3,
-  showSpinner = true,
-  crawl = true,
-  crawlSpeed = 200,
-  initialPosition = 0.08,
-  easing = "ease",
-  speed = 200,
-  shadow,
-  delay = 0,
-}: NextTopLoaderProps) => {
-  const boxShadow =
-    !shadow && shadow !== undefined ? "" : shadow ? `box-shadow:${shadow}` : `box-shadow:0 0 10px ${color},0 0 5px ${color}`;
+/**
+ * Modern Apple HIG / Dynamic-Island-inspired route transition indicator.
+ * Replaces the legacy nprogress top linear bar:
+ * - Never flashes on instant navigations (waits `delay` ms, default 140ms)
+ * - Uses only GPU-composited `transform` and `opacity` (zero layout/width reflows)
+ * - Displays a sleek frosted-glass activity capsule just beneath the sticky header
+ */
+export const NextTopLoader = ({ delay = 140 }: NextTopLoaderProps) => {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [visible, setVisible] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const failSafeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const styles = (
-    <style>
-      { }
-      {`#nprogress{pointer-events:none}#nprogress .bar{background:${color};position:fixed;z-index:1031;top:0;left:0;width:100%;height:${height}px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;${boxShadow};opacity:1;-webkit-transform:rotate(3deg) translate(0px,-4px);-ms-transform:rotate(3deg) translate(0px,-4px);transform:rotate(3deg) translate(0px,-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;box-sizing:border-box;border:2px solid transparent;border-top-color:${color};border-left-color:${color};border-radius:50%;-webkit-animation:nprogress-spinner 400ms linear infinite;animation:nprogress-spinner 400ms linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg)}100%{-webkit-transform:rotate(360deg)}}@keyframes nprogress-spinner{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}`}
-    </style>
-  );
+  const clearTimers = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (failSafeRef.current) {
+      clearTimeout(failSafeRef.current);
+      failSafeRef.current = null;
+    }
+  };
+
+  // Route finished navigating — dismiss smoothly
+  useEffect(() => {
+    clearTimers();
+    setVisible(false);
+  }, [pathname, searchParams]);
 
   useEffect(() => {
-    NProgress.configure({
-      showSpinner,
-      trickle: crawl,
-      trickleSpeed: crawlSpeed,
-      minimum: initialPosition,
-      easing,
-      speed,
-    });
-
-    const handleNProgressStart = () => {
-      let isDone = false;
-      setTimeout(() => {
-        if (!isDone) {
-          NProgress.start();
-        }
-      }, 100);
-
-      const originalPushState = window.history.pushState;
-      window.history.pushState = function (...args) {
-        isDone = true;
-        NProgress.done();
-        for (const el of Array.from(document.querySelectorAll("html"))) {
-          el.classList.remove("nprogress-busy");
-        }
-        return originalPushState.apply(window.history, args);
-      };
-    };
-
-    const handleQuickProgress = () => {
-      if (delay === 0) {
-        NProgress.start();
-        NProgress.done();
-        for (const el of Array.from(document.querySelectorAll("html"))) {
-          el.classList.remove("nprogress-busy");
-        }
-      }
-    };
-
     const handleClick = (event: MouseEvent) => {
-      // if ctrl or cmd key is pressed, don't intercept
-      if (event.ctrlKey || event.metaKey) return;
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      if (anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
 
       try {
-        const target = event.target as HTMLElement;
-        const anchor = target.closest("a");
-
-        if (!anchor) return;
-
         const currentUrl = window.location.href;
-        const newUrl = anchor.href;
-        const isExternalLink = anchor.target === "_blank";
-        const isAnchor = isAnchorOfCurrentUrl(currentUrl, newUrl);
+        const resolved = new URL(anchor.href, currentUrl);
+        if (resolved.origin !== window.location.origin) return;
+        if (resolved.href === currentUrl || isSameDocumentHash(currentUrl, resolved.href)) return;
 
-        if (newUrl === currentUrl || isAnchor || isExternalLink) {
-          handleQuickProgress();
-        } else {
-          handleNProgressStart();
-        }
+        clearTimers();
+        timerRef.current = setTimeout(() => {
+          setVisible(true);
+        }, Math.max(80, delay));
+
+        // Safety auto-dismiss if a transition is aborted
+        failSafeRef.current = setTimeout(() => {
+          setVisible(false);
+        }, 8000);
       } catch {
-        handleQuickProgress();
+        // Ignore malformed URLs
       }
     };
 
-    document.addEventListener("click", handleClick);
-
+    document.addEventListener("click", handleClick, { capture: true });
     return () => {
-      document.removeEventListener("click", handleClick);
+      document.removeEventListener("click", handleClick, { capture: true });
+      clearTimers();
     };
-  }, []);
+  }, [delay]);
 
-  return styles;
+  return (
+    <div
+      aria-hidden={!visible}
+      aria-live="polite"
+      className={`pointer-events-none fixed inset-x-0 top-[64px] z-[60] flex justify-center px-4 transition-[opacity,transform] duration-200 ease-out ${
+        visible ? "translate-y-0 scale-100 opacity-100" : "-translate-y-2 scale-95 opacity-0"
+      }`}
+      role="status"
+    >
+      <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/90 px-3.5 py-1.5 shadow-lg shadow-black/[0.08] backdrop-blur-2xl dark:border-white/[0.12] dark:bg-[#121417]/90 dark:shadow-black/50">
+        <Loader size={15} />
+        <span className="h-1.5 w-10 overflow-hidden rounded-full bg-[#1B7A5E]/15 dark:bg-[#22A07B]/20">
+          <span className="skeleton-shimmer block h-full w-full rounded-full bg-[#1B7A5E]/60 dark:bg-[#22A07B]/70" />
+        </span>
+      </div>
+    </div>
+  );
 };

@@ -1,0 +1,251 @@
+import { Skeleton } from "@/components/ui/skeleton";
+
+/** Reusable Apple HIG / SmartGym grouped skeleton card wrapper */
+function SkeletonCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div
+      className={`rounded-[24px] border border-black/[0.06] bg-white p-5 dark:border-white/[0.08] dark:bg-[#121417] ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** Default shell-aware page skeleton (keeps Header & BottomNavigation intact) */
+export function AppPageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-8">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-44" rounded="rounded-xl" />
+        <Skeleton className="h-4 w-72 max-w-full" rounded="rounded-lg" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <SkeletonCard className="flex min-h-[132px] flex-col items-center justify-center gap-3 p-4" key={i}>
+            <Skeleton className="h-12 w-12" rounded="rounded-2xl" />
+            <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+          </SkeletonCard>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Nutrition page skeleton matching Calorie hero, 3-up Macros, Meal Tabs & Logged Meals */
+export function NutritionPageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-3xl space-y-5 py-6 sm:py-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-36" rounded="rounded-xl" />
+          <Skeleton className="h-3.5 w-56" rounded="rounded-lg" />
+        </div>
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-[42px] w-40" rounded="rounded-full" />
+          <Skeleton className="h-[42px] w-24" rounded="rounded-full" />
+        </div>
+      </div>
+
+      <SkeletonCard>
+        <div className="mb-4 flex items-baseline justify-between">
+          <Skeleton className="h-10 w-40" rounded="rounded-xl" />
+          <Skeleton className="h-6 w-20" rounded="rounded-full" />
+        </div>
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          {[0, 1, 2].map((i) => (
+            <div className="rounded-2xl bg-[#F2F4F7] p-3 dark:bg-black" key={i}>
+              <Skeleton className="h-3.5 w-16" rounded="rounded-md" />
+              <Skeleton className="mt-2.5 h-1.5 w-full" rounded="rounded-full" />
+            </div>
+          ))}
+        </div>
+      </SkeletonCard>
+
+      <SkeletonCard className="space-y-4">
+        <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+        <div className="flex gap-2">
+          <Skeleton className="h-11 flex-1" rounded="rounded-xl" />
+          <Skeleton className="h-11 w-24" rounded="rounded-xl" />
+        </div>
+        <div className="flex gap-2">
+          <Skeleton className="h-11 flex-1" rounded="rounded-xl" />
+          <Skeleton className="h-11 w-24" rounded="rounded-xl" />
+        </div>
+      </SkeletonCard>
+
+      <SkeletonCard className="space-y-3">
+        <Skeleton className="h-4 w-32" rounded="rounded-md" />
+        {[0, 1, 2].map((i) => (
+          <div className="flex items-center justify-between py-2" key={i}>
+            <div className="space-y-1.5">
+              <Skeleton className="h-4 w-44" rounded="rounded-md" />
+              <Skeleton className="h-3 w-32" rounded="rounded-md" />
+            </div>
+            <Skeleton className="h-8 w-8" rounded="rounded-lg" />
+          </div>
+        ))}
+      </SkeletonCard>
+    </div>
+  );
+}
+
+/** Statistics page skeleton matching control bar + 3 chart cards */
+export function StatisticsPageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-36" rounded="rounded-xl" />
+        <Skeleton className="h-4 w-72 max-w-full" rounded="rounded-lg" />
+      </div>
+      <SkeletonCard className="flex flex-wrap items-center justify-between gap-3 p-4">
+        <Skeleton className="h-10 w-40" rounded="rounded-full" />
+        <Skeleton className="h-10 w-48" rounded="rounded-full" />
+      </SkeletonCard>
+      {[0, 1, 2].map((i) => (
+        <SkeletonCard className="space-y-4" key={i}>
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-5 w-40" rounded="rounded-lg" />
+            <Skeleton className="h-4 w-16" rounded="rounded-md" />
+          </div>
+          <Skeleton className="h-56 w-full" rounded="rounded-2xl" />
+        </SkeletonCard>
+      ))}
+    </div>
+  );
+}
+
+/** Tools page skeleton matching 2x3 calculator cards */
+export function ToolsPageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-40" rounded="rounded-xl" />
+        <Skeleton className="h-4 w-72 max-w-full" rounded="rounded-lg" />
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <SkeletonCard className="space-y-4 p-6" key={i}>
+            <div className="flex items-center justify-between">
+              <Skeleton className="h-11 w-11" rounded="rounded-2xl" />
+              <Skeleton className="h-4 w-4" rounded="rounded-full" />
+            </div>
+            <div className="space-y-2">
+              <Skeleton className="h-5 w-40" rounded="rounded-lg" />
+              <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+              <Skeleton className="h-3.5 w-3/4" rounded="rounded-md" />
+            </div>
+            <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+          </SkeletonCard>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Programs page skeleton */
+export function ProgramsPageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-48" rounded="rounded-xl" />
+        <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
+      </div>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {[0, 1, 2, 3].map((i) => (
+          <SkeletonCard className="space-y-4 p-6" key={i}>
+            <Skeleton className="h-36 w-full" rounded="rounded-2xl" />
+            <Skeleton className="h-5 w-48" rounded="rounded-lg" />
+            <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
+          </SkeletonCard>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Profile page skeleton matching KPI strip + Heatmap + History */
+export function ProfilePageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-48" rounded="rounded-xl" />
+          <Skeleton className="h-3.5 w-64" rounded="rounded-md" />
+        </div>
+        <div className="flex gap-2">
+          <Skeleton className="h-10 w-28" rounded="rounded-full" />
+          <Skeleton className="h-10 w-32" rounded="rounded-full" />
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        {[0, 1, 2].map((i) => (
+          <SkeletonCard className="space-y-3 p-4" key={i}>
+            <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+            <Skeleton className="h-9 w-16" rounded="rounded-lg" />
+          </SkeletonCard>
+        ))}
+      </div>
+      <SkeletonCard>
+        <Skeleton className="h-32 w-full" rounded="rounded-2xl" />
+      </SkeletonCard>
+      <SkeletonCard className="space-y-3">
+        <Skeleton className="h-5 w-36" rounded="rounded-lg" />
+        {[0, 1, 2].map((i) => (
+          <Skeleton className="h-14 w-full" key={i} rounded="rounded-2xl" />
+        ))}
+      </SkeletonCard>
+    </div>
+  );
+}
+
+/** Pricing page skeleton */
+export function PricingPageSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-8 py-10">
+      <div className="mx-auto flex max-w-xl flex-col items-center space-y-3 text-center">
+        <Skeleton className="h-7 w-44" rounded="rounded-full" />
+        <Skeleton className="h-10 w-96 max-w-full" rounded="rounded-xl" />
+        <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        {[0, 1].map((i) => (
+          <SkeletonCard className="space-y-5 p-7" key={i}>
+            <Skeleton className="h-6 w-32" rounded="rounded-full" />
+            <Skeleton className="h-12 w-36" rounded="rounded-xl" />
+            <div className="space-y-2.5">
+              {[0, 1, 2, 3, 4].map((j) => (
+                <Skeleton className="h-4 w-full" key={j} rounded="rounded-md" />
+              ))}
+            </div>
+            <Skeleton className="h-12 w-full" rounded="rounded-full" />
+          </SkeletonCard>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Inline Exercise List skeleton (Step 3 of Workout Builder) */
+export function ExerciseListSkeleton({ rows = 5 }: { rows?: number }) {
+  return (
+    <div
+      aria-busy="true"
+      className="mx-auto w-full max-w-3xl overflow-hidden rounded-[22px] border border-black/[0.06] bg-white dark:border-white/[0.08] dark:bg-[#121417]"
+    >
+      {Array.from({ length: rows }).map((_, i) => (
+        <div
+          className="flex items-center gap-3 border-b border-black/[0.06] px-4 py-3.5 last:border-b-0 dark:border-white/[0.07]"
+          key={i}
+        >
+          <Skeleton className="h-5 w-4 shrink-0" rounded="rounded" />
+          <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-xl" />
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <Skeleton className="h-4 w-44 max-w-full" rounded="rounded-md" />
+            <Skeleton className="h-3 w-24" rounded="rounded-md" />
+          </div>
+          <Skeleton className="h-9 w-20 shrink-0" rounded="rounded-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
