@@ -311,73 +311,71 @@ export const ExercisesBrowser = () => {
       {/* Conversion Banner */}
 
       <div>
-        <div className="max-w-2xl mx-auto space-y-6">
-          {/* Header */}
-          <div>
-            <button className="btn btn-primary w-full mb-6" onClick={openExerciseSelection}>
-              {t("statistics.select_exercise")}
+        <div className="mx-auto w-full space-y-5">
+          {/* Action + Timeframe Control Bar (SmartGym / Apple HIG) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-black/[0.06] bg-white p-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:p-4">
+            <button
+              className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#1B7A5E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:scale-[0.98] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
+              onClick={openExerciseSelection}
+              type="button"
+            >
+              {selectedExercise ? selectedExercise.name : t("statistics.select_exercise")}
             </button>
+
+            <TimeframeSelector onSelect={setSelectedTimeframe} selected={selectedTimeframe} />
           </div>
 
           {/* Selected Exercise Info */}
           {selectedExercise && (
-            <div className="bg-base-100 rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-4">{selectedExercise.name}</h2>
-
-              <div className="flex flex-col gap-2 mb-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500">{t("statistics.equipment_label")}</span>
-                  <span className="text-sm">{getExerciseEquipment(selectedExercise).join(", ")}</span>
+            <div className="rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl font-bold text-[#111518] dark:text-white">{selectedExercise.name}</h2>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#5C6670] dark:text-[#8E98A3]">
+                    {getExercisePrimaryMuscles(selectedExercise).length > 0 && (
+                      <span className="rounded-full bg-[#1B7A5E]/12 px-2.5 py-1 font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
+                        {getExercisePrimaryMuscles(selectedExercise).join(", ")}
+                      </span>
+                    )}
+                    {getExerciseEquipment(selectedExercise).length > 0 && (
+                      <span className="rounded-full bg-[#F2F4F7] px-2.5 py-1 font-medium text-[#111518] dark:bg-black dark:text-[#F3F5F7]">
+                        {getExerciseEquipment(selectedExercise).join(", ")}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500">{t("statistics.primary_muscle_label")}</span>
-                  <span className="text-sm">{getExercisePrimaryMuscles(selectedExercise).join(", ")}</span>
-                </div>
-              </div>
 
-              {/* Exercise Image */}
-              <div className="bg-base-200 rounded-lg p-4 mb-4">
-                <div className="max-h-48 bg-base-200 rounded-lg flex items-center justify-center overflow-hidden aspect-video border border-gray-400 dark:border-gray-700">
-                  {selectedExercise.fullVideoImageUrl ? (
+                {selectedExercise.fullVideoImageUrl && (
+                  <button
+                    className="overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.08]"
+                    onClick={openVideoModal}
+                    type="button"
+                  >
                     <Image
                       alt={selectedExercise.name}
-                      className="object-cover cursor-pointer aspect-video scale-115 justify-center place-self-center"
-                      height={200}
-                      onClick={openVideoModal}
+                      className="h-16 w-24 object-cover"
+                      height={64}
                       src={selectedExercise.fullVideoImageUrl}
-                      width={300}
+                      width={96}
                     />
-                  ) : (
-                    <div className="text-center">
-                      <p className="text-gray-500">{t("statistics.no_image_available")}</p>
-                    </div>
-                  )}
-                </div>
+                  </button>
+                )}
               </div>
             </div>
           )}
 
-          {/* Statistics Section */}
+          {/* Stats Charts */}
           <div className="space-y-4">
-            {/* Time period selector */}
-            <div className="flex items-center justify-between bg-base-100 rounded-lg p-4">
-              <span className="hidden sm:block font-semibold">{t("statistics.title")}</span>
-              <TimeframeSelector className="bg-white" onSelect={setSelectedTimeframe} selected={selectedTimeframe} />
-            </div>
-
-            {/* Stats Charts */}
-            <div className="space-y-4">
-              {selectedExercise ? (
-                <ExerciseCharts exerciseId={selectedExercise.id} timeframe={selectedTimeframe} />
-              ) : (
-                <div className="relative gap-y-4 flex flex-col">
-                  <WeightProgressionChart data={[]} height={250} unit="kg" />
-                  <OneRepMaxChart data={[]} formula="Lombardi" formulaDescription="Classic 1RM estimation formula" height={250} unit="kg" />
-                  <VolumeChart data={[]} height={250} />
-                  <StatisticsPreviewOverlay isVisible={false} onUpgrade={handleUpgrade} />
-                </div>
-              )}
-            </div>
+            {selectedExercise ? (
+              <ExerciseCharts exerciseId={selectedExercise.id} timeframe={selectedTimeframe} />
+            ) : (
+              <div className="flex flex-col gap-y-4">
+                <WeightProgressionChart data={[]} height={260} unit="kg" />
+                <OneRepMaxChart data={[]} formula="Lombardi" formulaDescription="Classic 1RM estimation formula" height={260} unit="kg" />
+                <VolumeChart data={[]} height={260} />
+                <StatisticsPreviewOverlay isVisible={false} onUpgrade={handleUpgrade} />
+              </div>
+            )}
           </div>
         </div>
       </div>

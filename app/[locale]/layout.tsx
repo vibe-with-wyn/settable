@@ -1,5 +1,4 @@
-import { Inter, Permanent_Marker } from "next/font/google";
-import { GeistSans } from "geist/font/sans";
+import { Barlow_Semi_Condensed, Instrument_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { Providers } from "app/[locale]/providers";
 
@@ -199,16 +198,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const permanentMarker = Permanent_Marker({
-  weight: "400",
+const barlowSemiCondensed = Barlow_Semi_Condensed({
   subsets: ["latin"],
-  variable: "--font-permanent-marker",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -239,7 +239,12 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
 
   return (
     <>
-      <html className="h-full" dir="ltr" lang={locale} suppressHydrationWarning>
+      <html
+        className={cn("h-full", instrumentSans.variable, barlowSemiCondensed.variable, GeistMono.variable)}
+        dir="ltr"
+        lang={locale}
+        suppressHydrationWarning
+      >
         <head>
           <meta charSet="UTF-8" />
           <meta content="light dark" name="color-scheme" />
@@ -286,11 +291,7 @@ export default async function RootLayout({ params, children }: RootLayoutProps) 
 
         <body
           className={cn(
-            "min-h-dvh w-full bg-settable-canvas text-[#111518] dark:text-[#F3F5F7] antialiased selection:bg-[#1B7A5E]/20 dark:selection:bg-[#22A07B]/25",
-            GeistMono.variable,
-            GeistSans.variable,
-            inter.variable,
-            permanentMarker.variable,
+            "min-h-dvh w-full bg-settable-canvas font-sans text-[#111518] dark:text-[#F3F5F7] antialiased selection:bg-[#1B7A5E]/20 dark:selection:bg-[#22A07B]/25",
           )}
           suppressHydrationWarning
         >

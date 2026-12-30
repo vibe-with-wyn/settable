@@ -9,8 +9,6 @@ import { QuitWorkoutDialog } from "../../workout-builder/ui/quit-workout-dialog"
 import { type WeightUnit } from "@/shared/lib/weight-conversion";
 import { cn } from "@/shared/lib/utils";
 import { useWorkoutSession } from "@/features/workout-session/model/use-workout-session";
-import { Button } from "@/components/ui/button";
-
 
 interface WorkoutSessionHeaderProps {
   onQuitWorkout: VoidFunction;
@@ -25,8 +23,8 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
   const exercisesCompleted = getExercisesCompleted();
   const totalExercises = getTotalExercises();
   const totalVolume = getTotalVolumeInUnit(volumeUnit);
+  const progressPct = totalExercises > 0 ? Math.round((exercisesCompleted / totalExercises) * 100) : 0;
 
-  // Format time with animated colons
   const formatTimeWithAnimatedColons = (date: Date) => {
     const timeString = date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
     const parts = timeString.split(":");
@@ -43,7 +41,6 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
     return timeString;
   };
 
-  // Load volume unit preference from localStorage
   useEffect(() => {
     const savedUnit = localStorage.getItem("volumeUnit") as WeightUnit;
     if (savedUnit === "kg" || savedUnit === "lbs") {
@@ -51,14 +48,9 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
     }
   }, []);
 
-  // Save volume unit preference to localStorage
   const handleVolumeUnitChange = (unit: WeightUnit) => {
     setVolumeUnit(unit);
     localStorage.setItem("volumeUnit", unit);
-  };
-
-  const handleQuitClick = () => {
-    setShowQuitDialog(true);
   };
 
   const handleQuitWithoutSave = () => {
@@ -68,94 +60,83 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
 
   return (
     <>
-      <div className="w-full mt-2 mb-6 px-2 sm:px-6">
-        <div className="rounded-lg p-2 sm:p-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700">
-          <div className="flex items-center justify-between mb-2 sm:mb-3">
-            <span className="text-emerald-400 font-medium text-xs tracking-wide">
+      <div className="mx-auto mb-6 mt-4 w-full max-w-3xl">
+        <div className="rounded-[24px] border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:p-5">
+          {/* Top bar: live start badge + Quit pill */}
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#1B7A5E]/12 px-3 py-1 text-xs font-semibold tabular-nums text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
+              <span className="h-2 w-2 rounded-full bg-[#1B7A5E] dark:bg-[#22A07B]" />
               {t("workout_builder.session.started_at")} {formatTimeWithAnimatedColons(new Date(session?.startedAt || ""))}
-            </span>
+            </div>
 
-            <Button
-              className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-500 px-2 py-1 text-xs dark:border-red-700/40 dark:text-red-300 dark:hover:bg-red-700/10"
-              onClick={handleQuitClick}
-              variant="outline"
+            <button
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-red-500/25 bg-red-500/10 px-3.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/15 dark:text-red-400"
+              onClick={() => setShowQuitDialog(true)}
+              type="button"
             >
-              <X className="h-3 w-3 mr-1" />
+              <X className="h-3.5 w-3.5" />
               {t("workout_builder.session.quit_workout")}
-            </Button>
+            </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            {/* Card 1: Exercise Progress */}
-            <div className="bg-white dark:bg-slate-800 rounded-md p-2 border border-slate-200 dark:border-slate-700">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-5 h-5 rounded-full bg-purple-500/20 flex items-center justify-center shrink-0">
-                  <Target className="h-3 w-3 text-purple-400" />
-                </div>
-                <h3 className="text-slate-700 dark:text-white font-medium text-xs truncate">
+          {/* SmartGym-style KPI cards */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* Progress KPI */}
+            <div className="rounded-2xl bg-[#F2F4F7] p-3.5 dark:bg-black">
+              <div className="mb-2 flex items-center gap-2">
+                <Target className="h-3.5 w-3.5 text-[#1B7A5E] dark:text-[#22A07B]" />
+                <span className="truncate text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
                   {t("workout_builder.session.exercise_progress")}
-                </h3>
+                </span>
               </div>
-
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-slate-900 dark:text-white">{exercisesCompleted}</span>
-                  <span className="text-slate-400 text-sm">/ {totalExercises}</span>
-                </div>
-
-                <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-500 ease-out"
-                    style={{ width: `${(exercisesCompleted / totalExercises) * 100}%` }}
-                  />
-                </div>
-
-                <div className="text-center">
-                  <span className="text-xs text-slate-400">
-                    {Math.round((exercisesCompleted / totalExercises) * 100)}% {t("workout_builder.session.complete")}
-                  </span>
-                </div>
+              <div className="flex items-baseline justify-between tabular-nums">
+                <span className="font-display text-3xl font-bold text-[#111518] dark:text-white">
+                  {exercisesCompleted}
+                  <span className="ml-1 font-sans text-sm font-medium text-[#5C6670] dark:text-[#8E98A3]">/ {totalExercises}</span>
+                </span>
+                <span className="text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B]">{progressPct}%</span>
+              </div>
+              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.09]">
+                <div
+                  className="h-full rounded-full bg-[#1B7A5E] transition-[width] duration-300 ease-out dark:bg-[#22A07B]"
+                  style={{ width: `${progressPct}%` }}
+                />
               </div>
             </div>
 
-            {/* Card 2: Total Volume */}
-            <div className="bg-white dark:bg-slate-800 rounded-md p-2 border border-slate-200 dark:border-slate-700">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-5 h-5 rounded-full bg-orange-500/20 flex items-center justify-center shrink-0">
-                  <Weight className="h-3 w-3 text-orange-400" />
+            {/* Volume KPI with custom segmented kg/lbs toggle */}
+            <div className="rounded-2xl bg-[#F2F4F7] p-3.5 dark:bg-black">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Weight className="h-3.5 w-3.5 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
+                  <span className="truncate text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
+                    {t("workout_builder.session.total_volume")}
+                  </span>
                 </div>
-                <h3 className="text-slate-700 dark:text-white font-medium text-xs truncate">{t("workout_builder.session.total_volume")}</h3>
+
+                {/* Custom Apple HIG segmented pill (zero native select) */}
+                <div className="inline-flex rounded-full bg-black/[0.06] p-0.5 dark:bg-white/[0.08]">
+                  {(["kg", "lbs"] as WeightUnit[]).map((u) => (
+                    <button
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-[11px] font-semibold transition-colors",
+                        volumeUnit === u
+                          ? "bg-white text-[#111518] shadow-sm dark:bg-[#1E2329] dark:text-white"
+                          : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white",
+                      )}
+                      key={u}
+                      onClick={() => handleVolumeUnitChange(u)}
+                      type="button"
+                    >
+                      {u}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="text-center">
-                <div className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-                  {totalVolume.toFixed(volumeUnit === "lbs" ? 1 : 0)}
-                </div>
-                <div className="flex items-center justify-center gap-1">
-                  <button
-                    className={cn(
-                      "text-xs px-1.5 py-0.5 rounded transition-colors",
-                      volumeUnit === "kg"
-                        ? "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-100"
-                        : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300",
-                    )}
-                    onClick={() => handleVolumeUnitChange("kg")}
-                  >
-                    kg
-                  </button>
-                  <span className="text-slate-300 dark:text-slate-600">|</span>
-                  <button
-                    className={cn(
-                      "text-xs px-1.5 py-0.5 rounded transition-colors",
-                      volumeUnit === "lbs"
-                        ? "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-100"
-                        : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300",
-                    )}
-                    onClick={() => handleVolumeUnitChange("lbs")}
-                  >
-                    lbs
-                  </button>
-                </div>
+              <div className="font-display text-3xl font-bold tabular-nums text-[#111518] dark:text-white">
+                {totalVolume.toFixed(volumeUnit === "lbs" ? 1 : 0)}{" "}
+                <span className="font-sans text-sm font-medium text-[#5C6670] dark:text-[#8E98A3]">{volumeUnit}</span>
               </div>
             </div>
           </div>

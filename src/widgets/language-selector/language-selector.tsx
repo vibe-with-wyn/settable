@@ -1,83 +1,98 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useAction } from "next-safe-action/hooks";
-import { Languages } from "lucide-react";
-import { useChangeLocale, languages, useI18n } from "locales/client";
+import { Check, Languages } from "lucide-react";
+import { useChangeLocale, useCurrentLocale, languages, useI18n } from "locales/client";
 
 import { updateUserAction } from "@/entities/user/model/update-user.action";
 
-const languageFlags: Record<string, string> = {
-  en: "🇬🇧",
-  fr: "🇫🇷",
-  es: "🇪🇸",
-  "zh-CN": "🇨🇳",
-  ru: "🇷🇺",
-  pt: "🇵🇹",
+const LANGUAGE_META: Record<string, { label: string; code: string }> = {
+  en: { label: "English", code: "EN" },
+  fr: { label: "Français", code: "FR" },
+  es: { label: "Español", code: "ES" },
+  "zh-CN": { label: "中文", code: "ZH" },
+  ru: { label: "Русский", code: "RU" },
+  pt: { label: "Português", code: "PT" },
 };
 
 export function LanguageSelector() {
   const action = useAction(updateUserAction);
   const changeLocale = useChangeLocale();
-
+  const currentLocale = useCurrentLocale();
   const t = useI18n();
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [open]);
 
   const handleLanguageChange = async (newLocale: string) => {
-    // update cookie to prevent auto-detection conflicts
+    setOpen(false);
     document.cookie = `detected-locale=${newLocale}; max-age=${60 * 60 * 24 * 365}; path=/; samesite=lax`;
-
-    // change locale immediately for better UX
     changeLocale(newLocale as "en" | "fr" | "es" | "zh-CN" | "ru" | "pt");
-
-    // save to database (fire and forget)
     action.execute({ locale: newLocale });
   };
 
-  const getLanguageName = (language: string) => {
-    switch (language) {
-      case "en":
-        return "English";
-      case "fr":
-        return "Français";
-      case "es":
-        return "Español";
-      case "zh-CN":
-        return "中文";
-      case "ru":
-        return "Русский";
-      case "pt":
-        return "Português";
-      default:
-        return language;
-    }
-  };
-
   return (
-    <div className="dropdown dropdown-end">
-      <div className="tooltip tooltip-bottom" data-tip={t("commons.change_language")}>
-        <div
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#5C6670] transition-colors hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-[#F3F5F7]"
-          role="button"
-          tabIndex={0}
-        >
-          <Languages className="h-[18px] w-[18px]" />
-        </div>
-      </div>
-      <ul
-        className="dropdown-content menu menu-sm z-50 mt-2.5 rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-xl backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#15181C]/95 dark:text-[#F3F5F7]"
-        tabIndex={0}
+    <div className="relative" ref={containerRef}>
+      <button
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={t("commons.change_language")}
+        className="flex h-9 w-9 items-center justify-center rounded-full text-[#5C6670] transition-colors duration-150 hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-white"
+        onClick={() => setOpen((prev) => !prev)}
+        type="button"
       >
-        {languages.map((language) => (
-          <li className="" key={language}>
-            <button
-              className="flex items-center gap-2 text-base hover:bg-slate-200 dark:hover:bg-gray-800 rounded-lg px-3 py-2 transition-colors whitespace-nowrap min-w-fit"
-              onClick={() => handleLanguageChange(language)}
-            >
-              <span className="text-lg">{languageFlags[language]}</span>
-              <span className="text-base whitespace-nowrap">{getLanguageName(language)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+        <Languages className="h-[18px] w-[18px]" />
+      </button>
+
+      {open && (
+        <div
+          className="absolute right-0 mt-2.5 w-44 origin-top-right rounded-2xl border border-black/[0.08] bg-white/95 p-1.5 text-[#111518] shadow-2xl backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#121417]/95 dark:text-white"
+          role="menu"
+        >
+          {languages.map((language) => {
+            const meta = LANGUAGE_META[language] ?? { label: language, code: language.toUpperCase() };
+            const isSelected = currentLocale === language;
+            return (
+              <button
+                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
+                  isSelected
+                    ? "bg-[#1B7A5E]/12 font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]"
+                    : "font-medium text-[#111518] hover:bg-black/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
+                }`}
+                key={language}
+                onClick={() => handleLanguageChange(language)}
+                role="menuitemradio"
+                aria-checked={isSelected}
+                type="button"
+              >
+                <span className="flex items-center gap-2">
+                  <span className="w-6 text-[11px] font-bold tracking-wider opacity-60">{meta.code}</span>
+                  <span>{meta.label}</span>
+                </span>
+                {isSelected && <Check className="h-3.5 w-3.5" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

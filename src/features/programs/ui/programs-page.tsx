@@ -1,14 +1,12 @@
-import Image from "next/image";
-import { Crown, TrendingUp } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Dumbbell, Sparkles } from "lucide-react";
 import { Locale } from "locales/types";
 import { getI18n } from "locales/server";
 
 import { getPublicPrograms } from "../actions/get-public-programs.action";
 import { ProgramCard } from "./program-card";
 
-import { env } from "@/env";
-import { HorizontalBottomBanner, HorizontalTopBanner } from "@/components/ads";
-
+import { SettableLogo } from "@/components/brand/SettableLogo";
 
 interface ProgramsPageProps {
   locale: Locale;
@@ -20,148 +18,63 @@ export async function ProgramsPage({ locale }: ProgramsPageProps) {
 
   if (programs.length === 0) {
     return (
-      <div className="flex flex-col h-full flex-1 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-        <div className="flex flex-col items-center justify-center flex-1 p-6">
-          <div className="mb-6">
-            <Image
-              alt="Settable"
-              className="object-contain w-20 h-20"
-              height={80}
-              priority
-              src="/brand/settable-mark.svg"
-              width={80}
-            />
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center py-10 sm:py-16">
+        <div className="rounded-[28px] border border-black/[0.06] bg-white px-6 py-12 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:px-10">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1B7A5E]/12 dark:bg-[#22A07B]/18">
+            <SettableLogo className="h-9 w-9" size={36} />
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold mb-3 text-slate-800 dark:text-slate-200 text-center">
-            {t("programs.no_programs_available")}
+
+          <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">
+            {t("programs.workout_programs")}
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-center max-w-md">{t("programs.no_programs_available_description")}</p>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3] sm:text-base">
+            Multi-week strength and hypertrophy programs are being curated for Settable. Build a tailored workout in seconds or
+            import your Strong, Hevy, or FitNotes history right now.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#1B7A5E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B] !no-underline"
+              href={`/${locale}`}
+            >
+              <Dumbbell className="h-4 w-4" />
+              <span>Build a Workout</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-black/[0.09] bg-[#F2F4F7] px-5 text-sm font-semibold text-[#111518] transition-colors hover:border-[#1B7A5E]/40 dark:border-white/[0.1] dark:bg-black dark:text-white dark:hover:border-[#22A07B]/40 !no-underline"
+              href={`/${locale}/nutrition`}
+            >
+              <Sparkles className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+              <span>Open Nutrition</span>
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <main className="flex flex-col bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-      {/* Hero Section - Style Apple moderne */}
-      {(env.NEXT_PUBLIC_TOP_PROGRAMS_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_TOP_PROGRAMS_PLACEMENT_ID) && (
-        <HorizontalTopBanner
-          adSlot={env.NEXT_PUBLIC_TOP_PROGRAMS_BANNER_AD_SLOT}
-          ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_TOP_PROGRAMS_PLACEMENT_ID}
-        />
-      )}
-      <header className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#4F8EF7] via-[#4F8EF7] to-[#25CB78]" />
-        <div className="absolute inset-0 opacity-30">
-          <div
-            className="w-full h-full"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-            }}
-          />
-        </div>
-
-        <div className="relative p-6 sm:p-8">
-          <div className="flex items-start justify-between">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-3">
-                <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("programs.workout_programs")}</h1>
-                <div className="relative">
-                  <span className="bg-yellow-400 text-black px-3 py-1 rounded-full text-xs font-bold shadow-lg">{t("commons.new")}</span>
-                  <div className="absolute -inset-1 bg-yellow-400/20 rounded-full animate-ping" />
-                </div>
-              </div>
-              <p className="text-white/90 text-base sm:text-lg leading-relaxed max-w-lg">{t("programs.workout_programs_description")}</p>
-            </div>
-
-            <div className="relative ml-4">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 relative">
-                <Image
-                  alt="Settable"
-                  className="object-contain w-full h-full"
-                  height={80}
-                  priority
-                  src="/brand/settable-mark.svg"
-                  width={80}
-                />
-                <div className="absolute -top-2 -right-2 bg-yellow-400 rounded-full p-1.5 shadow-lg">
-                  <Crown className="text-black w-3 h-3" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div className="mx-auto w-full max-w-4xl space-y-8 py-6 sm:py-10">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-4xl">
+          {t("programs.workout_programs")}
+        </h1>
+        <p className="max-w-2xl text-sm text-[#5C6670] dark:text-[#8E98A3] sm:text-base">
+          {t("programs.workout_programs_description")}
+        </p>
       </header>
 
-      <section className="flex-1 p-4 sm:p-6 space-y-8">
-        {/* Programs Grid */}
-        {programs.length > 0 && (
-          <div>
-            <h2 className="sr-only">{t("programs.available_programs")}</h2>
-
-            {/* Grille asymétrique mobile-first */}
-            <div aria-label={t("programs.workout_programs")} className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6" role="list">
-              {programs.map((program, index) => (
-                <article
-                  className={"relative animate-fade-in-up"}
-                  key={program.id}
-                  role="listitem"
-                  style={{
-                    animationDelay: `${index * 100}ms`,
-                    animationFillMode: "both",
-                  }}
-                >
-                  <ProgramCard locale={locale} program={program} size={index === 0 ? "medium" : "medium"} />
-                </article>
-              ))}
-            </div>
-
-            {/* Coming Soon Section - Style plus moderne */}
-            <aside className="mt-12 relative">
-              <div className="bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-3 sm:p-8 text-center relative">
-                <div className="absolute -top-2 -right-2 sm:top-4 sm:right-4">
-                  <Image
-                    alt="Settable"
-                    className="object-contain w-10 h-10 sm:w-12 sm:h-12 opacity-60"
-                    height={48}
-                    src="/brand/settable-mark.svg"
-                    width={48}
-                  />
-                </div>
-
-                {(env.NEXT_PUBLIC_BOTTOM_PROGRAMS_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_PROGRAMS_PLACEMENT_ID) && (
-                  <HorizontalBottomBanner
-                    adSlot={env.NEXT_PUBLIC_BOTTOM_PROGRAMS_BANNER_AD_SLOT}
-                    ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_BOTTOM_PROGRAMS_PLACEMENT_ID}
-                  />
-                )}
-
-                <div className="flex items-center justify-center gap-3 mb-4">
-                  <TrendingUp className="text-[#4F8EF7] w-6 h-6" />
-                  <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200">{t("programs.more_programs_coming_title")}</h3>
-                </div>
-
-                <p className="text-slate-600 dark:text-slate-400 mb-6 max-w-md mx-auto leading-relaxed">
-                  {t("programs.more_programs_coming_description")}
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <span className="bg-[#4F8EF7]/10 text-[#4F8EF7] px-4 py-2 rounded-full font-medium border border-[#4F8EF7]/20 transition-all duration-200 hover:bg-[#4F8EF7]/20">
-                    {t("programs.coming_strength")}
-                  </span>
-                  <span className="bg-[#25CB78]/10 text-[#25CB78] px-4 py-2 rounded-full font-medium border border-[#25CB78]/20 transition-all duration-200 hover:bg-[#25CB78]/20">
-                    {t("programs.coming_cardio")}
-                  </span>
-                  <span className="bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 px-4 py-2 rounded-full font-medium border border-purple-200 dark:border-purple-800 transition-all duration-200 hover:bg-purple-200 dark:hover:bg-purple-900/50">
-                    {t("programs.coming_yoga")}
-                  </span>
-                </div>
-              </div>
-            </aside>
-          </div>
-        )}
+      <section>
+        <h2 className="sr-only">{t("programs.available_programs")}</h2>
+        <div aria-label={t("programs.workout_programs")} className="grid grid-cols-1 gap-5 sm:grid-cols-2" role="list">
+          {programs.map((program) => (
+            <article key={program.id} role="listitem">
+              <ProgramCard locale={locale} program={program} size="medium" />
+            </article>
+          ))}
+        </div>
       </section>
-    </main>
+    </div>
   );
 }

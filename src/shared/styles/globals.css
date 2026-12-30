@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 @import "./additional-styles/utility-patterns.css";
 @import "./additional-styles/highlights.css";
 
@@ -8,12 +7,24 @@
 
 @plugin "daisyui";
 
+@layer base {
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
 /* Google AdSense Styles - Prevent "No slot size for availableWidth=0" error */
 
 :root {
   color-scheme: light;
   accent-color: #1b7a5e;
-  --font-sans: "Plus Jakarta Sans", sans-serif;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
   --text-sm: 0.875rem;
@@ -125,19 +136,19 @@
 .dark {
   color-scheme: dark;
   accent-color: #22a07b;
-  /* Settable 60/30/10 Brand Tokens (Dark — SmartGym OLED Canvas) */
-  --color-base-100: #15181c;
-  --color-base-200: #0b0d0f;
-  --color-base-300: #1e2329;
-  --color-base-content: #f3f5f7;
+  /* Settable 60/30/10 Brand Tokens (Dark — SmartGym Pure OLED Canvas) */
+  --color-base-100: #121417;
+  --color-base-200: #000000;
+  --color-base-300: #1a1d22;
+  --color-base-content: #f5f7f9;
   --color-primary: #22a07b;
-  --color-primary-content: #06140f;
-  --color-secondary: #15181c;
-  --color-secondary-content: #f3f5f7;
+  --color-primary-content: #05130e;
+  --color-secondary: #121417;
+  --color-secondary-content: #f5f7f9;
   --color-accent: #22a07b;
-  --color-accent-content: #06140f;
-  --color-neutral: #15181c;
-  --color-neutral-content: #f3f5f7;
+  --color-accent-content: #05130e;
+  --color-neutral: #121417;
+  --color-neutral-content: #f5f7f9;
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -332,7 +343,7 @@
 }
 
 .dark .bg-settable-canvas {
-  background-color: #0b0d0f;
+  background-color: #000000;
 }
 
 @keyframes fade-in-up {

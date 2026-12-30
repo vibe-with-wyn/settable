@@ -207,7 +207,7 @@ export function PremiumUpgradeCard() {
 
                 <h3 className="text-2xl font-bold text-[#161A1D] dark:text-[#F1F3F5]">Settable Free</h3>
                 <div className="mt-3 flex items-baseline gap-1 tabular-nums">
-                  <span className="text-4xl font-extrabold text-[#161A1D] dark:text-[#F1F3F5]">$0</span>
+                  <span className="font-display text-5xl font-bold text-[#161A1D] dark:text-[#F1F3F5]">$0</span>
                   <span className="text-sm text-[#5C6670] dark:text-[#9AA4AE]">/ forever</span>
                 </div>
                 <p className="mt-2 text-sm text-[#5C6670] dark:text-[#9AA4AE]">
@@ -247,7 +247,7 @@ export function PremiumUpgradeCard() {
 
                 <h3 className="text-2xl font-bold text-[#161A1D] dark:text-[#F1F3F5]">Settable Pro</h3>
                 <div className="mt-3 flex items-baseline gap-1 tabular-nums">
-                  <span className="text-4xl font-extrabold text-[#161A1D] dark:text-[#F1F3F5]">
+                  <span className="font-display text-5xl font-bold text-[#161A1D] dark:text-[#F1F3F5]">
                     {plansLoading && proCheckoutEnabled ? "..." : formatPrice(currentPrice)}
                   </span>
                   <span className="text-sm text-[#5C6670] dark:text-[#9AA4AE]">/{currentPeriod}</span>
