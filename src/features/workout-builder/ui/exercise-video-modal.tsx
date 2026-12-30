@@ -13,6 +13,7 @@ import { TimeframeSelector } from "@/features/statistics/components/TimeframeSel
 import { getExerciseAttributesValueOf } from "@/entities/exercise/shared/muscles";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const ExerciseCharts = dynamic(
@@ -75,10 +76,10 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
-      <DialogContent className="max-h-[86dvh] max-w-2xl gap-0 overflow-y-auto p-0">
-        <DialogHeader className="border-b border-black/[0.06] px-6 py-5 dark:border-white/[0.08]">
+      <DialogContent className="flex max-h-[86dvh] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:p-0">
+        <DialogHeader className="shrink-0 border-b border-black/[0.06] px-6 py-5 pr-14 dark:border-white/[0.08] sm:px-7">
           <DialogTitle className="flex flex-col gap-2.5 text-left">
-            <span className="pr-8">{title}</span>
+            <span>{title}</span>
             <div className="flex flex-wrap gap-1.5">
               {type.map((type) => renderBadge(type, badgeColors.TYPE))}
               {pMuscles.map((pMuscle) => renderBadge(pMuscle, badgeColors.PRIMARY_MUSCLE))}
@@ -88,9 +89,10 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
             </div>
           </DialogTitle>
         </DialogHeader>
-        {/* @ts-expect-error Tabs shadcn */}
-        <Tabs className="flex-1" onValueChange={setActiveTab} value={activeTab}>
-          <div className="px-6 pt-4">
+        <ScrollArea className="min-h-0 flex-1" viewportClassName="max-h-[calc(86dvh-108px)]">
+          {/* @ts-expect-error Tabs shadcn */}
+          <Tabs className="flex-1" onValueChange={setActiveTab} value={activeTab}>
+            <div className="px-6 pt-5 sm:px-7">
             <TabsList className="grid w-full grid-cols-2 rounded-xl bg-[#F2F4F7] p-1 dark:bg-black">
               <TabsTrigger
                 className="flex min-h-[38px] items-center justify-center gap-2 rounded-lg text-xs font-semibold data-[state=active]:bg-white data-[state=active]:text-[#1B7A5E] data-[state=active]:shadow-sm dark:data-[state=active]:bg-[#1A1D22] dark:data-[state=active]:text-[#22A07B]"
@@ -169,6 +171,7 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
             </div>
           </TabsContent>
         </Tabs>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );

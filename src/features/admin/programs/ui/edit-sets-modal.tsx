@@ -10,6 +10,8 @@ import { updateExerciseSets } from "../actions/update-exercise-sets.action";
 import { AVAILABLE_WORKOUT_SET_TYPES, MAX_WORKOUT_SET_COLUMNS, WORKOUT_SET_UNITS_TUPLE } from "@/shared/constants/workout-set-types";
 import { asJsonArray } from "@/shared/lib/json-array";
 import { WorkoutSetType, WorkoutSetUnit } from "@/features/workout-session/types/workout-set";
+import { SimpleSelect } from "@/components/ui/simple-select";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader } from "@/components/ui/loader";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -171,17 +173,13 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
               type="number"
               value={set.valuesInt[columnIndex] ?? ""}
             />
-            <select
-              className="select select-bordered select-sm w-1/2 font-semibold"
-              onChange={(e) => handleUnitChange(setIndex, columnIndex, e.target.value as WorkoutSetUnit)}
+            <SimpleSelect
+              aria-label="Unité"
+              className="min-h-[36px] w-1/2 py-1.5 text-xs font-semibold"
+              onValueChange={(value) => handleUnitChange(setIndex, columnIndex, value as WorkoutSetUnit)}
+              options={WORKOUT_SET_UNITS_TUPLE.map((unit) => ({ value: unit, label: unit }))}
               value={set.units[columnIndex] ?? "kg"}
-            >
-              {WORKOUT_SET_UNITS_TUPLE.map((unit) => (
-                <option key={unit} value={unit}>
-                  {unit}
-                </option>
-              ))}
-            </select>
+            />
           </div>
         );
       case "REPS":
@@ -241,7 +239,7 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
           <DialogTitle>Éditer les séries - {exercise.exercise.name}</DialogTitle>
         </DialogHeader>
 
-        <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain pr-1">
+        <ScrollArea className="min-h-0 flex-1" viewportClassName="space-y-4 pr-3">
           {sets.map((set, setIndex) => (
             <div className="card bg-base-200 shadow-sm" key={set.id || setIndex}>
               <div className="card-body p-4">
@@ -269,17 +267,16 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
                       return (
                         <div className="space-y-2" key={columnIndex}>
                           <div className="flex items-center gap-1">
-                            <select
-                              className="select select-bordered select-sm font-semibold flex-1"
-                              onChange={(e) => handleTypeChange(setIndex, columnIndex, e.target.value as WorkoutSetType)}
+                            <SimpleSelect
+                              aria-label="Type de série"
+                              className="min-h-[36px] flex-1 py-1.5 text-xs font-semibold"
+                              onValueChange={(value) => handleTypeChange(setIndex, columnIndex, value as WorkoutSetType)}
+                              options={availableTypes.map((availableType) => ({
+                                value: availableType,
+                                label: getTypeLabel(availableType),
+                              }))}
                               value={type}
-                            >
-                              {availableTypes.map((availableType) => (
-                                <option key={availableType} value={availableType}>
-                                  {getTypeLabel(availableType)}
-                                </option>
-                              ))}
-                            </select>
+                            />
                             {set.types.length > 1 && (
                               <button
                                 className="btn btn-sm btn-error btn-outline"
@@ -314,7 +311,7 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
             <Plus className="h-4 w-4" />
             Ajouter une série
           </Button>
-        </div>
+        </ScrollArea>
 
         <DialogFooter>
           <Button disabled={isSaving} onClick={() => onOpenChange(false)} type="button" variant="secondary">

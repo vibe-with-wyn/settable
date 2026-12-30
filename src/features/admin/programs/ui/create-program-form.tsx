@@ -9,6 +9,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { createProgram } from "../actions/create-program.action";
 
+import { SimpleSelect } from "@/components/ui/simple-select";
+
 const programSchema = z.object({
   // Step 1: Basic info
   title: z.string().min(1, "Le titre est requis"),
@@ -318,32 +320,28 @@ export function CreateProgramForm({ currentStep, onStepComplete, onSuccess, onCa
               <label className="label" htmlFor="level">
                 <span className="label-text">Niveau</span>
               </label>
-              <select
-                className="select select-bordered"
-                defaultValue={ProgramLevel.BEGINNER}
-                onChange={(e) => setValue("level", e.target.value as ProgramLevel)}
-              >
-                <option value={ProgramLevel.BEGINNER}>Débutant</option>
-                <option value={ProgramLevel.INTERMEDIATE}>Intermédiaire</option>
-                <option value={ProgramLevel.ADVANCED}>Avancé</option>
-                <option value={ProgramLevel.EXPERT}>Expert</option>
-              </select>
+              <SimpleSelect
+                aria-label="Niveau"
+                onValueChange={(value) => setValue("level", value as ProgramLevel)}
+                options={[
+                  { value: ProgramLevel.BEGINNER, label: "Débutant" },
+                  { value: ProgramLevel.INTERMEDIATE, label: "Intermédiaire" },
+                  { value: ProgramLevel.ADVANCED, label: "Avancé" },
+                  { value: ProgramLevel.EXPERT, label: "Expert" },
+                ]}
+                value={watch("level") || ProgramLevel.BEGINNER}
+              />
             </div>
             <div className="form-control">
               <label className="label" htmlFor="type">
                 <span className="label-text">Type</span>
               </label>
-              <select
-                className="select select-bordered"
-                defaultValue={ExerciseAttributeValueEnum.STRENGTH}
-                onChange={(e) => setValue("type", e.target.value as ExerciseAttributeValueEnum)}
-              >
-                {TYPE_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
+              <SimpleSelect
+                aria-label="Type"
+                onValueChange={(value) => setValue("type", value as ExerciseAttributeValueEnum)}
+                options={TYPE_OPTIONS}
+                value={watch("type") || ExerciseAttributeValueEnum.STRENGTH}
+              />
             </div>
           </div>
         </div>

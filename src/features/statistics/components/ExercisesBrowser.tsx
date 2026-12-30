@@ -24,6 +24,7 @@ import { useUserSubscription } from "@/features/ads/hooks/useUserSubscription";
 import { ExerciseWithAttributes } from "@/entities/exercise/types/exercise.types";
 import { getExerciseAttributesValueOf } from "@/entities/exercise/shared/muscles";
 import { SimpleSelect, SelectOption } from "@/components/ui/simple-select";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -139,13 +140,13 @@ const ExerciseSelectionModal: React.FC<{
       }}
       open={isOpen}
     >
-      <DialogContent className="flex max-h-[86dvh] max-w-2xl flex-col gap-4 overflow-hidden p-5 sm:p-6">
-        <DialogHeader>
+      <DialogContent className="flex max-h-[86dvh] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:p-0">
+        <DialogHeader className="shrink-0 border-b border-black/[0.06] px-6 py-5 pr-14 dark:border-white/[0.08] sm:px-7">
           <DialogTitle>{t("statistics.select_exercise")}</DialogTitle>
         </DialogHeader>
 
         {/* Filters */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid shrink-0 grid-cols-1 gap-3 border-b border-black/[0.06] px-6 py-4 dark:border-white/[0.08] sm:grid-cols-2 sm:px-7">
           <SimpleSelect
             aria-label="Filter by equipment"
             className="w-full"
@@ -174,7 +175,7 @@ const ExerciseSelectionModal: React.FC<{
         </div>
 
         {/* Exercise List */}
-        <div className="flex-1 overflow-y-auto overscroll-contain pr-1">
+        <ScrollArea className="min-h-0 flex-1" viewportClassName="max-h-[calc(86dvh-236px)] px-6 py-5 sm:px-7">
           {isLoading && <ExerciseListSkeleton rows={5} />}
 
           {error && (
@@ -222,7 +223,7 @@ const ExerciseSelectionModal: React.FC<{
               })}
             </div>
           )}
-        </div>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );

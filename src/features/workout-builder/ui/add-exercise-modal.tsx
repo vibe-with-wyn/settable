@@ -14,6 +14,7 @@ import { getExercisesByMuscleAction } from "../actions/get-exercises-by-muscle.a
 import { FavoriteButton } from "@/features/workout-builder/ui/favorite-button";
 import { useFavoritesModal } from "@/features/workout-builder/hooks/use-favorites-modal";
 import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SettableLogo } from "@/components/brand/SettableLogo";
@@ -101,9 +102,9 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
       }}
       open={isOpen}
     >
-      <DialogContent className="flex max-h-[88dvh] max-w-2xl flex-col gap-0 overflow-hidden p-0">
+      <DialogContent className="flex max-h-[88dvh] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:p-0">
         {/* Clean Apple HIG / SmartGym OLED Header */}
-        <DialogHeader className="border-b border-black/[0.06] px-6 py-5 dark:border-white/[0.08]">
+        <DialogHeader className="shrink-0 border-b border-black/[0.06] px-6 py-5 pr-14 dark:border-white/[0.08] sm:px-7">
           <DialogTitle className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/12 dark:bg-[#22A07B]/18">
               <SettableLogo className="h-5 w-5" size={20} />
@@ -113,7 +114,10 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
         </DialogHeader>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain bg-[#F2F4F7]/60 p-4 dark:bg-black/45 sm:p-5">
+        <ScrollArea
+          className="min-h-0 flex-1 bg-[#F2F4F7]/60 dark:bg-black/45"
+          viewportClassName="max-h-[calc(88dvh-152px)] p-5 sm:p-6"
+        >
           {isLoading ? (
             <ExerciseListSkeleton rows={5} />
           ) : (
@@ -268,9 +272,9 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
               ))}
             </div>
           )}
-        </div>
+        </ScrollArea>
 
-        <DialogFooter className="border-t border-black/[0.06] px-6 py-4 dark:border-white/[0.08]">
+        <DialogFooter className="shrink-0 border-t border-black/[0.06] px-6 py-4 dark:border-white/[0.08] sm:px-7">
           <Button className="w-full sm:w-auto" onClick={onClose} type="button" variant="secondary">
             {t("commons.close")}
           </Button>

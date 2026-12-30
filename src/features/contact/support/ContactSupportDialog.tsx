@@ -67,7 +67,7 @@ export const ContactSupportDialog = (props: ContactSupportDialogProps) => {
             .
           </DialogDescription>
         </DialogHeader>
-        <Form className="flex flex-col gap-4" form={form} onSubmit={async (v) => onSubmit(v)}>
+        <Form className="flex flex-col gap-5" form={form} onSubmit={async (v) => onSubmit(v)}>
           {email ? null : (
             <FormField
               control={form.control}
