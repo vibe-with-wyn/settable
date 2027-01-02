@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, useCallback, useMemo, useEffect } from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { Search } from "lucide-react";
+import { Lock, Search } from "lucide-react";
 import debounce from "lodash.debounce";
-import { useI18n } from "locales/client";
+import { useCurrentLocale, useI18n } from "locales/client";
 import { useQuery } from "@tanstack/react-query";
 import { ExerciseAttributeNameEnum, ExerciseAttributeValueEnum } from "@prisma/client";
 
 import { getAttributeValueLabel } from "@/shared/lib/attribute-value-translation";
+import { paths } from "@/shared/constants/paths";
 import { StatisticsTimeframe } from "@/shared/constants/statistics";
 import { ExerciseVideoModal } from "@/features/workout-builder/ui/exercise-video-modal";
 import { WorkoutBuilderExerciseWithAttributes } from "@/features/workout-builder/types";
@@ -17,17 +18,17 @@ import { EQUIPMENT_CONFIG } from "@/features/workout-builder/model/equipment-con
 import { WeightProgressionChart } from "@/features/statistics/components/WeightProgressionChart";
 import { VolumeChart } from "@/features/statistics/components/VolumeChart";
 import { TimeframeSelector } from "@/features/statistics/components/TimeframeSelector";
-import { StatisticsPreviewOverlay } from "@/features/statistics/components/StatisticsPreviewOverlay";
 import { OneRepMaxChart } from "@/features/statistics/components/OneRepMaxChart";
 import { ExerciseCharts } from "@/features/statistics/components/ExerciseStatisticsTab";
-import { useUserSubscription } from "@/features/ads/hooks/useUserSubscription";
+import { useSession } from "@/features/auth/lib/auth-client";
 import { ExerciseWithAttributes } from "@/entities/exercise/types/exercise.types";
 import { getExerciseAttributesValueOf } from "@/entities/exercise/shared/muscles";
 import { SimpleSelect, SelectOption } from "@/components/ui/simple-select";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ExerciseListSkeleton } from "@/components/ui/page-skeletons";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 // API service for fetching exercises
 const fetchExercises = async (params: { page?: number; limit?: number; search?: string; muscle?: string; equipment?: string }) => {
@@ -233,21 +234,61 @@ export const ExercisesBrowser = () => {
   const [selectedExercise, setSelectedExercise] = useState<ExerciseWithAttributes | null>(null);
   const [showExerciseModal, setShowExerciseModal] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authModalDismissed, setAuthModalDismissed] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [selectedTimeframe, setSelectedTimeframe] = useState<StatisticsTimeframe>("8weeks");
-  const { isPremium } = useUserSubscription();
+  const { data: session, isPending: isSessionPending } = useSession();
+  const locale = useCurrentLocale();
   const t = useI18n();
+
+  const isAuthenticated = Boolean(session?.user);
+  const statisticsRedirect = encodeURIComponent(`/${locale}/statistics`);
+  const signInHref = `/${locale}/${paths.signIn}?redirect=${statisticsRedirect}`;
+  const signUpHref = `/${locale}/${paths.signUp}?redirect=${statisticsRedirect}`;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Show sign-in blocker modal automatically when an unauthenticated visitor lands on Statistics
+  useEffect(() => {
+    if (!mounted) return;
+    if (!isSessionPending && !isAuthenticated && !authModalDismissed) {
+      setShowAuthModal(true);
+    }
+    if (isAuthenticated) {
+      setShowAuthModal(false);
+    }
+  }, [mounted, isSessionPending, isAuthenticated, authModalDismissed]);
 
   const handleExerciseSelect = (exercise: ExerciseWithAttributes) => {
     setSelectedExercise(exercise);
   };
 
   const openExerciseSelection = () => {
+    if (!isAuthenticated) {
+      setShowAuthModal(true);
+      return;
+    }
     setShowExerciseModal(true);
   };
 
   const openVideoModal = () => {
     setShowVideoModal(true);
   };
+
+  const handleAuthModalOpenChange = (open: boolean) => {
+    setShowAuthModal(open);
+    if (!open) {
+      setAuthModalDismissed(true);
+    }
+  };
+
+  const handleAuthRequired = useCallback(() => {
+    setAuthModalDismissed(false);
+    setShowAuthModal(true);
+  }, []);
 
   const getExerciseEquipment = (exercise: ExerciseWithAttributes) => {
     const equipments = getExerciseAttributesValueOf(exercise, ExerciseAttributeNameEnum.EQUIPMENT);
@@ -301,17 +342,8 @@ export const ExercisesBrowser = () => {
     };
   };
 
-  const router = useRouter();
-
-  const handleUpgrade = () => {
-    router.push("/premium");
-    console.log("Upgrade clicked");
-  };
-
   return (
     <>
-      {/* Conversion Banner */}
-
       <div>
         <div className="mx-auto w-full space-y-5">
           {/* Action + Timeframe Control Bar (SmartGym / Apple HIG) */}
@@ -327,15 +359,44 @@ export const ExercisesBrowser = () => {
             <TimeframeSelector onSelect={setSelectedTimeframe} selected={selectedTimeframe} />
           </div>
 
+          {/* Calm inline sign-in prompt if guest dismissed the blocker modal */}
+          {mounted && !isSessionPending && !isAuthenticated && (
+            <div className="flex flex-col items-start justify-between gap-3 rounded-[22px] border border-black/[0.06] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:flex-row sm:items-center">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black/[0.05] text-[#5C6670] dark:bg-white/[0.07] dark:text-[#8E98A3]">
+                  <Lock className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-[#111518] dark:text-white">Sign in to view your exercise statistics</p>
+                  <p className="text-xs text-[#5C6670] dark:text-[#8E98A3]">
+                    Your weight progression, estimated 1RM, and weekly volume sync with your account.
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <Button asChild size="small" variant="secondary">
+                  <Link className="!no-underline" href={signUpHref}>
+                    {t("commons.signup")}
+                  </Link>
+                </Button>
+                <Button asChild size="small">
+                  <Link className="!no-underline" href={signInHref}>
+                    {t("commons.login")}
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          )}
+
           {/* Selected Exercise Info */}
-          {selectedExercise && (
+          {selectedExercise && isAuthenticated && (
             <div className="rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#111518] dark:text-white">{selectedExercise.name}</h2>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#5C6670] dark:text-[#8E98A3]">
                     {getExercisePrimaryMuscles(selectedExercise).length > 0 && (
-                      <span className="rounded-full bg-[#1B7A5E]/12 px-2.5 py-1 font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
+                      <span className="rounded-full bg-[#1B7A5E]/[0.12] px-2.5 py-1 font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
                         {getExercisePrimaryMuscles(selectedExercise).join(", ")}
                       </span>
                     )}
@@ -368,19 +429,54 @@ export const ExercisesBrowser = () => {
 
           {/* Stats Charts */}
           <div className="space-y-4">
-            {selectedExercise ? (
-              <ExerciseCharts exerciseId={selectedExercise.id} timeframe={selectedTimeframe} />
+            {selectedExercise && isAuthenticated ? (
+              <ExerciseCharts
+                enabled={isAuthenticated}
+                exerciseId={selectedExercise.id}
+                onAuthRequired={handleAuthRequired}
+                timeframe={selectedTimeframe}
+              />
             ) : (
               <div className="flex flex-col gap-y-4">
                 <WeightProgressionChart data={[]} height={260} unit="kg" />
                 <OneRepMaxChart data={[]} formula="Lombardi" formulaDescription="Classic 1RM estimation formula" height={260} unit="kg" />
                 <VolumeChart data={[]} height={260} />
-                <StatisticsPreviewOverlay isVisible={false} onUpgrade={handleUpgrade} />
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {/* Apple HIG Sign-In Blocker Modal */}
+      <Dialog onOpenChange={handleAuthModalOpenChange} open={showAuthModal}>
+        <DialogContent className="max-w-[400px]">
+          <DialogHeader>
+            <DialogTitle>Sign in to view statistics</DialogTitle>
+            <DialogDescription>
+              Create a free account or sign in to track your weight progression, estimated 1RM, and weekly volume across workouts.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex flex-col gap-2 pt-1">
+            <Button asChild autoFocus className="w-full" size="large">
+              <Link className="!no-underline" href={signInHref}>
+                {t("commons.login")}
+              </Link>
+            </Button>
+            <Button asChild className="w-full" size="large" variant="secondary">
+              <Link className="!no-underline" href={signUpHref}>
+                {t("register_title")}
+              </Link>
+            </Button>
+            <Link
+              className="mt-1 py-1.5 text-center text-xs font-medium text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white !no-underline"
+              href={`/${locale}`}
+            >
+              Back to workouts
+            </Link>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Modals - Outside the main container */}
       <ExerciseSelectionModal
