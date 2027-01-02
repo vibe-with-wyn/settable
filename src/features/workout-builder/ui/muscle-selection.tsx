@@ -24,56 +24,6 @@ interface MuscleSelectionProps {
   selectedEquipment: ExerciseAttributeValueEnum[];
 }
 
-const ALL_MUSCLE_OPTIONS: ExerciseAttributeValueEnum[] = [
-  ExerciseAttributeValueEnum.CHEST,
-  ExerciseAttributeValueEnum.BACK,
-  ExerciseAttributeValueEnum.SHOULDERS,
-  ExerciseAttributeValueEnum.BICEPS,
-  ExerciseAttributeValueEnum.TRICEPS,
-  ExerciseAttributeValueEnum.ABDOMINALS,
-  ExerciseAttributeValueEnum.OBLIQUES,
-  ExerciseAttributeValueEnum.QUADRICEPS,
-  ExerciseAttributeValueEnum.HAMSTRINGS,
-  ExerciseAttributeValueEnum.GLUTES,
-  ExerciseAttributeValueEnum.CALVES,
-  ExerciseAttributeValueEnum.TRAPS,
-  ExerciseAttributeValueEnum.FOREARMS,
-];
-
-const SPLIT_PRESETS: { label: string; muscles: ExerciseAttributeValueEnum[] }[] = [
-  {
-    label: "Push",
-    muscles: [ExerciseAttributeValueEnum.CHEST, ExerciseAttributeValueEnum.SHOULDERS, ExerciseAttributeValueEnum.TRICEPS],
-  },
-  {
-    label: "Pull",
-    muscles: [ExerciseAttributeValueEnum.BACK, ExerciseAttributeValueEnum.BICEPS, ExerciseAttributeValueEnum.FOREARMS],
-  },
-  {
-    label: "Legs",
-    muscles: [
-      ExerciseAttributeValueEnum.QUADRICEPS,
-      ExerciseAttributeValueEnum.HAMSTRINGS,
-      ExerciseAttributeValueEnum.GLUTES,
-      ExerciseAttributeValueEnum.CALVES,
-    ],
-  },
-  {
-    label: "Core",
-    muscles: [ExerciseAttributeValueEnum.ABDOMINALS, ExerciseAttributeValueEnum.OBLIQUES],
-  },
-  {
-    label: "Full Body",
-    muscles: [
-      ExerciseAttributeValueEnum.CHEST,
-      ExerciseAttributeValueEnum.BACK,
-      ExerciseAttributeValueEnum.SHOULDERS,
-      ExerciseAttributeValueEnum.QUADRICEPS,
-      ExerciseAttributeValueEnum.ABDOMINALS,
-    ],
-  },
-];
-
 const MuscleIllustration = ({
   selectedMuscles,
   onToggleMuscle,
@@ -94,7 +44,7 @@ const MuscleIllustration = ({
 
   return (
     <svg
-      className="h-auto w-full max-w-[460px] md:max-h-[max(19rem,calc(100dvh-25rem))]"
+      className="h-auto w-full max-w-[440px] md:max-h-[max(18rem,calc(100dvh-22rem))]"
       id="muscle-illustration"
       viewBox="0 0 535 462"
       xmlns="http://www.w3.org/2000/svg"
@@ -1276,81 +1226,42 @@ export function MuscleSelection({ onToggleMuscle, onSetMuscles, selectedMuscles 
       .join(" ");
   };
 
-  const isPresetActive = (presetMuscles: ExerciseAttributeValueEnum[]) =>
-    presetMuscles.length === selectedMuscles.length && presetMuscles.every((m) => selectedMuscles.includes(m));
-
-  const applyPreset = (presetMuscles: ExerciseAttributeValueEnum[]) => {
-    if (onSetMuscles) {
-      onSetMuscles(isPresetActive(presetMuscles) ? [] : presetMuscles);
-    } else {
-      presetMuscles.forEach((m) => {
-        if (!selectedMuscles.includes(m)) onToggleMuscle(m);
-      });
-    }
-  };
-
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4">
+    <div className="mx-auto w-full max-w-3xl">
       <div className="rounded-[24px] border border-black/[0.06] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:px-8 sm:py-6">
-        {/* Quick split presets */}
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-1.5">
-          {SPLIT_PRESETS.map((preset) => {
-            const active = isPresetActive(preset.muscles);
-            return (
-              <button
-                aria-pressed={active}
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
-                  active
-                    ? "border-[#1B7A5E] bg-[#1B7A5E] text-white dark:border-[#22A07B] dark:bg-[#22A07B] dark:text-[#05130e]"
-                    : "border-black/[0.08] bg-[#F2F4F7]/70 text-[#424B54] hover:border-[#1B7A5E]/40 hover:text-[#111518] dark:border-white/[0.09] dark:bg-black/50 dark:text-[#C8D0D8] dark:hover:border-[#22A07B]/45 dark:hover:text-white",
-                )}
-                key={preset.label}
-                onClick={() => applyPreset(preset.muscles)}
-                type="button"
-              >
-                {preset.label}
-              </button>
-            );
-          })}
-          {selectedMuscles.length > 0 && onSetMuscles && (
-            <button
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white"
-              onClick={() => onSetMuscles([])}
-              type="button"
-            >
-              <X className="h-3 w-3" />
-              <span>Clear</span>
-            </button>
-          )}
-        </div>
-
         <div className="flex justify-center">
           <MuscleIllustration onToggleMuscle={onToggleMuscle} selectedMuscles={selectedMuscles} />
         </div>
 
-        {/* Accessible 1-tap muscle chips (for phones & keyboard users) */}
-        <div aria-label="Muscle groups" className="mt-5 flex flex-wrap items-center justify-center gap-1.5" role="group">
-          {ALL_MUSCLE_OPTIONS.map((muscle) => {
-            const active = selectedMuscles.includes(muscle);
-            return (
-              <button
-                aria-pressed={active}
-                className={cn(
-                  "inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
-                  active
-                    ? "border-[#1B7A5E]/40 bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:border-[#22A07B]/45 dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]"
-                    : "border-black/[0.06] bg-[#F2F4F7]/50 text-[#5C6670] hover:border-black/[0.15] hover:text-[#111518] dark:border-white/[0.07] dark:bg-black/40 dark:text-[#8E98A3] dark:hover:border-white/[0.16] dark:hover:text-white",
-                )}
-                key={muscle}
-                onClick={() => onToggleMuscle(muscle)}
-                type="button"
-              >
-                <span>{formatMuscleName(muscle)}</span>
-                {active && <X className="h-3 w-3" />}
-              </button>
-            );
-          })}
+        <div className="mt-4 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5">
+          {selectedMuscles.length === 0 ? (
+            <p className="text-xs text-[#6B7682] dark:text-[#78828E]">
+              Tap any muscle group on the body to target it
+            </p>
+          ) : (
+            <>
+              {selectedMuscles.map((muscle) => (
+                <button
+                  className="inline-flex items-center gap-1 rounded-full border border-[#1B7A5E]/30 bg-[#1B7A5E]/[0.1] px-2.5 py-1 text-xs font-medium text-[#1B7A5E] transition-colors hover:bg-[#1B7A5E]/[0.16] dark:border-[#22A07B]/35 dark:bg-[#22A07B]/[0.16] dark:text-[#22A07B] dark:hover:bg-[#22A07B]/[0.24]"
+                  key={muscle}
+                  onClick={() => onToggleMuscle(muscle)}
+                  type="button"
+                >
+                  <span>{formatMuscleName(muscle)}</span>
+                  <X className="h-3 w-3" />
+                </button>
+              ))}
+              {onSetMuscles && selectedMuscles.length > 1 && (
+                <button
+                  className="px-2 py-1 text-xs font-medium text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white"
+                  onClick={() => onSetMuscles([])}
+                  type="button"
+                >
+                  Clear
+                </button>
+              )}
+            </>
+          )}
         </div>
       </div>
     </div>

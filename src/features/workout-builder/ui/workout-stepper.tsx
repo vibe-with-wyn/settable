@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useQueryState } from "nuqs";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { RotateCcw, Trophy as TrophyIcon } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
@@ -87,7 +87,6 @@ export function WorkoutStepper() {
   const { loadSessionFromLocal } = useWorkoutSession();
   const locale = useCurrentLocale();
   const t = useI18n();
-  const router = useRouter();
   const [fromSession, setFromSession] = useQueryState("fromSession");
   const {
     currentStep,
@@ -233,10 +232,6 @@ export function WorkoutStepper() {
 
   const [showCongrats, setShowCongrats] = useState(false);
 
-  const goToProfile = () => {
-    router.push(`/${locale}/profile`);
-  };
-
   const handleCongrats = () => {
     setShowCongrats(true);
   };
@@ -324,7 +319,11 @@ export function WorkoutStepper() {
                 startedAt={session.startedAt}
               />
             )}
-            <Button onClick={goToProfile}>{t("commons.go_to_profile")}</Button>
+            <Button asChild>
+              <Link className="!no-underline" href={`/${locale}/profile`}>
+                {t("commons.go_to_profile")}
+              </Link>
+            </Button>
           </div>
 
           <button

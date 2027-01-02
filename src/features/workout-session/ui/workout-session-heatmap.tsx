@@ -1,34 +1,43 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useMemo } from "react";
 import { useI18n, useCurrentLocale } from "locales/client";
 import dayjs from "dayjs";
 
-
 interface Props {
-  panelColors?: string[];
   values: { [date: string]: number };
   until: string;
 }
 
-const DEFAULT_PANEL_COLORS = [
-  "var(--color-base-300)", // 0: empty
-  "var(--color-success)", // 1: low activity
-  "var(--color-success-content)", // 2: medium activity
-  "var(--color-success-content)", // 3: high activity
-  "var(--color-success-content)", // 4: max activity
+const HEATMAP_LEVEL_CLASSES = [
+  "fill-[#E8ECEF] dark:fill-[#1A1E24]",
+  "fill-[#B8E6D5] dark:fill-[#133F32]",
+  "fill-[#64C4A4] dark:fill-[#186850]",
+  "fill-[#1B7A5E] dark:fill-[#22A07B]",
+  "fill-[#135A45] dark:fill-[#34D399]",
 ];
 
-const PANEL_SIZE = 18;
-const PANEL_MARGIN = 2;
-const WEEK_LABEL_WIDTH = 18;
-const MONTH_LABEL_HEIGHT = 18;
-const MIN_COLUMNS = 10;
-const MAX_COLUMNS = 53;
+const LEGEND_SWATCH_CLASSES = [
+  "bg-[#E8ECEF] dark:bg-[#1A1E24]",
+  "bg-[#B8E6D5] dark:bg-[#133F32]",
+  "bg-[#64C4A4] dark:bg-[#186850]",
+  "bg-[#1B7A5E] dark:bg-[#22A07B]",
+  "bg-[#135A45] dark:bg-[#34D399]",
+];
 
-export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_PANEL_COLORS, values, until }) => {
+const PANEL_GAP = 3;
+const WEEK_LABEL_WIDTH = 22;
+const MONTH_LABEL_HEIGHT = 20;
+const MIN_COLUMNS = 14;
+const MAX_COLUMNS = 52;
+const MIN_MONTH_LABEL_GAP = 38;
+
+export const WorkoutSessionHeatmap: React.FC<Props> = ({ values, until }) => {
   const t = useI18n();
   const currentLocale = useCurrentLocale();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [columns, setColumns] = useState(MAX_COLUMNS);
+  const [layout, setLayout] = useState<{ columns: number; cellSize: number }>({
+    columns: 44,
+    cellSize: 13,
+  });
   const [hovered, setHovered] = useState<null | {
     i: number;
     j: number;
@@ -38,7 +47,6 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
     anchorY: number;
   }>(null);
 
-  // Create a locale-specific date formatter for tooltips
   const formatDate = (date: dayjs.Dayjs) => {
     return new Intl.DateTimeFormat(currentLocale, {
       year: "numeric",
@@ -47,10 +55,8 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
     }).format(date.toDate());
   };
 
-  // Use ISO format for internal date calculations and storage
   const ISO_DATE_FORMAT = "YYYY-MM-DD";
 
-  // Use localized translations for week and month names
   const weekNames = [
     t("heatmap.week_days_short.sunday"),
     t("heatmap.week_days_short.monday"),
@@ -75,64 +81,71 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
     t("heatmap.month_names_short.december"),
   ];
 
-  //   responsive: adapt the number of columns to the width
+  // Fit exact column count and cell size cleanly across the full card width (zero dead gap on right)
   useEffect(() => {
-    function updateColumns() {
+    function updateLayout() {
       if (!containerRef.current) return;
       const width = containerRef.current.offsetWidth;
-      const available = Math.floor((width - WEEK_LABEL_WIDTH) / (PANEL_SIZE + PANEL_MARGIN));
-      setColumns(Math.max(MIN_COLUMNS, Math.min(MAX_COLUMNS, available)));
+      if (width <= 0) return;
+
+      const gridWidth = Math.max(160, width - WEEK_LABEL_WIDTH);
+      const targetStep = width < 480 ? 15 : 16;
+      const cols = Math.max(MIN_COLUMNS, Math.min(MAX_COLUMNS, Math.floor((gridWidth + PANEL_GAP) / targetStep)));
+      const exactCell = Math.max(10, (gridWidth - PANEL_GAP * (cols - 1)) / cols);
+      setLayout({ columns: cols, cellSize: exactCell });
     }
-    updateColumns();
-    const observer = new window.ResizeObserver(updateColumns);
+    updateLayout();
+    const observer = new window.ResizeObserver(updateLayout);
     if (containerRef.current) observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, []);
 
-  //   matrix of contributions
-  function makeCalendarData(history: { [k: string]: number }, lastDay: string, columns: number) {
-    const d = dayjs(lastDay, ISO_DATE_FORMAT);
+  const { columns, cellSize } = layout;
+
+  const { contributions, periodWorkouts } = useMemo(() => {
+    const d = dayjs(until, ISO_DATE_FORMAT);
     const lastWeekend = d.endOf("week");
     const endDate = d.endOf("day");
-    const result: ({ value: number; month: number } | null)[][] = [];
+    const matrix: ({ value: number; month: number; date: dayjs.Dayjs } | null)[][] = [];
+    let total = 0;
+
     for (let i = 0; i < columns; i++) {
-      result[i] = [];
+      matrix[i] = [];
       for (let j = 0; j < 7; j++) {
         const date = lastWeekend.subtract((columns - i - 1) * 7 + (6 - j), "day");
         if (date <= endDate) {
-          result[i][j] = {
-            value: history[date.format(ISO_DATE_FORMAT)] || 0,
+          const count = values[date.format(ISO_DATE_FORMAT)] || 0;
+          total += count;
+          matrix[i][j] = {
+            value: count,
             month: date.month(),
+            date,
           };
         } else {
-          result[i][j] = null;
+          matrix[i][j] = null;
         }
       }
     }
-    return result;
-  }
+    return { contributions: matrix, periodWorkouts: total };
+  }, [values, until, columns]);
 
-  const contributions = makeCalendarData(values, until, columns);
   const innerDom: React.ReactElement[] = [];
+  const step = cellSize + PANEL_GAP;
 
   for (let i = 0; i < columns; i++) {
     for (let j = 0; j < 7; j++) {
       const contribution = contributions[i][j];
       if (contribution === null) continue;
-      const x = WEEK_LABEL_WIDTH + (PANEL_SIZE + PANEL_MARGIN) * i;
-      const y = MONTH_LABEL_HEIGHT + (PANEL_SIZE + PANEL_MARGIN) * j;
-      const numOfColors = panelColors.length;
-      const color = contribution.value >= numOfColors ? panelColors[numOfColors - 1] : panelColors[contribution.value];
-      const d = dayjs(until, ISO_DATE_FORMAT)
-        .endOf("week")
-        .subtract((columns - i - 1) * 7 + (6 - j), "day");
-      const dateStr = formatDate(d);
-
+      const x = WEEK_LABEL_WIDTH + step * i;
+      const y = MONTH_LABEL_HEIGHT + step * j;
+      const level = Math.min(contribution.value, HEATMAP_LEVEL_CLASSES.length - 1);
+      const dateStr = formatDate(contribution.date);
       const isHovered = hovered?.i === i && hovered?.j === j;
+
       innerDom.push(
         <rect
-          fill={color}
-          height={PANEL_SIZE}
+          className={HEATMAP_LEVEL_CLASSES[level]}
+          height={cellSize}
           key={`panel_${i}_${j}`}
           onMouseEnter={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
@@ -147,15 +160,14 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
             });
           }}
           onMouseLeave={() => setHovered(null)}
-          rx={4}
+          rx={Math.min(3.5, cellSize * 0.26)}
           style={{
             cursor: "pointer",
             stroke: isHovered ? "#22A07B" : "transparent",
             strokeWidth: isHovered ? 1.5 : 0,
-            opacity: isHovered ? 0.9 : 1,
-            transition: "stroke 120ms ease, opacity 120ms ease",
+            transition: "stroke 120ms ease",
           }}
-          width={PANEL_SIZE}
+          width={cellSize}
           x={x}
           y={y}
         />,
@@ -163,50 +175,56 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
     }
   }
 
-  for (let i = 0; i < weekNames.length; i++) {
-    const x = WEEK_LABEL_WIDTH / 2;
-    const y = MONTH_LABEL_HEIGHT + (PANEL_SIZE + PANEL_MARGIN) * i + PANEL_SIZE / 2;
+  // Calm Mon / Wed / Fri weekday labels (standard Apple / GitHub rhythm, zero vertical crowding)
+  for (const dayIndex of [1, 3, 5]) {
+    const y = MONTH_LABEL_HEIGHT + step * dayIndex + cellSize / 2;
     innerDom.push(
       <text
-        alignmentBaseline="central"
-        fill="var(--color-base-content)"
+        className="fill-[#6B7682] dark:fill-[#78828E]"
+        dominantBaseline="central"
         fontSize={10}
-        key={`week_label_${i}`}
-        textAnchor="middle"
-        x={x}
+        fontWeight={500}
+        key={`week_label_${dayIndex}`}
+        textAnchor="start"
+        x={0}
         y={y}
       >
-        {weekNames[i]}
+        {weekNames[dayIndex]}
       </text>,
     );
   }
 
+  // Month labels with collision guard so adjacent month transitions never crowd
   let prevMonth = -1;
+  let lastLabelX = -Infinity;
   for (let i = 0; i < columns; i++) {
-    const c = contributions[i][0];
+    const c = contributions[i][0] ?? contributions[i].find(Boolean) ?? null;
     if (c === null) continue;
-    if (columns > 1 && i === 0 && c.month !== contributions[i + 1][0]?.month) {
-      continue;
-    }
     if (c.month !== prevMonth) {
-      const x = WEEK_LABEL_WIDTH + (PANEL_SIZE + PANEL_MARGIN) * i + PANEL_SIZE / 2;
-      const y = MONTH_LABEL_HEIGHT / 1.5;
-      innerDom.push(
-        <text
-          alignmentBaseline="central"
-          fill="var(--color-base-content)"
-          fontSize={12}
-          key={`month_label_${i}`}
-          textAnchor="middle"
-          x={x}
-          y={y}
-        >
-          {monthNames[c.month]}
-        </text>,
-      );
+      const x = WEEK_LABEL_WIDTH + step * i;
+      if (x - lastLabelX >= MIN_MONTH_LABEL_GAP) {
+        innerDom.push(
+          <text
+            className="fill-[#5C6670] dark:fill-[#8E98A3]"
+            dominantBaseline="central"
+            fontSize={11}
+            fontWeight={500}
+            key={`month_label_${i}`}
+            textAnchor="start"
+            x={x}
+            y={8}
+          >
+            {monthNames[c.month]}
+          </text>,
+        );
+        lastLabelX = x;
+      }
+      prevMonth = c.month;
     }
-    prevMonth = c.month;
   }
+
+  const svgHeight = Math.ceil(MONTH_LABEL_HEIGHT + step * 7 - PANEL_GAP + 2);
+  const svgWidth = Math.ceil(WEEK_LABEL_WIDTH + step * columns - PANEL_GAP);
 
   const tooltipNode = hovered ? (
     <div
@@ -243,14 +261,32 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
   ) : null;
 
   return (
-    <div ref={containerRef} style={{ width: "100%", position: "relative" }}>
-      <svg
-        className="block w-full font-sans"
-        height={MONTH_LABEL_HEIGHT + (PANEL_SIZE + PANEL_MARGIN) * 7}
-      >
-        {innerDom}
-      </svg>
-      {tooltipNode}
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-baseline gap-2.5">
+          <h2 className="font-display text-base font-bold tracking-tight text-[#111518] dark:text-white">Activity</h2>
+          <span className="text-xs font-medium tabular-nums text-[#6B7682] dark:text-[#78828E]">
+            {periodWorkouts} {t("heatmap.workout", { count: periodWorkouts })}
+          </span>
+        </div>
+
+        <div aria-hidden="true" className="flex items-center gap-1.5 text-[11px] text-[#6B7682] dark:text-[#78828E]">
+          <span>Less</span>
+          <div className="flex items-center gap-1">
+            {LEGEND_SWATCH_CLASSES.map((swatchClass, idx) => (
+              <span className={`h-2.5 w-2.5 rounded-[3px] ${swatchClass}`} key={idx} />
+            ))}
+          </div>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div className="relative w-full" ref={containerRef}>
+        <svg className="block w-full font-sans" height={svgHeight} viewBox={`0 0 ${svgWidth} ${svgHeight}`}>
+          {innerDom}
+        </svg>
+        {tooltipNode}
+      </div>
     </div>
   );
 };

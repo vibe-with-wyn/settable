@@ -348,14 +348,42 @@ export function ProfilePageSkeleton() {
           </SkeletonCard>
         ))}
       </div>
-      <SkeletonCard>
-        <Skeleton className="h-32 w-full" rounded="rounded-2xl" />
+      <SkeletonCard className="space-y-4 sm:p-6">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-2.5">
+            <Skeleton className="h-5 w-20" rounded="rounded-md" />
+            <Skeleton className="h-3.5 w-20" rounded="rounded" />
+          </div>
+          <Skeleton className="h-3.5 w-32" rounded="rounded-md" />
+        </div>
+        <Skeleton className="h-32 w-full" rounded="rounded-xl" />
       </SkeletonCard>
-      <SkeletonCard className="space-y-3">
-        <Skeleton className="h-5 w-36" rounded="rounded-lg" />
-        {[0, 1, 2].map((i) => (
-          <Skeleton className="h-14 w-full" key={i} rounded="rounded-2xl" />
-        ))}
+      <SkeletonCard className="space-y-4 sm:p-6">
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-5 w-36" rounded="rounded-md" />
+          <Skeleton className="h-5 w-6" rounded="rounded-full" />
+        </div>
+        <div className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+          {[0, 1, 2].map((i) => (
+            <div className="flex items-center justify-between gap-4 py-4 first:pt-2 last:pb-1" key={i}>
+              <div className="flex items-start gap-3.5">
+                <Skeleton className="h-12 w-12 shrink-0" rounded="rounded-xl" />
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-36" rounded="rounded-md" />
+                  <Skeleton className="h-3 w-48" rounded="rounded" />
+                  <div className="flex gap-1.5">
+                    <Skeleton className="h-6 w-28" rounded="rounded-lg" />
+                    <Skeleton className="h-6 w-24" rounded="rounded-lg" />
+                  </div>
+                </div>
+              </div>
+              <div className="flex gap-1.5">
+                <Skeleton className="h-9 w-9" rounded="rounded-full" />
+                <Skeleton className="h-9 w-9" rounded="rounded-full" />
+              </div>
+            </div>
+          ))}
+        </div>
       </SkeletonCard>
     </div>
   );
