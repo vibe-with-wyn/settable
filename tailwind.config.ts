@@ -236,6 +236,7 @@ const config: Config = {
         "table",
         "timeline",
         "toast",
+        "tooltip",
         "validator",
       ],
     }),

@@ -7,8 +7,8 @@ import dayjs from "dayjs";
 import type { WorkoutSession } from "@/shared/lib/workout-session/types/workout-session";
 
 import { cn } from "@/shared/lib/utils";
-import { formatDate } from "@/shared/lib/date";
 import { useWorkoutSessions } from "@/features/workout-session/model/use-workout-sessions";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 // Configure dayjs with timezone support
 dayjs.extend(utc);
@@ -116,7 +116,11 @@ export default function WorkoutStreakHeader({ className, streakCount = DEFAULT_S
           }
         });
 
-        const date = formatDate(targetDate.toDate(), locale);
+        const date = new Intl.DateTimeFormat(locale, {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }).format(targetDate.toDate());
         return {
           date,
           hasWorkout: !!session,
@@ -186,29 +190,53 @@ export default function WorkoutStreakHeader({ className, streakCount = DEFAULT_S
     <div
       aria-label={`Workout streak: ${streakData.currentStreak} day${streakData.currentStreak !== 1 ? "s" : ""}, ${streakData.totalWorkouts} workouts in last ${streakCount} days`}
       className={cn(
-        "flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/70 px-2.5 py-1.5 dark:border-white/[0.07] dark:bg-[#15181C]",
+        "flex items-center gap-0.5 rounded-full border border-black/[0.06] bg-white/70 px-2 py-1 dark:border-white/[0.07] dark:bg-[#15181C]",
         className,
       )}
-      role="img"
+      role="group"
     >
       {streakData.days.map((day) => {
-        const title = `${day.date}: ${day.hasWorkout ? "Workout logged" : "Rest day"}`;
+        const statusLabel = day.hasWorkout ? "Workout logged" : "Rest day";
 
         return (
-          <div
-            aria-label={`${day.date}: ${day.hasWorkout ? "Workout completed" : "No workout"}`}
-            className={cn(
-              "h-2.5 w-2.5 rounded-full transition-transform duration-150 tooltip tooltip-bottom hover:scale-125 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E]",
-              day.hasWorkout
-                ? "bg-[#1B7A5E] dark:bg-[#22A07B]"
-                : "bg-black/[0.12] dark:bg-white/[0.14]",
-            )}
-            data-tip={title}
-            key={day.date}
-            role="button"
-            tabIndex={0}
-            title={title}
-          />
+          <Tooltip key={day.date}>
+            <TooltipTrigger asChild>
+              <button
+                aria-label={`${day.date}: ${statusLabel}`}
+                className="group/dot flex h-5 w-4 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/60 dark:focus-visible:ring-[#22A07B]/70"
+                type="button"
+              >
+                <span
+                  className={cn(
+                    "h-2.5 w-2.5 rounded-full transition-transform duration-150 ease-out group-hover/dot:scale-125 group-focus-visible/dot:scale-125",
+                    day.hasWorkout
+                      ? "bg-[#1B7A5E] group-hover/dot:ring-4 group-hover/dot:ring-[#1B7A5E]/20 dark:bg-[#22A07B] dark:group-hover/dot:ring-[#22A07B]/25"
+                      : "bg-black/[0.14] group-hover/dot:bg-black/30 dark:bg-white/[0.16] dark:group-hover/dot:bg-white/35",
+                  )}
+                />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent className="px-3 py-1.5" side="bottom" sideOffset={10}>
+              <div className="flex items-center gap-2 whitespace-nowrap">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-1.5 w-1.5 shrink-0 rounded-full",
+                    day.hasWorkout ? "bg-[#1B7A5E] dark:bg-[#22A07B]" : "bg-black/25 dark:bg-white/30",
+                  )}
+                />
+                <span className="font-semibold text-[#111518] dark:text-[#F5F7F9]">{day.date}</span>
+                <span aria-hidden="true" className="h-3 w-px bg-black/[0.08] dark:bg-white/[0.12]" />
+                <span
+                  className={cn(
+                    day.hasWorkout ? "font-medium text-[#1B7A5E] dark:text-[#22A07B]" : "text-[#5C6670] dark:text-[#8E98A3]",
+                  )}
+                >
+                  {statusLabel}
+                </span>
+              </div>
+            </TooltipContent>
+          </Tooltip>
         );
       })}
     </div>

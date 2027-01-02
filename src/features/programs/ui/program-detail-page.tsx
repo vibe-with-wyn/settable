@@ -39,6 +39,7 @@ import {
   getWeekTitle,
 } from "@/features/programs/lib/translations-mapper";
 import { env } from "@/env";
+import { InlineTooltip } from "@/components/ui/tooltip";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { HorizontalBottomBanner, HorizontalTopBanner } from "@/components/ads";
 
@@ -298,9 +299,11 @@ export function ProgramDetailPage({ program, isAuthenticated }: ProgramDetailPag
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <div className="tooltip tooltip-bottom" data-tip={t("commons.share")}>
-                        <ShareButton programDescription={programDescription} programTitle={programTitle} />
-                      </div>
+                      <InlineTooltip side="bottom" title={t("commons.share")}>
+                        <span className="inline-flex">
+                          <ShareButton programDescription={programDescription} programTitle={programTitle} />
+                        </span>
+                      </InlineTooltip>
                     </div>
                   </div>
                 </div>

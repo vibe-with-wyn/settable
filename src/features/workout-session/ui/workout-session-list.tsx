@@ -10,6 +10,7 @@ import { useWorkoutSessions } from "@/features/workout-session/model/use-workout
 import { useWorkoutBuilderStore } from "@/features/workout-builder/model/workout-builder.store";
 import { getExerciseAttributesValueOf, getPrimaryMuscle, getAttributeValue } from "@/entities/exercise/shared/muscles";
 import { brandedToast } from "@/components/ui/toast";
+import { InlineTooltip } from "@/components/ui/tooltip";
 import { Link } from "@/components/ui/link";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -173,35 +174,38 @@ export function WorkoutSessionList() {
                   </Link>
                 )}
                 {!isActive && (
-                  <div
-                    className="tooltip tooltip-left"
-                    data-tip={
+                  <InlineTooltip
+                    side="left"
+                    title={
                       activeSession ? t("workout_builder.session.already_have_a_active_session") : t("workout_builder.session.repeat")
                     }
                   >
-                    <Button
-                      aria-label={t("workout_builder.session.repeat")}
-                      className="w-12 h-12"
-                      disabled={!!activeSession}
-                      onClick={() => handleRepeat(session.id)}
-                      size="icon"
-                      variant="ghost"
-                    >
-                      <Repeat2 className="w-7 h-7 text-blue-500 dark:text-blue-400" />
-                    </Button>
-                  </div>
+                    <span className="inline-flex">
+                      <Button
+                        aria-label={t("workout_builder.session.repeat")}
+                        className="h-10 w-10"
+                        disabled={!!activeSession}
+                        onClick={() => handleRepeat(session.id)}
+                        size="icon"
+                        variant="ghost"
+                      >
+                        <Repeat2 className="h-5 w-5 text-[#1B7A5E] dark:text-[#22A07B]" />
+                      </Button>
+                    </span>
+                  </InlineTooltip>
                 )}
 
                 {!isActive && (
-                  <Button
-                    aria-label={t("workout_builder.session.delete")}
-                    onClick={() => setDeleteTargetId(session.id)}
-                    size="icon"
-                    title={t("workout_builder.session.delete")}
-                    variant="destructive-subtle"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  <InlineTooltip side="top" title={t("workout_builder.session.delete")}>
+                    <Button
+                      aria-label={t("workout_builder.session.delete")}
+                      onClick={() => setDeleteTargetId(session.id)}
+                      size="icon"
+                      variant="destructive-subtle"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </InlineTooltip>
                 )}
               </div>
             </li>

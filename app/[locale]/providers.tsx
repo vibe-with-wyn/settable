@@ -11,6 +11,7 @@ import { DialogRenderer } from "@/features/dialogs-provider/DialogProvider";
 import { useAutoLocale } from "@/entities/user/model/use-auto-locale";
 import { ToastSonner } from "@/components/ui/ToastSonner";
 import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 
 const ReactQueryDevtools =
@@ -46,12 +47,14 @@ export const Providers = ({ children, locale }: PropsWithChildren<{ locale: stri
         <QueryClientProvider client={queryClient}>
           <I18nProviderClient locale={locale}>
             <ThemeProvider attribute="class" defaultTheme="system" disableTransitionOnChange enableSystem>
-              <LocaleDetector />
-              <Toaster />
-              <ToastSonner />
-              <DialogRenderer />
-              <ReactQueryDevtools initialIsOpen={false} />
-              {children}
+              <TooltipProvider delayDuration={180} skipDelayDuration={250}>
+                <LocaleDetector />
+                <Toaster />
+                <ToastSonner />
+                <DialogRenderer />
+                <ReactQueryDevtools initialIsOpen={false} />
+                {children}
+              </TooltipProvider>
             </ThemeProvider>
           </I18nProviderClient>
         </QueryClientProvider>

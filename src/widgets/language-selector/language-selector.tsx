@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 import { useChangeLocale, useCurrentLocale, languages, useI18n } from "locales/client";
 
 import { updateUserAction } from "@/entities/user/model/update-user.action";
+import { InlineTooltip } from "@/components/ui/tooltip";
 import { GlobeIcon } from "@/components/icons/iconoir";
 
 const LANGUAGE_META: Record<string, { label: string; code: string }> = {
@@ -52,16 +53,18 @@ export function LanguageSelector() {
 
   return (
     <div className="relative" ref={containerRef}>
-      <button
-        aria-expanded={open}
-        aria-haspopup="menu"
-        aria-label={t("commons.change_language")}
-        className="flex h-9 w-9 items-center justify-center rounded-full text-[#5C6670] transition-colors duration-150 hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-white"
-        onClick={() => setOpen((prev) => !prev)}
-        type="button"
-      >
-        <GlobeIcon className="h-[18px] w-[18px]" />
-      </button>
+      <InlineTooltip disabled={open} side="bottom" sideOffset={10} title={t("commons.change_language")}>
+        <button
+          aria-expanded={open}
+          aria-haspopup="menu"
+          aria-label={t("commons.change_language")}
+          className="flex h-9 w-9 items-center justify-center rounded-full text-[#5C6670] transition-colors duration-150 hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-white"
+          onClick={() => setOpen((prev) => !prev)}
+          type="button"
+        >
+          <GlobeIcon className="h-[18px] w-[18px]" />
+        </button>
+      </InlineTooltip>
 
       {open && (
         <div
