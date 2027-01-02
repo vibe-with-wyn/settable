@@ -22,6 +22,12 @@ export const FavoriteButton = ({ exerciseId, isFavorite, onToggle, className = "
   };
 
   return (
-    <StarButton className={cn(className, "btn-sm btn-link")} isActive={isFavorite} isLoading={false} onClick={handleToggle}></StarButton>
+    <StarButton
+      ariaLabel={isFavorite ? "Remove from favorites" : "Add to favorites"}
+      className={cn("h-9 w-9 p-0", className)}
+      isActive={isFavorite}
+      isLoading={false}
+      onClick={handleToggle}
+    />
   );
 };

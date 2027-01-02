@@ -1,13 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Minus, Plus, Trash2 } from "lucide-react";
+import { Check, ChevronDown, MoreHorizontal, Plus, Trash2 } from "lucide-react";
 import { useI18n } from "locales/client";
 
 import { cn } from "@/shared/lib/utils";
 import { AVAILABLE_WORKOUT_SET_TYPES, MAX_WORKOUT_SET_COLUMNS } from "@/shared/constants/workout-set-types";
 import { WorkoutSet, WorkoutSetType, WorkoutSetUnit } from "@/features/workout-session/types/workout-set";
 import { getWorkoutSetTypeLabels } from "@/features/workout-session/lib/workout-set-labels";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface WorkoutSetRowProps {
   set: WorkoutSet;
@@ -18,10 +25,10 @@ interface WorkoutSetRowProps {
 }
 
 /**
- * SmartGym-inspired active set row:
- * - Circular numbered set badge that lights up in Pine Emerald when completed
- * - Zero native <select> elements — custom segmented kg/lbs toggles & custom metric pills
- * - 44px+ gym-floor touch targets & tabular-nums
+ * Clean SmartGym / Apple HIG active set row:
+ * - Compact set badge + clean labeled metric fields (type switcher tucked inside column menu)
+ * - Single 44x44 check toggle button on the right to complete or reopen a set in one tap
+ * - Secondary actions (+ Add metric, Remove set) tucked into a quiet row menu
  */
 export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove }: WorkoutSetRowProps) {
   const t = useI18n();
@@ -76,6 +83,14 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
     });
   };
 
+  const handleToggleComplete = () => {
+    if (set.completed) {
+      onChange(setIndex, { completed: false });
+    } else {
+      onFinish();
+    }
+  };
+
   const renderInputForType = (type: WorkoutSetType, columnIndex: number) => {
     const valuesInt = set.valuesInt || [];
     const valuesSec = set.valuesSec || [];
@@ -83,7 +98,7 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
     const activeUnit = (units[columnIndex] ?? "kg") as WorkoutSetUnit;
 
     const inputClasses =
-      "min-h-[44px] w-full min-w-0 rounded-xl border border-black/[0.08] bg-[#F2F4F7] px-2.5 text-center text-base font-bold tabular-nums text-[#111518] focus:border-[#1B7A5E] focus:outline-none disabled:opacity-60 dark:border-white/[0.09] dark:bg-black dark:text-white dark:focus:border-[#22A07B]";
+      "h-11 w-full min-w-0 rounded-xl border border-black/[0.1] bg-white px-3 text-center font-display text-base font-bold tabular-nums text-[#111518] placeholder:text-[#8E98A3] transition-colors focus:border-[#1B7A5E] focus:outline-none focus:ring-2 focus:ring-[#1B7A5E]/20 disabled:opacity-60 dark:border-white/[0.09] dark:bg-black/60 dark:text-white dark:placeholder:text-[#5C6670] dark:focus:border-[#22A07B] dark:focus:bg-[#0B0D0F] dark:focus:ring-[#22A07B]/20";
 
     switch (type) {
       case "TIME":
@@ -93,9 +108,9 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
               aria-label="Minutes"
               className={inputClasses}
               disabled={set.completed}
+              inputMode="numeric"
               min={0}
               onChange={handleValueIntChange(columnIndex)}
-              pattern="[0-9]*"
               placeholder="min"
               type="number"
               value={valuesInt[columnIndex] ?? ""}
@@ -104,10 +119,10 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
               aria-label="Seconds"
               className={inputClasses}
               disabled={set.completed}
+              inputMode="numeric"
               max={59}
               min={0}
               onChange={handleValueSecChange(columnIndex)}
-              pattern="[0-9]*"
               placeholder="sec"
               type="number"
               value={valuesSec[columnIndex] ?? ""}
@@ -123,12 +138,12 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
               onValueChange={handleValueWeightChange(columnIndex)}
               value={valuesInt[columnIndex]}
             />
-            {/* Custom segmented unit switch (replaces native <select>) */}
-            <div className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-black/[0.08] bg-[#F2F4F7] p-1 dark:border-white/[0.09] dark:bg-black">
+            <div className="inline-flex h-11 shrink-0 items-center rounded-xl border border-black/[0.08] bg-[#F2F4F7]/70 p-1 dark:border-white/[0.09] dark:bg-black/60">
               {(["kg", "lbs"] as WorkoutSetUnit[]).map((u) => (
                 <button
+                  aria-pressed={activeUnit === u}
                   className={cn(
-                    "min-h-[34px] rounded-lg px-2.5 text-xs font-semibold transition-colors",
+                    "h-full rounded-lg px-2 text-[11px] font-semibold transition-colors",
                     activeUnit === u
                       ? "bg-white text-[#111518] shadow-sm dark:bg-[#1E2329] dark:text-white"
                       : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white",
@@ -150,9 +165,9 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
             aria-label="Reps"
             className={inputClasses}
             disabled={set.completed}
+            inputMode="numeric"
             min={0}
             onChange={handleValueIntChange(columnIndex)}
-            pattern="[0-9]*"
             placeholder="0"
             type="number"
             value={valuesInt[columnIndex] ?? ""}
@@ -160,8 +175,8 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
         );
       case "BODYWEIGHT":
         return (
-          <div className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-black/[0.06] bg-[#F2F4F7] text-sm font-semibold text-[#1B7A5E] dark:border-white/[0.08] dark:bg-black dark:text-[#22A07B]">
-            Bodyweight
+          <div className="flex h-11 w-full items-center justify-center rounded-xl border border-black/[0.06] bg-[#F2F4F7]/70 text-xs font-semibold text-[#1B7A5E] dark:border-white/[0.08] dark:bg-black/60 dark:text-[#22A07B]">
+            {typeLabels.BODYWEIGHT}
           </div>
         );
       default:
@@ -172,117 +187,174 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
   return (
     <div
       className={cn(
-        "relative mb-3 flex w-full flex-col gap-3 rounded-[20px] border p-4 transition-colors duration-200",
+        "flex flex-col gap-3 rounded-2xl border p-3.5 transition-colors duration-150 sm:flex-row sm:items-end sm:gap-3.5 sm:p-4",
         set.completed
-          ? "border-[#1B7A5E]/35 bg-[#1B7A5E]/[0.06] dark:border-[#22A07B]/40 dark:bg-[#22A07B]/[0.1]"
-          : "border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none",
+          ? "border-[#1B7A5E]/30 bg-[#1B7A5E]/[0.06] dark:border-[#22A07B]/35 dark:bg-[#22A07B]/[0.09]"
+          : "border-black/[0.06] bg-[#F2F4F7]/35 dark:border-white/[0.07] dark:bg-black/35",
       )}
     >
-      {/* Top Row: SmartGym Circular Set Number Badge + Remove */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+      {/* Left: Set Number + Mobile Row Actions */}
+      <div className="flex items-center justify-between sm:block sm:self-center">
+        <div className="flex items-center gap-2">
           <span
             className={cn(
-              "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold tabular-nums transition-colors",
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-xs font-bold tabular-nums transition-colors",
               set.completed
                 ? "bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#05130e]"
-                : "border border-black/[0.14] bg-[#F2F4F7] text-[#111518] dark:border-white/[0.16] dark:bg-black dark:text-white",
+                : "border border-black/[0.1] bg-white text-[#111518] dark:border-white/[0.12] dark:bg-[#121417] dark:text-white",
             )}
           >
-            {set.completed ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : setIndex + 1}
+            {setIndex + 1}
           </span>
-          <span className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">
-            Set {setIndex + 1} {set.completed ? "· Completed" : ""}
+          <span className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3] sm:hidden">
+            Set {setIndex + 1}
           </span>
         </div>
 
-        <button
-          aria-label="Remove set"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[#8E98A3] transition-colors hover:bg-red-500/10 hover:text-red-500 disabled:opacity-30"
-          disabled={set.completed}
-          onClick={onRemove}
-          type="button"
-        >
-          <Trash2 className="h-4 w-4" />
-        </button>
+        {/* Mobile menu button */}
+        <div className="sm:hidden">
+          <SetRowMenu
+            canAddColumn={types.length < MAX_WORKOUT_SET_COLUMNS && !set.completed}
+            completed={set.completed}
+            onAddColumn={addColumn}
+            onRemove={onRemove}
+          />
+        </div>
       </div>
 
-      {/* Metric Columns (custom pill type switcher — zero native <select>) */}
-      <div className={cn("grid w-full gap-3", types.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1")}>
+      {/* Middle: Clean Metric Columns */}
+      <div
+        className={cn(
+          "grid min-w-0 flex-1 gap-2.5",
+          types.length >= 3 ? "grid-cols-1 sm:grid-cols-3" : types.length === 2 ? "grid-cols-2" : "grid-cols-1",
+        )}
+      >
         {types.map((type, columnIndex) => {
           const availableTypes = AVAILABLE_WORKOUT_SET_TYPES.filter((option) => !types.includes(option) || option === type);
 
           return (
-            <div className="flex min-w-0 flex-col gap-1.5" key={columnIndex}>
-              <div className="flex items-center justify-between gap-1.5">
-                <div className="flex flex-wrap items-center gap-1">
-                  {availableTypes.map((opt) => (
+            <div className="min-w-0 space-y-1" key={columnIndex}>
+              {set.completed ? (
+                <span className="block px-0.5 text-[11px] font-medium text-[#5C6670] dark:text-[#8E98A3]">
+                  {typeLabels[type]}
+                </span>
+              ) : (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
                     <button
-                      className={cn(
-                        "rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
-                        opt === type
-                          ? "bg-[#1B7A5E]/12 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]"
-                          : "text-[#5C6670] hover:bg-black/[0.04] dark:text-[#8E98A3] dark:hover:bg-white/[0.07]",
-                      )}
-                      disabled={set.completed}
-                      key={opt}
-                      onClick={() => handleTypeSelect(columnIndex, opt)}
+                      className="inline-flex items-center gap-1 rounded-md px-1 py-0.5 text-[11px] font-semibold text-[#5C6670] transition-colors hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-white"
                       type="button"
                     >
-                      {typeLabels[opt]}
+                      <span>{typeLabels[type]}</span>
+                      <ChevronDown className="h-3 w-3 opacity-70" />
                     </button>
-                  ))}
-                </div>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="min-w-[140px]">
+                    {availableTypes.map((opt) => (
+                      <DropdownMenuItem
+                        className={cn(opt === type && "font-semibold text-[#1B7A5E] dark:text-[#22A07B]")}
+                        key={opt}
+                        onSelect={() => handleTypeSelect(columnIndex, opt)}
+                      >
+                        {typeLabels[opt]}
+                      </DropdownMenuItem>
+                    ))}
+                    {types.length > 1 && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          className="text-rose-600 focus:text-rose-600 dark:text-rose-400 dark:focus:text-rose-400"
+                          onSelect={() => removeColumn(columnIndex)}
+                        >
+                          Remove {typeLabels[type]}
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
 
-                {types.length > 1 && !set.completed && (
-                  <button
-                    aria-label="Remove metric"
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#8E98A3] transition-colors hover:bg-red-500/10 hover:text-red-500"
-                    onClick={() => removeColumn(columnIndex)}
-                    type="button"
-                  >
-                    <Minus className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
               {renderInputForType(type, columnIndex)}
             </div>
           );
         })}
       </div>
 
-      {/* Footer Actions */}
-      <div className="flex flex-wrap items-center gap-2 pt-1">
-        {types.length < MAX_WORKOUT_SET_COLUMNS && !set.completed && (
-          <button
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F2F4F7] px-4 text-xs font-semibold text-[#111518] transition-colors hover:border-[#1B7A5E]/40 dark:border-white/[0.09] dark:bg-black dark:text-white dark:hover:border-[#22A07B]/40"
-            onClick={addColumn}
-            type="button"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            {t("workout_builder.session.add_column")}
-          </button>
-        )}
+      {/* Right: Complete Check Toggle + Desktop Row Menu */}
+      <div className="flex items-center gap-1.5">
+        <button
+          aria-label={set.completed ? t("commons.edit") : t("workout_builder.session.finish_set")}
+          aria-pressed={set.completed}
+          className={cn(
+            "flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl font-semibold transition-colors sm:w-11 sm:flex-none",
+            set.completed
+              ? "bg-[#1B7A5E] text-white hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
+              : "border border-black/[0.1] bg-white text-[#111518] hover:border-[#1B7A5E] hover:text-[#1B7A5E] dark:border-white/[0.12] dark:bg-[#121417] dark:text-[#E6ECF1] dark:hover:border-[#22A07B] dark:hover:text-[#22A07B]",
+          )}
+          onClick={handleToggleComplete}
+          title={set.completed ? t("commons.edit") : t("workout_builder.session.finish_set")}
+          type="button"
+        >
+          <Check className="h-4 w-4" strokeWidth={2.5} />
+          <span className="text-xs sm:hidden">
+            {set.completed ? t("commons.edit") : t("workout_builder.session.finish_set")}
+          </span>
+        </button>
 
-        {set.completed ? (
-          <button
-            className="min-h-[42px] flex-1 rounded-full border border-black/[0.09] bg-white px-4 text-sm font-semibold text-[#111518] transition-colors hover:bg-[#F2F4F7] dark:border-white/[0.1] dark:bg-[#1A1D22] dark:text-white dark:hover:bg-[#22262C]"
-            onClick={() => onChange(setIndex, { completed: false })}
-            type="button"
-          >
-            {t("commons.edit")}
-          </button>
-        ) : (
-          <button
-            className="min-h-[42px] flex-1 rounded-full bg-[#1B7A5E] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:scale-[0.98] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
-            onClick={onFinish}
-            type="button"
-          >
-            {t("workout_builder.session.finish_set")}
-          </button>
-        )}
+        <div className="hidden sm:block">
+          <SetRowMenu
+            canAddColumn={types.length < MAX_WORKOUT_SET_COLUMNS && !set.completed}
+            completed={set.completed}
+            onAddColumn={addColumn}
+            onRemove={onRemove}
+          />
+        </div>
       </div>
     </div>
+  );
+}
+
+function SetRowMenu({
+  canAddColumn,
+  completed,
+  onAddColumn,
+  onRemove,
+}: {
+  canAddColumn: boolean;
+  completed: boolean;
+  onAddColumn: () => void;
+  onRemove: () => void;
+}) {
+  const t = useI18n();
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          aria-label="Set options"
+          className="flex h-9 w-9 items-center justify-center rounded-xl text-[#5C6670] transition-colors hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-white"
+          type="button"
+        >
+          <MoreHorizontal className="h-4 w-4" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-[160px]">
+        {canAddColumn && (
+          <DropdownMenuItem onSelect={onAddColumn}>
+            <Plus className="mr-2 h-3.5 w-3.5" />
+            {t("workout_builder.session.add_column")}
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem
+          className="text-rose-600 focus:text-rose-600 dark:text-rose-400 dark:focus:text-rose-400"
+          disabled={completed}
+          onSelect={onRemove}
+        >
+          <Trash2 className="mr-2 h-3.5 w-3.5" />
+          Remove set
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

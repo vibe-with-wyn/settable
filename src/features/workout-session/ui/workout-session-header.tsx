@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { X, Target, Weight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 
 import { QuitWorkoutDialog } from "../../workout-builder/ui/quit-workout-dialog";
+import { WorkoutSessionTimer } from "./workout-session-timer";
 
 import { type WeightUnit } from "@/shared/lib/weight-conversion";
 import { cn } from "@/shared/lib/utils";
@@ -23,23 +24,12 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
   const exercisesCompleted = getExercisesCompleted();
   const totalExercises = getTotalExercises();
   const totalVolume = getTotalVolumeInUnit(volumeUnit);
-  const progressPct = totalExercises > 0 ? Math.round((exercisesCompleted / totalExercises) * 100) : 0;
+  const progressRatio = totalExercises > 0 ? Math.min(1, exercisesCompleted / totalExercises) : 0;
+  const progressPct = Math.round(progressRatio * 100);
 
-  const formatTimeWithAnimatedColons = (date: Date) => {
-    const timeString = date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
-    const parts = timeString.split(":");
-
-    if (parts.length === 2) {
-      return (
-        <>
-          {parts[0]}
-          <span className="animate-colon-blink">:</span>
-          {parts[1]}
-        </>
-      );
-    }
-    return timeString;
-  };
+  const startedAtText = session?.startedAt
+    ? new Date(session.startedAt).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" })
+    : "";
 
   useEffect(() => {
     const savedUnit = localStorage.getItem("volumeUnit") as WeightUnit;
@@ -60,64 +50,64 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
 
   return (
     <>
-      <div className="mx-auto mb-6 mt-4 w-full max-w-3xl">
+      <div className="mx-auto mb-6 mt-3 w-full max-w-3xl">
         <div className="rounded-[24px] border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:p-5">
-          {/* Top bar: live start badge + Quit pill */}
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#1B7A5E]/12 px-3 py-1 text-xs font-semibold tabular-nums text-[#1B7A5E] dark:bg-[#22A07B]/18 dark:text-[#22A07B]">
+          {/* Top control strip: status + inline rest timer + quiet quit */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
               <span className="h-2 w-2 rounded-full bg-[#1B7A5E] dark:bg-[#22A07B]" />
-              {t("workout_builder.session.started_at")} {formatTimeWithAnimatedColons(new Date(session?.startedAt || ""))}
+              <span>
+                {t("workout_builder.session.started_at")} {startedAtText}
+              </span>
             </div>
 
-            <button
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-red-500/25 bg-red-500/10 px-3.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/15 dark:text-red-400"
-              onClick={() => setShowQuitDialog(true)}
-              type="button"
-            >
-              <X className="h-3.5 w-3.5" />
-              {t("workout_builder.session.quit_workout")}
-            </button>
+            <div className="flex items-center gap-2">
+              <WorkoutSessionTimer />
+
+              <button
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-black/[0.08] bg-transparent px-3 py-1.5 text-xs font-semibold text-[#5C6670] transition-colors hover:border-rose-500/35 hover:bg-rose-500/10 hover:text-rose-600 dark:border-white/[0.1] dark:text-[#8E98A3] dark:hover:border-rose-400/35 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
+                onClick={() => setShowQuitDialog(true)}
+                type="button"
+              >
+                <X className="h-3.5 w-3.5" />
+                <span>{t("workout_builder.session.quit_workout")}</span>
+              </button>
+            </div>
           </div>
 
-          {/* SmartGym-style KPI cards */}
-          <div className="grid grid-cols-2 gap-3">
-            {/* Progress KPI */}
-            <div className="rounded-2xl bg-[#F2F4F7] p-3.5 dark:bg-black">
-              <div className="mb-2 flex items-center gap-2">
-                <Target className="h-3.5 w-3.5 text-[#1B7A5E] dark:text-[#22A07B]" />
-                <span className="truncate text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
+          {/* Compact 2-up telemetry strip */}
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* Exercise Progress */}
+            <div className="rounded-2xl border border-black/[0.05] bg-[#F2F4F7]/70 px-4 py-3 dark:border-white/[0.06] dark:bg-black/55">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
                   {t("workout_builder.session.exercise_progress")}
                 </span>
+                <span className="text-xs font-semibold tabular-nums text-[#1B7A5E] dark:text-[#22A07B]">{progressPct}%</span>
               </div>
-              <div className="flex items-baseline justify-between tabular-nums">
-                <span className="font-display text-3xl font-bold text-[#111518] dark:text-white">
-                  {exercisesCompleted}
-                  <span className="ml-1 font-sans text-sm font-medium text-[#5C6670] dark:text-[#8E98A3]">/ {totalExercises}</span>
-                </span>
-                <span className="text-xs font-semibold text-[#1B7A5E] dark:text-[#22A07B]">{progressPct}%</span>
+              <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
+                <span className="font-display text-2xl font-bold text-[#111518] dark:text-white">{exercisesCompleted}</span>
+                <span className="text-sm font-medium text-[#5C6670] dark:text-[#8E98A3]">/ {totalExercises}</span>
               </div>
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.09]">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.09]">
                 <div
-                  className="h-full rounded-full bg-[#1B7A5E] transition-[width] duration-300 ease-out dark:bg-[#22A07B]"
-                  style={{ width: `${progressPct}%` }}
+                  className="h-full w-full origin-left rounded-full bg-[#1B7A5E] transition-transform duration-300 ease-out dark:bg-[#22A07B]"
+                  style={{ transform: `scaleX(${progressRatio})` }}
                 />
               </div>
             </div>
 
-            {/* Volume KPI with custom segmented kg/lbs toggle */}
-            <div className="rounded-2xl bg-[#F2F4F7] p-3.5 dark:bg-black">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <Weight className="h-3.5 w-3.5 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
-                  <span className="truncate text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
-                    {t("workout_builder.session.total_volume")}
-                  </span>
-                </div>
+            {/* Total Volume */}
+            <div className="rounded-2xl border border-black/[0.05] bg-[#F2F4F7]/70 px-4 py-3 dark:border-white/[0.06] dark:bg-black/55">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
+                  {t("workout_builder.session.total_volume")}
+                </span>
 
-                {/* Custom Apple HIG segmented pill (zero native select) */}
                 <div className="inline-flex rounded-full bg-black/[0.06] p-0.5 dark:bg-white/[0.08]">
                   {(["kg", "lbs"] as WeightUnit[]).map((u) => (
                     <button
+                      aria-pressed={volumeUnit === u}
                       className={cn(
                         "rounded-full px-2 py-0.5 text-[11px] font-semibold transition-colors",
                         volumeUnit === u
@@ -134,7 +124,7 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
                 </div>
               </div>
 
-              <div className="font-display text-3xl font-bold tabular-nums text-[#111518] dark:text-white">
+              <div className="mt-1 font-display text-2xl font-bold tabular-nums text-[#111518] dark:text-white">
                 {totalVolume.toFixed(volumeUnit === "lbs" ? 1 : 0)}{" "}
                 <span className="font-sans text-sm font-medium text-[#5C6670] dark:text-[#8E98A3]">{volumeUnit}</span>
               </div>
