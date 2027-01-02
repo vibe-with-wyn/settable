@@ -411,3 +411,162 @@ export function ExerciseListSkeleton({ rows = 5 }: { rows?: number }) {
     </div>
   );
 }
+
+function AuthSkeletonShell({ children, embedded = false }: { children: React.ReactNode; embedded?: boolean }) {
+  if (embedded) {
+    return (
+      <div aria-busy="true" className="mx-auto w-full max-w-[368px]">
+        {children}
+      </div>
+    );
+  }
+  return (
+    <div aria-busy="true" className="flex w-full flex-1 flex-col items-center justify-center py-3 sm:py-4">
+      <div className="mx-auto w-full max-w-[368px]">{children}</div>
+    </div>
+  );
+}
+
+/** Borderless Sign In skeleton matching CredentialsLoginForm */
+export function AuthSignInSkeleton({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <AuthSkeletonShell embedded={embedded}>
+      <div className="mb-5 space-y-2">
+        <Skeleton className="h-7 w-56 max-w-full" rounded="rounded-lg" />
+        <Skeleton className="h-4 w-64 max-w-full" rounded="rounded-md" />
+      </div>
+
+      <div className="space-y-3.5">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3.5 w-12" rounded="rounded" />
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-3.5 w-16" rounded="rounded" />
+            <Skeleton className="h-3 w-24" rounded="rounded" />
+          </div>
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+        </div>
+
+        <Skeleton className="mt-1 h-11 w-full" rounded="rounded-full" />
+      </div>
+
+      <div className="my-4 flex items-center gap-3">
+        <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
+        <Skeleton className="h-3 w-5" rounded="rounded" />
+        <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
+      </div>
+
+      <Skeleton className="h-11 w-full" rounded="rounded-full" />
+
+      <div className="mt-4 flex justify-center">
+        <Skeleton className="h-3.5 w-44" rounded="rounded-md" />
+      </div>
+    </AuthSkeletonShell>
+  );
+}
+
+/** Borderless Sign Up skeleton matching SignUpForm (2-col name, email, password, privacy checkbox) */
+export function AuthSignUpSkeleton({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <AuthSkeletonShell embedded={embedded}>
+      <div className="mb-3.5 space-y-1.5">
+        <Skeleton className="h-7 w-48 max-w-full" rounded="rounded-lg" />
+        <Skeleton className="h-3.5 w-72 max-w-full" rounded="rounded-md" />
+      </div>
+
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-3">
+          {[0, 1].map((i) => (
+            <div className="space-y-1.5" key={i}>
+              <Skeleton className="h-3.5 w-16" rounded="rounded" />
+              <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-1.5">
+          <Skeleton className="h-3.5 w-12" rounded="rounded" />
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+        </div>
+
+        <div className="space-y-1.5">
+          <Skeleton className="h-3.5 w-16" rounded="rounded" />
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+        </div>
+
+        <div className="flex items-center gap-2.5 pt-0.5">
+          <Skeleton className="h-[18px] w-[18px] shrink-0" rounded="rounded-[5.5px]" />
+          <Skeleton className="h-3.5 w-56 max-w-full" rounded="rounded" />
+        </div>
+
+        <Skeleton className="mt-1 h-11 w-full" rounded="rounded-full" />
+      </div>
+
+      <div className="my-3 flex items-center gap-3">
+        <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
+        <Skeleton className="h-3 w-5" rounded="rounded" />
+        <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
+      </div>
+
+      <Skeleton className="h-11 w-full" rounded="rounded-full" />
+
+      <div className="mt-3 flex justify-center">
+        <Skeleton className="h-3.5 w-44" rounded="rounded-md" />
+      </div>
+    </AuthSkeletonShell>
+  );
+}
+
+/** Borderless Forgot Password skeleton matching ForgotPasswordForm */
+export function AuthForgotPasswordSkeleton({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <AuthSkeletonShell embedded={embedded}>
+      <div className="mb-5 space-y-2">
+        <Skeleton className="h-7 w-44 max-w-full" rounded="rounded-lg" />
+        <Skeleton className="h-4 w-64 max-w-full" rounded="rounded-md" />
+      </div>
+
+      <div className="space-y-3.5">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3.5 w-12" rounded="rounded" />
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+        </div>
+        <Skeleton className="mt-1 h-11 w-full" rounded="rounded-full" />
+      </div>
+
+      <div className="mt-4 flex justify-center">
+        <Skeleton className="h-3.5 w-28" rounded="rounded-md" />
+      </div>
+    </AuthSkeletonShell>
+  );
+}
+
+/** Borderless Reset Password skeleton matching ResetPasswordForm */
+export function AuthResetPasswordSkeleton({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <AuthSkeletonShell embedded={embedded}>
+      <div className="mb-5 space-y-2">
+        <Skeleton className="h-7 w-44 max-w-full" rounded="rounded-lg" />
+        <Skeleton className="h-4 w-60 max-w-full" rounded="rounded-md" />
+      </div>
+
+      <div className="space-y-3.5">
+        <div className="space-y-1.5">
+          <Skeleton className="h-3.5 w-24" rounded="rounded" />
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+          <Skeleton className="h-1.5 w-full" rounded="rounded-full" />
+        </div>
+
+        <div className="space-y-1.5">
+          <Skeleton className="h-3.5 w-28" rounded="rounded" />
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+        </div>
+
+        <Skeleton className="mt-1 h-11 w-full" rounded="rounded-full" />
+      </div>
+    </AuthSkeletonShell>
+  );
+}
