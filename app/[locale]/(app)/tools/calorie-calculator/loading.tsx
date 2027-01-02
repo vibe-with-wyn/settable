@@ -1,5 +1,5 @@
-import { AppPageSkeleton } from "@/components/ui/page-skeletons";
+import { CalorieHubSkeleton } from "@/components/ui/page-skeletons";
 
 export default function CalorieCalculatorLoading() {
-  return <AppPageSkeleton />;
+  return <CalorieHubSkeleton />;
 }

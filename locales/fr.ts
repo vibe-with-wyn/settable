@@ -195,7 +195,7 @@ export default {
       },
 
       premium: {
-        name: "PREMIUM ⭐",
+        name: "PREMIUM",
         price_label: "7,90€/mois ou 49€/an",
         badge: "PLUS POPULAIRE • Pour les passionnés",
         description: "Toutes les fonctions + accès anticipé",
@@ -474,7 +474,7 @@ export default {
       how_it_works_step3: "Nous personnalisons selon votre objectif (perdre, maintenir ou prendre du poids)",
       calculate: "Calculer",
       calculating: "Calcul en cours...",
-      tap_info_icons: "Appuyez sur les icônes ℹ️ pour plus d'informations",
+      tap_info_icons: "Appuyez sur les icônes info pour plus d'informations",
       gender: "Sexe",
       male: "Homme",
       female: "Femme",
@@ -851,7 +851,7 @@ export default {
           description: "20-30 min",
         },
         tips: "Adaptez ce plan selon votre niveau et vos objectifs !",
-        cta: "⬆️ Calculer mes zones maintenant",
+        cta: "Calculer mes zones maintenant",
       },
       seo_faq_title: "Questions Fréquentes sur les Zones de Fréquence Cardiaque",
       seo_faq_q1_question: "Qu'est-ce que la fréquence cardiaque maximale (FCM) ?",

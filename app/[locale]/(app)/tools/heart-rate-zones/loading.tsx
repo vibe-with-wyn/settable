@@ -1,5 +1,5 @@
-import { AppPageSkeleton } from "@/components/ui/page-skeletons";
+import { HeartRateZonesSkeleton } from "@/components/ui/page-skeletons";
 
 export default function HeartRateZonesLoading() {
-  return <AppPageSkeleton />;
+  return <HeartRateZonesSkeleton />;
 }

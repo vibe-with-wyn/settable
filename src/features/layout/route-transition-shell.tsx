@@ -5,11 +5,14 @@ import { usePathname } from "next/navigation";
 
 import {
   AppPageSkeleton,
+  CalorieHubSkeleton,
+  HeartRateZonesSkeleton,
   NutritionPageSkeleton,
   PricingPageSkeleton,
   ProfilePageSkeleton,
   ProgramsPageSkeleton,
   StatisticsPageSkeleton,
+  ToolCalculatorSplitSkeleton,
   ToolsPageSkeleton,
 } from "@/components/ui/page-skeletons";
 
@@ -35,6 +38,15 @@ function renderSkeletonForPath(normalizedPath: string): ReactNode {
   }
   if (normalizedPath === "/tools") {
     return <ToolsPageSkeleton />;
+  }
+  if (normalizedPath === "/tools/calorie-calculator") {
+    return <CalorieHubSkeleton />;
+  }
+  if (normalizedPath === "/tools/heart-rate-zones") {
+    return <HeartRateZonesSkeleton />;
+  }
+  if (normalizedPath.startsWith("/tools/")) {
+    return <ToolCalculatorSplitSkeleton />;
   }
   if (normalizedPath === "/premium" || normalizedPath.startsWith("/premium/")) {
     return <PricingPageSkeleton />;

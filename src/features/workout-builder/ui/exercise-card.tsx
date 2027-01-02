@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Image from "next/image";
-import { Play, Shuffle, MoreVertical, Trash2, Info, Target } from "lucide-react";
+import { Check, Play, Shuffle, MoreVertical, Trash2, Info, Target } from "lucide-react";
 import { useI18n } from "locales/client";
 import { ExerciseAttributeNameEnum } from "@prisma/client";
 
@@ -167,7 +167,8 @@ export function ExerciseCard({ exercise, muscle, onShuffle, onPick, onDelete }: 
               {t("workout_builder.exercise.shuffle")}
             </Button>
             <Button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white" onClick={() => onPick(exercise.id)} size="small">
-              ⭐ {t("workout_builder.exercise.pick")}
+              <Check className="mr-1 h-4 w-4" />
+              {t("workout_builder.exercise.pick")}
             </Button>
           </div>
         </CardContent>

@@ -221,7 +221,7 @@ export default {
       },
 
       premium: {
-        name: "PREMIUM ⭐",
+        name: "PREMIUM",
         price_label: "€7.90/月或€49/年",
         badge: "最受欢迎 • 给爱好者",
         description: "所有功能 + 早期访问",
@@ -1021,7 +1021,7 @@ export default {
       how_it_works_step3: "我们根据您的目标（减重、维持或增重）进行个性化调整",
       calculate: "计算",
       calculating: "计算中...",
-      tap_info_icons: "点击 ℹ️ 图标获取更多信息",
+      tap_info_icons: "点击信息图标获取更多信息",
       gender: "性别",
       male: "男性",
       female: "女性",
@@ -1381,7 +1381,7 @@ export default {
           description: "20-30分钟",
         },
         tips: "根据您的水平和目标调整此计划！",
-        cta: "⬆️ 立即计算我的区间",
+        cta: "立即计算我的区间",
       },
       seo_faq_title: "关于心率区间的常见问题",
       seo_faq_q1_question: "什么是最大心率 (MHR)?",

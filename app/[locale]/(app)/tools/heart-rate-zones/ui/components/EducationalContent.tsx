@@ -59,7 +59,7 @@ export function EducationalContent() {
       description: t("tools.heart-rate-zones.training_tips_2.description1"),
     },
     {
-      emoji: "⏱️",
+      emoji: "",
       title: t("tools.heart-rate-zones.training_tips_2.title2"),
       description: t("tools.heart-rate-zones.training_tips_2.description2"),
     },
@@ -85,7 +85,7 @@ export function EducationalContent() {
       fact: t("tools.heart-rate-zones.quick_facts.fact2"),
     },
     {
-      emoji: "⌚",
+      emoji: "",
       fact: t("tools.heart-rate-zones.quick_facts.fact3"),
     },
     {

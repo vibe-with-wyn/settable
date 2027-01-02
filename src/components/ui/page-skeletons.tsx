@@ -114,29 +114,193 @@ export function StatisticsPageSkeleton() {
   );
 }
 
-/** Tools page skeleton matching 2x3 calculator cards */
+/** Tools hub skeleton matching Calculators 4-row index + 2 Connected trackers */
 export function ToolsPageSkeleton() {
   return (
-    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-8 py-6 sm:py-10">
       <div className="space-y-2">
         <Skeleton className="h-8 w-40" rounded="rounded-xl" />
-        <Skeleton className="h-4 w-72 max-w-full" rounded="rounded-lg" />
+        <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <SkeletonCard className="space-y-4 p-6" key={i}>
-            <div className="flex items-center justify-between">
-              <Skeleton className="h-11 w-11" rounded="rounded-2xl" />
-              <Skeleton className="h-4 w-4" rounded="rounded-full" />
+
+      {/* Calculators hairline-divided list */}
+      <div className="space-y-3">
+        <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+        <div className="divide-y divide-black/[0.06] overflow-hidden rounded-[24px] border border-black/[0.06] bg-white dark:divide-white/[0.07] dark:border-white/[0.08] dark:bg-[#121417]">
+          {[0, 1, 2, 3].map((i) => (
+            <div className="flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5" key={i}>
+              <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-xl" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-4 w-36" rounded="rounded-md" />
+                  <Skeleton className="h-5 w-16" rounded="rounded-full" />
+                </div>
+                <Skeleton className="h-3.5 w-72 max-w-full" rounded="rounded-md" />
+              </div>
+              <Skeleton className="h-4 w-4 shrink-0" rounded="rounded-full" />
             </div>
-            <div className="space-y-2">
-              <Skeleton className="h-5 w-40" rounded="rounded-lg" />
-              <Skeleton className="h-3.5 w-full" rounded="rounded-md" />
-              <Skeleton className="h-3.5 w-3/4" rounded="rounded-md" />
+          ))}
+        </div>
+      </div>
+
+      {/* Connected trackers 2-column row */}
+      <div className="space-y-3">
+        <Skeleton className="h-3.5 w-32" rounded="rounded-md" />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[0, 1].map((i) => (
+            <SkeletonCard className="flex items-start gap-3.5 p-5" key={i}>
+              <Skeleton className="h-10 w-10 shrink-0" rounded="rounded-xl" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <Skeleton className="h-4 w-40" rounded="rounded-md" />
+                <Skeleton className="h-3 w-full" rounded="rounded-md" />
+                <Skeleton className="h-3 w-4/5" rounded="rounded-md" />
+              </div>
+            </SkeletonCard>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Calorie Calculator Hub skeleton matching 5-row formula list + comparison bar */
+export function CalorieHubSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-3">
+        <Skeleton className="h-3.5 w-24" rounded="rounded-md" />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-64 max-w-full" rounded="rounded-xl" />
+            <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
+          </div>
+          <Skeleton className="h-9 w-32" rounded="rounded-full" />
+        </div>
+      </div>
+
+      <div className="divide-y divide-black/[0.06] overflow-hidden rounded-[24px] border border-black/[0.06] bg-white dark:divide-white/[0.07] dark:border-white/[0.08] dark:bg-[#121417]">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5" key={i}>
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-4 w-48" rounded="rounded-md" />
+                <Skeleton className="h-5 w-12" rounded="rounded-full" />
+              </div>
+              <Skeleton className="h-3.5 w-full max-w-md" rounded="rounded-md" />
             </div>
-          </SkeletonCard>
+            <div className="flex items-center gap-3">
+              <div className="space-y-1.5 text-right">
+                <Skeleton className="ml-auto h-3.5 w-20" rounded="rounded-md" />
+                <Skeleton className="ml-auto h-3 w-24" rounded="rounded-md" />
+              </div>
+              <Skeleton className="h-4 w-4 shrink-0" rounded="rounded-full" />
+            </div>
+          </div>
         ))}
       </div>
+
+      <Skeleton className="h-[72px] w-full" rounded="rounded-[22px]" />
+    </div>
+  );
+}
+
+/** 2-column split skeleton matching BMI, Peptide, and Calorie formula calculators */
+export function ToolCalculatorSplitSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-2.5">
+        <Skeleton className="h-3.5 w-24" rounded="rounded-md" />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-56 max-w-full" rounded="rounded-xl" />
+            <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
+          </div>
+          <Skeleton className="h-9 w-32" rounded="rounded-full" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <SkeletonCard className="space-y-5 p-6 lg:col-span-6">
+          <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+          {[0, 1, 2].map((i) => (
+            <div className="space-y-2" key={i}>
+              <Skeleton className="h-3.5 w-24" rounded="rounded-md" />
+              <Skeleton className="h-11 w-full" rounded="rounded-xl" />
+            </div>
+          ))}
+        </SkeletonCard>
+
+        <SkeletonCard className="space-y-5 p-6 lg:col-span-6">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-2">
+              <Skeleton className="h-3.5 w-20" rounded="rounded-md" />
+              <Skeleton className="h-12 w-32" rounded="rounded-xl" />
+            </div>
+            <Skeleton className="h-12 w-24" rounded="rounded-xl" />
+          </div>
+          <Skeleton className="h-3 w-full" rounded="rounded-full" />
+          <div className="grid grid-cols-2 gap-3">
+            {[0, 1].map((i) => (
+              <div className="space-y-2 rounded-xl bg-[#F2F4F7] p-3.5 dark:bg-black/50" key={i}>
+                <Skeleton className="h-3 w-20" rounded="rounded-md" />
+                <Skeleton className="h-5 w-28" rounded="rounded-md" />
+              </div>
+            ))}
+          </div>
+          <Skeleton className="h-10 w-full" rounded="rounded-xl" />
+        </SkeletonCard>
+      </div>
+    </div>
+  );
+}
+
+/** Heart Rate Zones skeleton matching Age + Max HR cards and 5-zone stack */
+export function HeartRateZonesSkeleton() {
+  return (
+    <div aria-busy="true" className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+      <div className="space-y-2.5">
+        <Skeleton className="h-3.5 w-24" rounded="rounded-md" />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-52 max-w-full" rounded="rounded-xl" />
+            <Skeleton className="h-4 w-80 max-w-full" rounded="rounded-lg" />
+          </div>
+          <Skeleton className="h-9 w-36" rounded="rounded-full" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <SkeletonCard className="space-y-4 p-6 md:col-span-7">
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-5 w-20" rounded="rounded-md" />
+            <Skeleton className="h-8 w-12" rounded="rounded-lg" />
+          </div>
+          <Skeleton className="h-2.5 w-full" rounded="rounded-full" />
+        </SkeletonCard>
+        <SkeletonCard className="space-y-4 p-6 md:col-span-5">
+          <Skeleton className="h-3.5 w-36" rounded="rounded-md" />
+          <Skeleton className="h-11 w-28" rounded="rounded-xl" />
+        </SkeletonCard>
+      </div>
+
+      <SkeletonCard className="space-y-4 p-6">
+        <Skeleton className="h-5 w-44" rounded="rounded-md" />
+        <Skeleton className="h-3.5 w-full" rounded="rounded-full" />
+        <div className="space-y-3 pt-1">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div className="flex items-center justify-between rounded-2xl bg-[#F2F4F7] p-4 dark:bg-black/50" key={i}>
+              <div className="flex items-center gap-3">
+                <Skeleton className="h-9 w-9 shrink-0" rounded="rounded-xl" />
+                <div className="space-y-1.5">
+                  <Skeleton className="h-4 w-32" rounded="rounded-md" />
+                  <Skeleton className="h-3 w-52 max-w-full" rounded="rounded-md" />
+                </div>
+              </div>
+              <Skeleton className="h-6 w-20 shrink-0" rounded="rounded-md" />
+            </div>
+          ))}
+        </div>
+      </SkeletonCard>
     </div>
   );
 }
