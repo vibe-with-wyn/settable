@@ -197,7 +197,7 @@ export function EditSetsModal({ exercise, open, onOpenChange }: EditSetsModalPro
           <input
             className="input input-bordered input-sm w-full text-center font-semibold"
             readOnly
-            value="✔"
+            value="BW"
           />
         );
       default:

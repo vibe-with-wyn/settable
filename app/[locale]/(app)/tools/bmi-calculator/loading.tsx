@@ -1,5 +1,5 @@
-import { AppPageSkeleton } from "@/components/ui/page-skeletons";
+import { ToolCalculatorSplitSkeleton } from "@/components/ui/page-skeletons";
 
 export default function BmiCalculatorLoading() {
-  return <AppPageSkeleton />;
+  return <ToolCalculatorSplitSkeleton />;
 }

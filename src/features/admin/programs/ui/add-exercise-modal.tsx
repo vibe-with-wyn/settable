@@ -374,9 +374,9 @@ export function AddExerciseModal({ open, onOpenChange, sessionId, nextOrder }: A
                                   </label>
                                   <input
                                     className="input input-bordered input-sm"
-                                    placeholder="✔"
+                                    placeholder="BW"
                                     readOnly
-                                    value="✔"
+                                    value="BW"
                                   />
                                 </div>
                               )}
