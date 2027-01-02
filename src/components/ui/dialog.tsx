@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-[990] bg-black/55 backdrop-blur-md overscroll-contain data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 dark:bg-black/75",
+      "fixed inset-0 z-[990] bg-black/48 backdrop-blur-md overscroll-contain data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 dark:bg-black/72",
       className,
     )}
     ref={ref}
@@ -34,7 +34,7 @@ const DialogContent = React.forwardRef<
     <DialogOverlay />
     <DialogPrimitive.Content
       className={cn(
-        "settable-scroll fixed left-1/2 top-1/2 z-[1000] grid max-h-[88dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto overscroll-contain rounded-[24px] border border-black/[0.08] bg-white p-6 text-[#111518] shadow-[0_24px_64px_rgba(16,24,40,0.22)] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] dark:border-white/[0.11] dark:bg-[#121417] dark:text-[#F5F7F9] dark:shadow-[0_28px_72px_rgba(0,0,0,0.85)] sm:p-7",
+        "settable-scroll fixed left-1/2 top-1/2 z-[1000] grid max-h-[88dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto overscroll-contain rounded-[26px] border border-black/[0.08] bg-white p-6 text-[#111518] shadow-[0_24px_64px_rgba(16,24,40,0.2)] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] dark:border-white/[0.1] dark:bg-[#16191D] dark:text-[#F5F7F9] dark:shadow-[0_28px_72px_rgba(0,0,0,0.85)] sm:p-7",
         className,
       )}
       ref={ref}

@@ -5,16 +5,18 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@/shared/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-center text-sm font-semibold outline-none transition-[transform,background-color,border-color,color,opacity] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#22A07B]/45 dark:focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-45 disabled:active:scale-100 [&>svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-center text-sm font-semibold outline-none transition-[transform,background-color,border-color,color,opacity] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#22A07B]/45 dark:focus-visible:ring-offset-[#16191D] disabled:pointer-events-none disabled:opacity-45 disabled:active:scale-100 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]",
+          "bg-[#1B7A5E] text-white shadow-sm hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#04120D] dark:hover:bg-[#1E926F]",
         destructive:
-          "bg-red-600 text-white shadow-sm hover:bg-red-700 dark:bg-red-500 dark:text-white dark:hover:bg-red-600",
+          "bg-[#DC2626] text-white shadow-sm hover:bg-[#B91C1C] focus-visible:ring-[#DC2626]/40 dark:bg-[#E5484D] dark:text-white dark:hover:bg-[#D93D42] dark:focus-visible:ring-[#E5484D]/45",
+        "destructive-subtle":
+          "bg-transparent text-[#DC2626] hover:bg-[#DC2626]/[0.08] focus-visible:ring-[#DC2626]/35 dark:text-[#FF5A5F] dark:hover:bg-[#FF5A5F]/[0.12] dark:focus-visible:ring-[#FF5A5F]/40",
         secondary:
-          "bg-[#F2F4F7] text-[#111518] hover:bg-[#E6EAEF] dark:bg-[#1A1D22] dark:text-[#F5F7F9] dark:hover:bg-[#232830]",
+          "bg-[#E9EDF2] text-[#111518] hover:bg-[#DFE5EC] dark:bg-white/[0.1] dark:text-white dark:hover:bg-white/[0.15]",
         ghost:
           "bg-transparent text-[#5C6670] hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F7F9]",
         link: "bg-transparent px-0 text-[#1B7A5E] underline-offset-4 hover:underline dark:text-[#22A07B]",
