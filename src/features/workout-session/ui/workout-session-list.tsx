@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Play, Repeat2, Trash2 } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import { ExerciseAttributeNameEnum } from "@prisma/client";
@@ -11,18 +12,47 @@ import { useWorkoutBuilderStore } from "@/features/workout-builder/model/workout
 import { getExerciseAttributesValueOf, getPrimaryMuscle, getAttributeValue } from "@/entities/exercise/shared/muscles";
 import { brandedToast } from "@/components/ui/toast";
 import { InlineTooltip } from "@/components/ui/tooltip";
-import { Link } from "@/components/ui/link";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-const BADGE_COLORS = [
-  "bg-blue-100 text-blue-700 border-blue-300 dark:bg-blue-900 dark:text-blue-100 dark:border-blue-800",
-  "bg-green-100 text-green-700 border-green-300 dark:bg-green-900 dark:text-green-100 dark:border-green-800",
-  "bg-red-100 text-red-700 border-red-300 dark:bg-red-900 dark:text-red-300 dark:border-red-700",
-  "bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-900 dark:text-purple-100 dark:border-purple-800",
-  "bg-orange-100 text-orange-700 border-orange-300 dark:bg-orange-900 dark:text-orange-100 dark:border-orange-800",
-  "bg-pink-100 text-pink-700 border-pink-300 dark:bg-pink-900 dark:text-pink-100 dark:border-pink-800",
-];
+const MAX_VISIBLE_EXERCISES = 4;
+
+function formatDuration(startedAt: string, endedAt?: string, storedDuration?: number): string | null {
+  let seconds = storedDuration;
+  if (seconds === undefined && endedAt) {
+    seconds = Math.max(0, Math.round((new Date(endedAt).getTime() - new Date(startedAt).getTime()) / 1000));
+  }
+  if (seconds === undefined || Number.isNaN(seconds)) return null;
+  const mins = Math.floor(seconds / 60);
+  if (mins >= 60) {
+    const hrs = Math.floor(mins / 60);
+    const rem = mins % 60;
+    return rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`;
+  }
+  if (mins > 0) return `${mins} min`;
+  return "< 1 min";
+}
+
+function formatMuscleTitle(muscles: string[], t: ReturnType<typeof useI18n>): string {
+  if (!muscles || muscles.length === 0) return "Workout Session";
+  const labels = muscles.map((muscle) => {
+    const key = `workout_builder.muscles.${muscle.toLowerCase()}`;
+    try {
+      const translated = (t as unknown as (k: string) => string)(key);
+      if (translated && typeof translated === "string" && translated !== key) return translated;
+    } catch {
+      // Fallback below
+    }
+    return muscle
+      .toLowerCase()
+      .split("_")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+  });
+  if (labels.length === 1) return `${labels[0]} Workout`;
+  if (labels.length === 2) return `${labels[0]} & ${labels[1]}`;
+  return `${labels.slice(0, 2).join(", ")} +${labels.length - 2}`;
+}
 
 export function WorkoutSessionList() {
   const locale = useCurrentLocale();
@@ -61,7 +91,6 @@ export function WorkoutSessionList() {
       ),
     );
 
-    // Utilise les muscles stockés dans la session, sinon fallback sur les muscles primaires des exercices
     const allMuscles =
       sessionToCopy.muscles && sessionToCopy.muscles.length > 0
         ? sessionToCopy.muscles
@@ -91,127 +120,172 @@ export function WorkoutSessionList() {
 
     const exercisesOrder = sessionToCopy.exercises.map((ex) => ex.id);
 
-    // 5. inject in the builder and go step 3
     loadFromSession({
       equipment: allEquipment,
       muscles: allMuscles,
       exercisesByMuscle,
       exercisesOrder,
     });
-    router.push("/?fromSession=1");
+    router.push(`/${locale}?fromSession=1`);
   };
 
   return (
-    <div className="space-y-4 mt-10">
-      <h2 className="text-xl font-bold mt-5 mb-2 text-slate-900 dark:text-slate-200">
-        {t("workout_builder.session.history", { count: sessions.length })}
-      </h2>
-      {sessions.length === 0 && <div className="text-slate-500 dark:text-slate-400">{t("workout_builder.session.no_workout_yet")}</div>}
-      <ul className="divide-y divide-slate-200 dark:divide-slate-700/50">
-        {sessions.map((session) => {
-          const isActive = session.status === "active";
-          return (
-            <li
-              className="px-2 flex flex-col sm:flex-row items-start sm:items-center justify-between py-4 gap-2 sm:gap-0 hover:bg-slate-50 dark:hover:bg-slate-800/70 rounded-lg space-x-4"
-              key={session.id}
-            >
-              <div className="flex items-center flex-col">
-                <span className="font-bold text-base tabular-nums text-slate-900 dark:text-slate-200">
-                  {new Date(session.startedAt).toLocaleDateString(locale)}
-                </span>
-                <span className="text-xs text-slate-700 dark:text-slate-300 tabular-nums">
-                  {t("workout_builder.session.start") || "start"}
-                  {" : "}
-                  {new Date(session.startedAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
-                </span>
-                {session.endedAt && (
-                  <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                    {t("workout_builder.session.end") || "end"}
-                    {" : "}
-                    {new Date(session.endedAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
-                  </span>
-                )}
-                {session.muscles && session.muscles.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-1 justify-center">
-                    {session.muscles.map((muscle, idx) => (
-                      <span
-                        className={`inline-block border rounded-full px-2 py-0.5 text-xs font-semibold ${BADGE_COLORS[idx % BADGE_COLORS.length]}`}
-                        key={muscle}
-                      >
-                        {t(("workout_builder.muscles." + muscle.toLowerCase()) as keyof typeof t)}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {session.status === "active" && (
-                  <div className="relative mt-1">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-semibold">
-                      {t("commons.in_progress")}
-                    </span>
-                    <span className="absolute top-0 right-0 w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2 flex-1">
-                {session.exercises?.map((ex, idx) => {
-                  const exerciseName = locale === "fr" ? ex.name : ex.nameEn;
-                  return (
-                    <span
-                      className={`inline-block border rounded-full px-1 text-xs font-semibold ${BADGE_COLORS[idx % BADGE_COLORS.length]}`}
-                      key={ex.id}
-                    >
-                      {exerciseName?.toUpperCase() || t("workout_builder.session.exercise")}
-                    </span>
-                  );
-                })}
-              </div>
-              <div className="flex gap-2 items-center mt-2 sm:mt-0">
-                {isActive && (
-                  <Link className="w-auto flex items-center gap-2 flex-col" href="/" variant="nav">
-                    <Play className="w-7 h-7 text-blue-500 dark:text-blue-400" />
-                    <span className="sr-only">{t("workout_builder.session.back_to_workout")}</span>
-                    <span>{t("workout_builder.session.back_to_workout")}</span>
-                  </Link>
-                )}
-                {!isActive && (
-                  <InlineTooltip
-                    side="left"
-                    title={
-                      activeSession ? t("workout_builder.session.already_have_a_active_session") : t("workout_builder.session.repeat")
-                    }
-                  >
-                    <span className="inline-flex">
-                      <Button
-                        aria-label={t("workout_builder.session.repeat")}
-                        className="h-10 w-10"
-                        disabled={!!activeSession}
-                        onClick={() => handleRepeat(session.id)}
-                        size="icon"
-                        variant="ghost"
-                      >
-                        <Repeat2 className="h-5 w-5 text-[#1B7A5E] dark:text-[#22A07B]" />
-                      </Button>
-                    </span>
-                  </InlineTooltip>
-                )}
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h2 className="font-display text-base font-bold tracking-tight text-[#111518] dark:text-white">
+            Workout History
+          </h2>
+          <span className="inline-flex h-5 min-w-[22px] items-center justify-center rounded-full bg-black/[0.05] px-1.5 text-[11px] font-semibold tabular-nums text-[#5C6670] dark:bg-white/[0.08] dark:text-[#9CA6B0]">
+            {sessions.length}
+          </span>
+        </div>
+      </div>
 
-                {!isActive && (
-                  <InlineTooltip side="top" title={t("workout_builder.session.delete")}>
-                    <Button
-                      aria-label={t("workout_builder.session.delete")}
-                      onClick={() => setDeleteTargetId(session.id)}
-                      size="icon"
-                      variant="destructive-subtle"
+      {sessions.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-black/[0.08] px-4 py-8 text-center dark:border-white/[0.09]">
+          <p className="text-sm font-medium text-[#374151] dark:text-[#C8D0D8]">
+            {t("workout_builder.session.no_workout_yet")}
+          </p>
+          <p className="mt-1 text-xs text-[#6B7682] dark:text-[#78828E]">
+            Complete a session or import a CSV to build your training history.
+          </p>
+        </div>
+      ) : (
+        <ul className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+          {sessions.map((session) => {
+            const isActive = session.status === "active";
+            const startDate = new Date(session.startedAt);
+            const monthLabel = new Intl.DateTimeFormat(locale, { month: "short" }).format(startDate);
+            const dayNumber = startDate.getDate();
+            const startTime = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(startDate);
+            const durationLabel = formatDuration(session.startedAt, session.endedAt, session.duration);
+            const exercises = session.exercises ?? [];
+            const completedSets = exercises.reduce((sum, ex) => sum + (ex.sets?.filter((s) => s.completed).length ?? 0), 0);
+            const title = formatMuscleTitle(session.muscles ?? [], t);
+            const visibleExercises = exercises.slice(0, MAX_VISIBLE_EXERCISES);
+            const remainingCount = Math.max(0, exercises.length - visibleExercises.length);
+
+            const metaItems: string[] = [startTime];
+            if (durationLabel) metaItems.push(durationLabel);
+            metaItems.push(`${exercises.length} ${exercises.length === 1 ? "exercise" : "exercises"}`);
+            if (completedSets > 0) metaItems.push(`${completedSets} ${completedSets === 1 ? "set" : "sets"}`);
+
+            return (
+              <li
+                className="-mx-2.5 flex flex-col gap-3 rounded-2xl px-2.5 py-4 transition-colors first:pt-2 last:pb-1 hover:bg-black/[0.025] dark:hover:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between"
+                key={session.id}
+              >
+                <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                  {/* Date block */}
+                  <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-black/[0.05] bg-[#F2F4F7] dark:border-white/[0.06] dark:bg-[#191D23]">
+                    <span className="text-[10px] font-semibold leading-none text-[#1B7A5E] dark:text-[#22A07B]">
+                      {monthLabel}
+                    </span>
+                    <span className="mt-1 font-display text-lg font-bold leading-none tabular-nums text-[#111518] dark:text-white">
+                      {dayNumber}
+                    </span>
+                  </div>
+
+                  {/* Session content */}
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-[15px] font-semibold leading-snug text-[#111518] dark:text-white">{title}</h3>
+                        {isActive && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1B7A5E]/[0.12] px-2 py-0.5 text-[11px] font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#1B7A5E] dark:bg-[#22A07B]" />
+                            {t("commons.in_progress")}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
+                        {metaItems.map((item, idx) => (
+                          <span className="inline-flex items-center gap-2" key={idx}>
+                            {idx > 0 && <span aria-hidden="true" className="h-3 w-px bg-black/[0.1] dark:bg-white/[0.12]" />}
+                            <span>{item}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {visibleExercises.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {visibleExercises.map((ex) => {
+                          const exerciseName = (locale === "fr" ? ex.name : ex.nameEn) || t("workout_builder.session.exercise");
+                          return (
+                            <span
+                              className="inline-flex max-w-[220px] truncate rounded-lg border border-black/[0.06] bg-[#F2F4F7]/80 px-2.5 py-1 text-xs font-medium text-[#374151] dark:border-white/[0.07] dark:bg-white/[0.05] dark:text-[#C8D0D8]"
+                              key={ex.id}
+                            >
+                              {exerciseName}
+                            </span>
+                          );
+                        })}
+                        {remainingCount > 0 && (
+                          <span className="inline-flex rounded-lg px-1.5 py-1 text-xs font-medium tabular-nums text-[#6B7682] dark:text-[#78828E]">
+                            +{remainingCount} more
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex shrink-0 items-center justify-end gap-1 sm:pl-2">
+                  {isActive ? (
+                    <Link
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#1B7A5E] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B] !no-underline"
+                      href={`/${locale}`}
                     >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </InlineTooltip>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      <span>{t("workout_builder.session.back_to_workout")}</span>
+                    </Link>
+                  ) : (
+                    <>
+                      <InlineTooltip
+                        side="top"
+                        title={
+                          activeSession
+                            ? t("workout_builder.session.already_have_a_active_session")
+                            : t("workout_builder.session.repeat")
+                        }
+                      >
+                        <span className="inline-flex">
+                          <Button
+                            aria-label={t("workout_builder.session.repeat")}
+                            className="h-9 w-9 rounded-full text-[#5C6670] hover:bg-[#1B7A5E]/[0.1] hover:text-[#1B7A5E] dark:text-[#8E98A3] dark:hover:bg-[#22A07B]/[0.14] dark:hover:text-[#22A07B]"
+                            disabled={!!activeSession}
+                            onClick={() => handleRepeat(session.id)}
+                            size="icon"
+                            variant="ghost"
+                          >
+                            <Repeat2 className="h-[18px] w-[18px]" />
+                          </Button>
+                        </span>
+                      </InlineTooltip>
+
+                      <InlineTooltip side="top" title={t("workout_builder.session.delete")}>
+                        <Button
+                          aria-label={t("workout_builder.session.delete")}
+                          className="h-9 w-9 rounded-full"
+                          onClick={() => setDeleteTargetId(session.id)}
+                          size="icon"
+                          variant="destructive-subtle"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </InlineTooltip>
+                    </>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
       <Dialog
         onOpenChange={(open) => {
