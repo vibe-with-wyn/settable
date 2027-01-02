@@ -288,11 +288,11 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
         </div>
       </div>
 
-      {/* Middle: Clean Metric Columns */}
+      {/* Middle: Clean Metric Columns (never crushes on 3 columns — wraps cleanly into 2-up grid) */}
       <div
         className={cn(
           "grid min-w-0 flex-1 gap-2.5",
-          types.length >= 3 ? "grid-cols-1 sm:grid-cols-3" : types.length === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1",
+          types.length >= 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1",
         )}
       >
         {types.map((type, columnIndex) => {
