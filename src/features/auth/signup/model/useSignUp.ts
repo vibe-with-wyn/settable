@@ -14,10 +14,6 @@ export const useSignUp = () => {
 
   const mutation = useMutation({
     mutationFn: async (values: SignUpSchema) => {
-      if (values.password !== values.verifyPassword) {
-        throw new Error("PASSWORD_MISMATCH");
-      }
-
       const result = await signUpAction(values);
 
       if (result?.serverError) {
