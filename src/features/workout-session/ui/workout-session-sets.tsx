@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { Check, Play, ArrowRight, Trophy as TrophyIcon, Plus, Hourglass } from "lucide-react";
+import { ArrowRight, Check, Info, Play, Plus, Trophy as TrophyIcon } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import confetti from "canvas-confetti";
-import TrophyImg from "@public/images/trophy.png";
 
 import { FavoriteExerciseButton } from "../../workout-builder/ui/favorite-exercise-button";
 import { WorkoutSessionSet } from "./workout-session-set";
@@ -38,39 +37,31 @@ export function WorkoutSessionSets({
   const t = useI18n();
   const router = useRouter();
   const locale = useCurrentLocale();
-  const { currentExerciseIndex, session, addSet, updateSet, removeSet, finishSet, goToNextExercise, goToExercise, completeWorkout } =
-    useWorkoutSession();
-  const exerciseDetailsMap = Object.fromEntries(session?.exercises.map((ex) => [ex.id, ex]) || []);
+  const {
+    currentExerciseIndex,
+    session,
+    addSet,
+    updateSet,
+    removeSet,
+    finishSet,
+    goToNextExercise,
+    goToExercise,
+    completeWorkout,
+    getExercisesCompleted,
+    getTotalExercises,
+  } = useWorkoutSession();
   const [videoModal, setVideoModal] = useState<{ open: boolean; exerciseId?: string }>({ open: false });
   const { syncSessions } = useSyncWorkoutSessions();
   const prevExerciseIndexRef = useRef<number>(currentExerciseIndex);
   const { syncFavoriteExercises } = useSyncFavoriteExercises();
   const feedback = useWorkoutFeedback();
 
-  // auto-scroll to current exercise when index changes (but not when adding sets)
+  // Smoothly scroll to the active exercise when advancing
   useEffect(() => {
     if (session && currentExerciseIndex >= 0 && prevExerciseIndexRef.current !== currentExerciseIndex) {
       const exerciseElement = document.getElementById(`exercise-${currentExerciseIndex}`);
       if (exerciseElement) {
-        const scrollContainer = exerciseElement.closest(".overflow-auto");
-
-        if (scrollContainer) {
-          const containerRect = scrollContainer.getBoundingClientRect();
-          const elementRect = exerciseElement.getBoundingClientRect();
-          const offset = 10;
-
-          const scrollTop = scrollContainer.scrollTop + elementRect.top - containerRect.top - offset;
-
-          scrollContainer.scrollTo({
-            top: scrollTop,
-            behavior: "smooth",
-          });
-        } else {
-          exerciseElement.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
+        exerciseElement.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
       prevExerciseIndexRef.current = currentExerciseIndex;
     }
@@ -78,57 +69,48 @@ export function WorkoutSessionSets({
 
   if (showCongrats) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 h-full">
-        <Image alt={t("workout_builder.session.complete") + " trophy"} className="w-56 h-56" src={TrophyImg} />
-        <h2 className="text-2xl font-bold mb-2">{t("workout_builder.session.complete")}</h2>
-        <p className="text-lg text-slate-600 mb-6">{t("workout_builder.session.workout_in_progress")}</p>
-        <div className="flex flex-col sm:flex-row gap-3 items-center">
-          {session && (
-            <ShareWorkoutButton
-              exercisesCount={session.exercises.length}
-              muscles={session.muscles}
-              startedAt={session.startedAt}
-            />
-          )}
-          <Button onClick={() => router.push("/profile")}>{t("commons.go_to_profile")}</Button>
+      <div className="mx-auto w-full max-w-lg py-10">
+        <div className="flex flex-col items-center rounded-[28px] border border-black/[0.06] bg-white p-8 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none">
+          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
+            <TrophyIcon className="h-8 w-8" />
+          </div>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#111518] dark:text-white">
+            {t("workout_builder.session.complete")}
+          </h2>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">
+            {t("workout_builder.session.workout_in_progress")}
+          </p>
+          <div className="mt-6 flex w-full flex-col gap-2.5 sm:flex-row sm:justify-center">
+            {session && (
+              <ShareWorkoutButton
+                exercisesCount={session.exercises.length}
+                muscles={session.muscles}
+                startedAt={session.startedAt}
+              />
+            )}
+            <Button onClick={() => router.push(`/${locale}/profile`)}>{t("commons.go_to_profile")}</Button>
+          </div>
         </div>
       </div>
     );
   }
 
-  if (!session) {
-    return <div className="text-center text-slate-500 py-12">{t("workout_builder.session.no_exercise_selected")}</div>;
+  if (!session || session.exercises.length === 0) {
+    return (
+      <div className="py-12 text-center text-sm text-[#5C6670] dark:text-[#8E98A3]">
+        {t("workout_builder.session.no_exercise_selected")}
+      </div>
+    );
   }
+
+  const exercisesCompleted = getExercisesCompleted();
+  const totalExercises = getTotalExercises();
+  const allExercisesDone = totalExercises > 0 && exercisesCompleted >= totalExercises;
 
   const handleExerciseClick = (targetIndex: number) => {
     if (targetIndex !== currentExerciseIndex) {
       goToExercise(targetIndex);
     }
-  };
-
-  const renderStepIcon = (idx: number, allSetsCompleted: boolean) => {
-    if (allSetsCompleted) {
-      return <Check aria-label="Exercice terminé" className="w-4 h-4 text-white" />;
-    }
-    if (idx === currentExerciseIndex) {
-      return (
-        <svg aria-label="Exercice en cours" className="w-8 h-8 animate-ping text-emerald-500" fill="currentColor" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="12" />
-        </svg>
-      );
-    }
-
-    return <Hourglass aria-label="Exercice en cours" className="w-4 h-4 text-gray-600 dark:text-slate-900" />;
-  };
-
-  const renderStepBackground = (idx: number, allSetsCompleted: boolean) => {
-    if (allSetsCompleted) {
-      return "bg-green-500 border-green-500 shadow-lg shadow-green-500/30 transition-colors duration-500";
-    }
-    if (idx === currentExerciseIndex) {
-      return "bg-gray-300 border-gray-400 dark:bg-slate-500 dark:border-slate-500 transition-colors duration-300";
-    }
-    return "bg-slate-200 border-slate-200 transition-colors duration-300";
   };
 
   const handleAddSet = () => {
@@ -152,95 +134,99 @@ export function WorkoutSessionSets({
     syncFavoriteExercises();
     syncSessions();
     onCongrats();
-    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    confetti({ particleCount: 90, spread: 68, origin: { y: 0.6 } });
   };
 
+  const modalExercise = videoModal.exerciseId
+    ? session.exercises.find((ex) => ex.id === videoModal.exerciseId)
+    : undefined;
+
   return (
-    <div className="w-full max-w-3xl mx-auto pb-16 px-3 sm:px-6">
-      <ol className="relative border-l-2 ml-2 border-slate-200 dark:border-slate-700">
+    <div className="mx-auto w-full max-w-3xl pb-10">
+      {/* Top-to-bottom vertical exercise progression */}
+      <ol className="relative ml-3.5 border-l border-black/[0.08] pl-6 dark:border-white/[0.1] sm:ml-4 sm:pl-7">
         {session.exercises.map((ex, idx) => {
-          const allSetsCompleted = ex.sets.length > 0 && ex.sets.every((set) => set.completed);
+          const completedSets = ex.sets.filter((set) => set.completed).length;
+          const allSetsCompleted = ex.sets.length > 0 && completedSets === ex.sets.length;
+          const isCurrent = idx === currentExerciseIndex;
+          const isLastExercise = idx >= session.exercises.length - 1;
           const exerciseName = locale === "fr" ? ex.name : ex.nameEn;
 
-          const details = exerciseDetailsMap[ex.id];
           return (
-            <li
-              className={`mb-8 ml-2 md:ml-4 ${idx !== currentExerciseIndex ? "cursor-pointer hover:opacity-80" : ""}`}
-              id={`exercise-${idx}`}
-              key={ex.id}
-              onClick={() => handleExerciseClick(idx)}
-            >
-              {/* Cercle étape */}
+            <li className="relative mb-5 last:mb-0" id={`exercise-${idx}`} key={ex.id}>
+              {/* Clean step node on the vertical rail */}
               <span
+                aria-hidden="true"
                 className={cn(
-                  "absolute -left-4 flex items-center justify-center w-8 h-8 rounded-full border-4 z-10",
-                  renderStepBackground(idx, allSetsCompleted),
+                  "absolute -left-[37px] top-3.5 flex h-7 w-7 items-center justify-center rounded-full font-display text-xs font-bold tabular-nums transition-colors sm:-left-[41px]",
+                  allSetsCompleted
+                    ? "bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#05130e]"
+                    : isCurrent
+                      ? "border-2 border-[#1B7A5E] bg-white text-[#1B7A5E] dark:border-[#22A07B] dark:bg-[#000000] dark:text-[#22A07B]"
+                      : "border border-black/[0.1] bg-[#F2F4F7] text-[#5C6670] dark:border-white/[0.12] dark:bg-[#121417] dark:text-[#8E98A3]",
                 )}
               >
-                {renderStepIcon(idx, allSetsCompleted)}
+                {allSetsCompleted ? <Check className="h-3.5 w-3.5" strokeWidth={2.75} /> : idx + 1}
               </span>
-              {/* Image + nom de l'exercice */}
-              <div className="flex items-center gap-3 ml-2 hover:opacity-80">
-                {details?.fullVideoImageUrl && (
-                  <div
-                    className="relative aspect-video max-w-24 rounded-lg overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 cursor-pointer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setVideoModal({ open: true, exerciseId: ex.id });
-                    }}
-                  >
-                    <Image
-                      alt={exerciseName || "Exercise image"}
-                      className="w-full h-full object-cover scale-[1.35]"
-                      height={48}
-                      src={details.fullVideoImageUrl}
-                      width={48}
-                    />
-                    <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-200">
-                      <Button className="bg-white/80" size="icon" variant="ghost">
-                        <Play className="h-4 w-4 text-blue-600" />
-                      </Button>
+
+              {isCurrent ? (
+                /* Expanded Active Exercise Card */
+                <div className="rounded-[24px] border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:p-6">
+                  {/* Exercise Header */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      {ex.fullVideoImageUrl && (
+                        <button
+                          aria-label={`Watch ${exerciseName} demo`}
+                          className="group relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-black/[0.08] bg-[#F2F4F7] dark:border-white/[0.1] dark:bg-black"
+                          onClick={() => setVideoModal({ open: true, exerciseId: ex.id })}
+                          type="button"
+                        >
+                          <Image
+                            alt={exerciseName || "Exercise preview"}
+                            className="h-full w-full object-cover"
+                            height={56}
+                            src={ex.fullVideoImageUrl}
+                            width={80}
+                          />
+                          <span className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity group-hover:opacity-100">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#111518]">
+                              <Play className="h-3.5 w-3.5 translate-x-[0.5px] fill-current" />
+                            </span>
+                          </span>
+                        </button>
+                      )}
+
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-medium tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
+                            Exercise {idx + 1} of {session.exercises.length}
+                          </span>
+                          <span className="rounded-full bg-[#1B7A5E]/[0.1] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#1B7A5E] dark:bg-[#22A07B]/[0.16] dark:text-[#22A07B]">
+                            {completedSets}/{ex.sets.length} sets
+                          </span>
+                        </div>
+                        <h2 className="mt-0.5 truncate font-display text-xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-2xl">
+                          {exerciseName}
+                        </h2>
+                        {ex.introduction && (
+                          <button
+                            className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#1B7A5E] transition-colors hover:underline dark:text-[#22A07B]"
+                            onClick={() => setVideoModal({ open: true, exerciseId: ex.id })}
+                            type="button"
+                          >
+                            <Info className="h-3.5 w-3.5" />
+                            <span>{t("workout_builder.session.see_instructions")}</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
+
+                    <FavoriteExerciseButton compact exerciseId={ex.id} />
                   </div>
-                )}
-                <div
-                  className={cn(
-                    "text-xl leading-[1.3] flex-1",
-                    idx === currentExerciseIndex
-                      ? "font-bold text-blue-600"
-                      : "text-slate-700 dark:text-slate-300 transition-colors hover:text-blue-500",
-                  )}
-                >
-                  <span className="text-xl leading-[1.3] flex-1">{exerciseName}</span>
-                  {details?.introduction && (
-                    <span
-                      className="flex text-xs mt-1 text-slate-500 dark:text-slate-400 underline cursor-pointer hover:text-blue-600"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setVideoModal({ open: true, exerciseId: ex.id });
-                      }}
-                    >
-                      {t("workout_builder.session.see_instructions")}
-                    </span>
-                  )}
-                </div>
-              </div>
-              {/* Modale vidéo */}
-              {details && details.fullVideoUrl && videoModal.open && videoModal.exerciseId === ex.id && (
-                <ExerciseVideoModal
-                  exercise={details}
-                  onOpenChange={(open) => setVideoModal({ open, exerciseId: open ? ex.id : undefined })}
-                  open={videoModal.open}
-                />
-              )}
-              {/* Si exercice courant, afficher le détail */}
-              {idx === currentExerciseIndex && (
-                <div className="bg-white dark:bg-transparent rounded-xl mt-6 mb-10">
-                  {/* Liste des sets */}
-                  <div className="flex justify-start items-center gap-2">
-                    <FavoriteExerciseButton exerciseId={ex.id} />
-                  </div>
-                  <div className="space-y-10 mb-8">
+
+                  {/* Sets List */}
+                  <div className="mt-5 space-y-2.5">
                     {ex.sets.map((set, setIdx) => (
                       <WorkoutSessionSet
                         key={set.id}
@@ -255,42 +241,113 @@ export function WorkoutSessionSets({
                       />
                     ))}
                   </div>
-                  {/* Actions bas de page */}
-                  <div className="flex flex-col md:flex-row gap-3 w-full mt-2 px-2">
-                    <Button
-                      aria-label="Ajouter une série"
-                      className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl border border-green-600 transition-[transform,background-color] duration-200 active:scale-95 focus:ring-2 focus:ring-green-400"
+
+                  {/* Bottom Card Actions: 1 secondary + 1 primary */}
+                  <div className="mt-5 flex flex-col gap-2.5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08] sm:flex-row">
+                    <button
+                      className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-black/[0.08] bg-[#F2F4F7]/70 px-4 text-sm font-semibold text-[#111518] transition-colors hover:border-black/[0.16] hover:bg-[#F2F4F7] dark:border-white/[0.1] dark:bg-black/55 dark:text-white dark:hover:border-white/[0.2] dark:hover:bg-black/80"
                       onClick={handleAddSet}
+                      type="button"
                     >
-                      <Plus className="h-5 w-5" />
-                      {t("workout_builder.session.add_set")}
-                    </Button>
-                    <Button
-                      aria-label="Exercice suivant"
-                      className="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-xl border border-blue-600 transition-[transform,background-color] duration-200 active:scale-95 focus:ring-2 focus:ring-blue-400"
-                      onClick={handleNextExercise}
-                    >
-                      <ArrowRight className="h-5 w-5" />
-                      {t("workout_builder.session.next_exercise")}
-                    </Button>
+                      <Plus className="h-4 w-4" />
+                      <span>{t("workout_builder.session.add_set")}</span>
+                    </button>
+
+                    {isLastExercise ? (
+                      <button
+                        className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#1B7A5E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:opacity-90 dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
+                        onClick={handleFinishSession}
+                        type="button"
+                      >
+                        <TrophyIcon className="h-4 w-4" />
+                        <span>{t("workout_builder.session.finish_session")}</span>
+                      </button>
+                    ) : (
+                      <button
+                        className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#1B7A5E] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15634C] active:opacity-90 dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
+                        onClick={handleNextExercise}
+                        type="button"
+                      >
+                        <span>{t("workout_builder.session.next_exercise")}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
+              ) : (
+                /* Collapsed Upcoming / Completed Exercise Row */
+                <button
+                  className="group flex w-full items-center gap-3.5 rounded-2xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-black/[0.06] hover:bg-white dark:hover:border-white/[0.08] dark:hover:bg-[#121417]"
+                  onClick={() => handleExerciseClick(idx)}
+                  type="button"
+                >
+                  {ex.fullVideoImageUrl && (
+                    <div
+                      className="relative h-12 w-[72px] shrink-0 overflow-hidden rounded-xl border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-[#121417]"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setVideoModal({ open: true, exerciseId: ex.id });
+                      }}
+                    >
+                      <Image
+                        alt={exerciseName || "Exercise preview"}
+                        className="h-full w-full object-cover"
+                        height={48}
+                        src={ex.fullVideoImageUrl}
+                        width={72}
+                      />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className={cn(
+                        "truncate font-display text-base font-semibold transition-colors",
+                        allSetsCompleted
+                          ? "text-[#5C6670] dark:text-[#8E98A3]"
+                          : "text-[#111518] group-hover:text-[#1B7A5E] dark:text-[#E6ECF1] dark:group-hover:text-[#22A07B]",
+                      )}
+                    >
+                      {exerciseName}
+                    </p>
+                    <p className="mt-0.5 text-xs tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
+                      {completedSets}/{ex.sets.length} sets
+                    </p>
+                  </div>
+                </button>
               )}
             </li>
           );
         })}
       </ol>
+
+      {/* Bottom Finish Workout CTA */}
       {isWorkoutActive && (
-        <div className="flex justify-center mt-8 mb-24">
-          <Button
+        <div className="mt-8 flex justify-center">
+          <button
             aria-label={t("workout_builder.session.finish_session")}
-            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-3 text-lg rounded-2xl border border-green-700 transition-[transform,background-color] duration-200 active:scale-95 focus:ring-2 focus:ring-green-400"
+            className={cn(
+              "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-7 text-sm font-semibold transition-colors",
+              allExercisesDone
+                ? "bg-[#1B7A5E] text-white hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
+                : "border border-black/[0.08] bg-white text-[#111518] hover:border-[#1B7A5E]/40 hover:text-[#1B7A5E] dark:border-white/[0.1] dark:bg-[#121417] dark:text-[#E6ECF1] dark:hover:border-[#22A07B]/50 dark:hover:text-[#22A07B]",
+            )}
             onClick={handleFinishSession}
+            type="button"
           >
-            <TrophyIcon className="h-6 w-6" />
-            {t("workout_builder.session.finish_session")}
-          </Button>
+            <TrophyIcon className="h-4 w-4" />
+            <span>{t("workout_builder.session.finish_session")}</span>
+          </button>
         </div>
+      )}
+
+      {/* Exercise Demo Video Modal */}
+      {modalExercise && modalExercise.fullVideoUrl && (
+        <ExerciseVideoModal
+          exercise={modalExercise}
+          onOpenChange={(open) => setVideoModal({ open, exerciseId: open ? modalExercise.id : undefined })}
+          open={videoModal.open}
+        />
       )}
 
       {(env.NEXT_PUBLIC_BOTTOM_WORKOUT_SESSION_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_WORKOUT_SESSION_PLACEMENT_ID) && (

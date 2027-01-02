@@ -17,9 +17,10 @@ import { StarButton } from "@/components/ui/star-button";
 interface FavoriteExerciseButtonProps {
   exerciseId: string;
   className?: string;
+  compact?: boolean;
 }
 
-export function FavoriteExerciseButton({ exerciseId, className }: FavoriteExerciseButtonProps) {
+export function FavoriteExerciseButton({ exerciseId, className, compact = false }: FavoriteExerciseButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
   const { syncFavoriteExercises } = useSyncFavoriteExercises();
@@ -46,9 +47,8 @@ export function FavoriteExerciseButton({ exerciseId, className }: FavoriteExerci
 
     setIsLoading(true);
     const newFavoriteState = !isFavorite;
-    // Update localStorage first
     if (newFavoriteState) {
-      favoriteExercisesLocal.add(exerciseId); // status: "local"
+      favoriteExercisesLocal.add(exerciseId);
       setIsFavorite(true);
       brandedToast({ title: t("commons.added_to_favorites"), variant: "success" });
     } else {
@@ -65,8 +65,15 @@ export function FavoriteExerciseButton({ exerciseId, className }: FavoriteExerci
   }
 
   return (
-    <StarButton className={cn("mb-2", className)} isActive={isFavorite} isLoading={isLoading} onClick={handleToggleFavorite}>
-      <span className="text-sm text-slate-500 dark:text-slate-400">{text}</span>
+    <StarButton
+      ariaLabel={text}
+      className={cn(compact ? "h-10 w-10 p-0" : "", className)}
+      isActive={isFavorite}
+      isLoading={isLoading}
+      onClick={handleToggleFavorite}
+      title={text}
+    >
+      {!compact && <span className="text-xs font-semibold">{text}</span>}
     </StarButton>
   );
 }
