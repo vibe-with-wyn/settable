@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useI18n } from "locales/client";
 import { UnitSystem } from "app/[locale]/(app)/tools/bmi-calculator/bmi-calculator.utils";
 
@@ -13,32 +12,28 @@ export function BmiUnitSelector({ value, onChange }: BmiUnitSelectorProps) {
   const t = useI18n();
 
   return (
-    <div>
-      <label className="text-sm font-bold text-base-content/80 dark:text-base-content/70 uppercase tracking-wider mb-3 block">
-        {t("bmi-calculator.units")}
-      </label>
-      <div className="grid grid-cols-2 gap-3">
-        <button
-          className={`group flex items-center justify-center gap-2 sm:gap-3 py-3 sm:py-4 px-3 sm:px-4 rounded-2xl border-2 transition-all duration-300 touch-manipulation ${
-            value === "metric"
-              ? "border-[#4F8EF7] bg-gradient-to-br from-[#4F8EF7]/20 to-[#238BE6]/10 text-[#4F8EF7] dark:from-[#4F8EF7]/15 dark:to-[#238BE6]/5 scale-[1.02]"
-              : "border-base-content/15 dark:border-base-content/10 hover:border-[#4F8EF7]/50 light:bg-white dark:bg-base-200/30 hover:bg-base-200/50 active:bg-base-200/70"
-          }`}
-          onClick={() => onChange("metric")}
-        >
-          <span className="text-sm font-semibold">{t("bmi-calculator.metric")}</span>
-        </button>
-        <button
-          className={`group flex items-center justify-center gap-2 sm:gap-3 py-3 sm:py-4 px-3 sm:px-4 rounded-2xl border-2 transition-all duration-300 touch-manipulation ${
-            value === "imperial"
-              ? "border-[#4F8EF7] bg-gradient-to-br from-[#4F8EF7]/20 to-[#238BE6]/10 text-[#4F8EF7] dark:from-[#4F8EF7]/15 dark:to-[#238BE6]/5 scale-[1.02]"
-              : "border-base-content/15 dark:border-base-content/10 hover:border-[#4F8EF7]/50 light:bg-white dark:bg-base-200/30 hover:bg-base-200/50 active:bg-base-200/70"
-          }`}
-          onClick={() => onChange("imperial")}
-        >
-          <span className="text-sm font-semibold">{t("bmi-calculator.imperial")}</span>
-        </button>
+    <fieldset className="space-y-2">
+      <legend className="text-sm font-semibold text-[#111518] dark:text-white">{t("bmi-calculator.units")}</legend>
+      <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/[0.06] bg-[#F2F4F7] p-1 dark:border-white/[0.08] dark:bg-black/60">
+        {(["metric", "imperial"] as const).map((option) => {
+          const active = value === option;
+          return (
+            <button
+              aria-pressed={active}
+              className={`min-h-[40px] rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                active
+                  ? "bg-white text-[#1B7A5E] shadow-sm dark:bg-[#1C2127] dark:text-[#22A07B]"
+                  : "text-[#5C6670] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white"
+              }`}
+              key={option}
+              onClick={() => onChange(option)}
+              type="button"
+            >
+              {t(`bmi-calculator.${option}`)}
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </fieldset>
   );
 }

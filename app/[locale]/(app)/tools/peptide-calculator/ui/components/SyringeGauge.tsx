@@ -9,7 +9,6 @@ import { MONO, MUTED } from "../../lib/classes";
 import type { Locale } from "locales/types";
 
 interface SyringeGaugeProps {
-  /** Units to draw. May exceed `capacity` — the bar saturates, the pin keeps telling the truth. */
   units: number;
   capacity: number;
   unitsLabel: string;
@@ -17,7 +16,6 @@ interface SyringeGaugeProps {
   over: boolean;
 }
 
-/** Every graduation the chosen syringe actually prints: 1 unit apart, 2 above the 50-unit barrel. */
 function graduations(capacity: number) {
   const minorStep = capacity > 50 ? 2 : 1;
   const majorStep = capacity / 5;
@@ -30,7 +28,6 @@ function graduations(capacity: number) {
   return { minors, majors };
 }
 
-/** Keeps the first and last graduation labels inside the barrel instead of hanging off its ends. */
 function labelShift(index: number, count: number) {
   if (index === 0) return "translate-x-0";
   if (index === count - 1) return "-translate-x-full";
@@ -38,7 +35,6 @@ function labelShift(index: number, count: number) {
   return "-translate-x-1/2";
 }
 
-/** Same idea for the value pin, which can land anywhere along the barrel. */
 function pinShift(percent: number) {
   if (percent > 88) return "-translate-x-full";
   if (percent < 8) return "translate-x-0";
@@ -46,14 +42,6 @@ function pinShift(percent: number) {
   return "-translate-x-1/2";
 }
 
-/**
- * The barrel, drawn to the scale of the syringe the user picked.
- *
- * This is the answer the page exists to give: not "0.125 mL" but "this far up the one in
- * your hand". So the graduations are generated from the selected capacity rather than
- * hard-coded, and an overflowing dose turns the whole gauge red instead of being clamped
- * quietly — the number that does not fit is exactly the one worth seeing.
- */
 export function SyringeGauge({ units, capacity, unitsLabel, locale, over }: SyringeGaugeProps) {
   const reduced = useReducedMotion();
   const { minors, majors } = graduations(capacity);
@@ -61,26 +49,33 @@ export function SyringeGauge({ units, capacity, unitsLabel, locale, over }: Syri
   const transition = reduced ? INSTANT : SPRING;
 
   return (
-    <div className="relative pb-6">
-      <div className="relative h-12 overflow-hidden rounded-md border border-slate-400 bg-base-100 dark:border-slate-600">
+    <div className="relative pb-7">
+      <div className="relative h-12 overflow-hidden rounded-xl border border-black/[0.1] bg-[#F2F4F7]/60 dark:border-white/[0.1] dark:bg-black/60">
         <motion.div
           animate={{ width: `${percent}%` }}
-          className={`absolute inset-y-0 left-0 border-r-[3px] bg-gradient-to-r ${
+          className={`absolute inset-y-0 left-0 border-r-2 ${
             over
-              ? "border-danger from-[rgba(239,68,68,0.2)] to-[rgba(239,68,68,0.45)]"
-              : "border-primary from-[rgba(79,142,247,0.25)] to-[rgba(35,139,230,0.55)]"
+              ? "border-rose-500 bg-rose-500/25 dark:border-rose-400 dark:bg-rose-500/30"
+              : "border-[#1B7A5E] bg-[#1B7A5E]/20 dark:border-[#22A07B] dark:bg-[#22A07B]/25"
           }`}
           initial={false}
           transition={transition}
         />
 
         {minors.map((unit) => (
-          <span className="absolute bottom-0 h-2 w-px bg-slate-400" key={`minor-${unit}`} style={{ left: `${(unit / capacity) * 100}%` }} />
+          <span
+            className="absolute bottom-0 h-2 w-px bg-black/20 dark:bg-white/20"
+            key={`minor-${unit}`}
+            style={{ left: `${(unit / capacity) * 100}%` }}
+          />
         ))}
 
         {majors.map((unit, index) => (
           <span key={`major-${unit}`}>
-            <span className="absolute bottom-0 h-4 w-px bg-slate-600 dark:bg-slate-300" style={{ left: `${(unit / capacity) * 100}%` }} />
+            <span
+              className="absolute bottom-0 h-4 w-px bg-black/45 dark:bg-white/45"
+              style={{ left: `${(unit / capacity) * 100}%` }}
+            />
             <span
               className={`absolute top-1 text-[10px] ${MONO} ${MUTED} ${labelShift(index, majors.length)}`}
               style={{ left: `${(unit / capacity) * 100}%` }}
@@ -93,8 +88,8 @@ export function SyringeGauge({ units, capacity, unitsLabel, locale, over }: Syri
 
       <motion.span animate={{ left: `${percent}%` }} className="absolute bottom-0 block" initial={false} transition={transition}>
         <span
-          className={`block whitespace-nowrap rounded-full px-2 py-[3px] text-[11px] font-bold text-white ${
-            over ? "bg-danger" : "bg-primary"
+          className={`block whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-white ${
+            over ? "bg-rose-600 dark:bg-rose-500" : "bg-[#1B7A5E] dark:bg-[#22A07B]"
           } ${pinShift(percent)}`}
         >
           {formatLocaleNumber(units, 2, locale)} {unitsLabel}

@@ -11,16 +11,9 @@ interface ResultHeadlineProps {
   mode: CalculatorMode;
   labels: ResultLabels;
   locale: Locale;
-  /** `lg` is the desktop hero, `md` the mobile sheet. */
   size: "md" | "lg";
 }
 
-/**
- * The answer itself: eyebrow, one big number, and the line that shows where it came from.
- *
- * The unit carries the colour rather than the digits — the digits change on every keystroke,
- * and a number that recolours as it moves is harder to read than one that simply moves.
- */
 export function ResultHeadline({ readout, mode, labels, locale, size }: ResultHeadlineProps) {
   const dose = formatDose(readout.doseMcg, locale);
   const forward = mode === "forward";
@@ -29,15 +22,18 @@ export function ResultHeadline({ readout, mode, labels, locale, size }: ResultHe
 
   return (
     <div>
-      <p className={`text-[11px] uppercase tracking-[0.08em] ${MUTED}`}>{forward ? labels.eyebrowForward : labels.eyebrowReverse}</p>
+      <p className={`text-xs font-medium ${MUTED}`}>{forward ? labels.eyebrowForward : labels.eyebrowReverse}</p>
 
       <p
-        className={`font-bold leading-[1.1] tracking-[-0.02em] text-base-content ${size === "lg" ? "text-[36px]" : "text-[26px]"}`}
+        className={`mt-0.5 font-display font-bold leading-[1.1] tracking-tight tabular-nums text-[#111518] dark:text-white ${
+          size === "lg" ? "text-4xl" : "text-[26px]"
+        }`}
       >
-        <AnimatedNumber value={value} /> <span className={readout.over ? "text-danger" : "text-primary"}>{unit}</span>
+        <AnimatedNumber value={value} />{" "}
+        <span className={readout.over ? "text-rose-600 dark:text-rose-400" : "text-[#1B7A5E] dark:text-[#22A07B]"}>{unit}</span>
       </p>
 
-      <p className={`text-[11px] ${MUTED}`}>
+      <p className={`mt-1 text-xs ${MUTED}`}>
         <span className={MONO}>
           {dose.value} {dose.unit}
         </span>{" "}

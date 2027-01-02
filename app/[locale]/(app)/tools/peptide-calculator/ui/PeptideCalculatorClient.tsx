@@ -13,30 +13,24 @@ import { MUTED } from "../lib/classes";
 import { usePeptideUrlState } from "./usePeptideUrlState";
 import { Vial } from "./components/Vial";
 import { ValueChips } from "./components/ValueChips";
+import { SyringeGauge } from "./components/SyringeGauge";
 import { SyringeChoice } from "./components/SyringeChoice";
+import { StatTiles } from "./components/StatTiles";
 import { SettingRow } from "./components/SettingRow";
 import { SegmentedControl } from "./components/SegmentedControl";
 import { ResultSheet } from "./components/ResultSheet";
+import { ResultHeadline } from "./components/ResultHeadline";
+import { ResultAlerts } from "./components/ResultAlerts";
 import { RecapHint } from "./components/Recap";
 import { NumberField } from "./components/NumberField";
 import { DoseField } from "./components/DoseField";
 
 interface PeptideCalculatorClientProps {
   defaultInput?: PeptideInput;
-  /** The page's own disclaimer text, folded into a collapsed note at the end of the widget. */
   disclaimer: string;
-  title: string;
-  subtitle: string;
 }
 
-/**
- * The calculator: four settings, then the graduation to draw.
- *
- * Desktop and mobile read the same state through two result surfaces — an in-flow hero panel
- * and a sheet pinned above the bottom navigation — because the answer has to stay reachable
- * while the settings are being adjusted, and only one of those two ways works per screen size.
- */
-export function PeptideCalculatorClient({ defaultInput = DEFAULT_INPUT, disclaimer, title, subtitle }: PeptideCalculatorClientProps) {
+export function PeptideCalculatorClient({ defaultInput = DEFAULT_INPUT, disclaimer }: PeptideCalculatorClientProps) {
   const t = useI18n();
   const locale = useCurrentLocale();
   const { input, patch } = usePeptideUrlState(defaultInput);
@@ -48,14 +42,10 @@ export function PeptideCalculatorClient({ defaultInput = DEFAULT_INPUT, disclaim
 
   const rootRef = useRef<HTMLDivElement>(null);
   const calculatorInView = useInView(rootRef);
-  // The reminder bar earns its place in exactly one situation: settings on screen, answer below
-  // the fold. Tying it to the settings rather than to the whole widget makes it appear on the
-  // first adjustment, which is when the result is furthest away.
 
   const syringe = SYRINGE_OPTIONS.find((option) => option.capacity === input.syringeCapacity) ?? SYRINGE_OPTIONS[1];
   const syringeLabel = `${formatLocaleNumber(syringe.volumeMl, 1, locale)} mL`;
 
-  /** Switching to reverse carries the current answer over, so the field starts from the truth. */
   const switchMode = (next: CalculatorMode) => {
     if (next === "reverse" && readout) setDrawnUnits(roundToPrecision(readout.units, 2));
     setMode(next);
@@ -93,19 +83,10 @@ export function PeptideCalculatorClient({ defaultInput = DEFAULT_INPUT, disclaim
   };
 
   return (
-    <div className="relative" ref={rootRef}>
-      <div className="flex flex-col gap-3">
-        <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-[-0.02em] text-base-content">
-            {title}
-            <a className="ml-2 whitespace-nowrap text-[13px] font-medium text-primary" href="#how-to">
-              {t("tools.peptide-calculator.how_it_works")}
-            </a>
-          </h1>
-          <p className={`mt-1 text-xs ${MUTED}`}>{subtitle}</p>
-        </div>
-
-        <div className="">
+    <div className="relative space-y-6" ref={rootRef}>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Left: Settings */}
+        <div className="space-y-5 rounded-2xl border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#121417] lg:col-span-7">
           <SegmentedControl
             block
             id="mode"
@@ -117,86 +98,131 @@ export function PeptideCalculatorClient({ defaultInput = DEFAULT_INPUT, disclaim
             ]}
             value={mode}
           />
+
+          <div className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+            <SettingRow hint={t("tools.peptide-calculator.step_1_hint")} number="01" title={t("tools.peptide-calculator.step_1_title")}>
+              <SyringeChoice
+                legend={t("tools.peptide-calculator.step_1_title")}
+                locale={locale}
+                onChange={(syringeCapacity) => patch({ syringeCapacity })}
+                unitsLabel={t("tools.peptide-calculator.units")}
+                value={input.syringeCapacity}
+              />
+            </SettingRow>
+
+            <SettingRow
+              hint={t("tools.peptide-calculator.step_2_hint")}
+              number="02"
+              title={t("tools.peptide-calculator.step_2_title")}
+              vial={<Vial className="w-full" variant="powder" />}
+            >
+              <ValueChips
+                legend={t("tools.peptide-calculator.step_2_title")}
+                locale={locale}
+                onChange={(vialMg) => patch({ vialMg })}
+                options={VIAL_MG_OPTIONS}
+                otherLabel={t("tools.peptide-calculator.other")}
+                step={STEP_VIAL_MG}
+                unit="mg"
+                value={input.vialMg}
+              />
+            </SettingRow>
+
+            <SettingRow
+              hint={t("tools.peptide-calculator.step_3_hint")}
+              number="03"
+              title={t("tools.peptide-calculator.step_3_title")}
+              vial={<Vial className="w-full" variant="water" waterMl={input.waterMl} />}
+            >
+              <ValueChips
+                legend={t("tools.peptide-calculator.step_3_title")}
+                locale={locale}
+                onChange={(waterMl) => patch({ waterMl })}
+                options={WATER_ML_OPTIONS}
+                otherLabel={t("tools.peptide-calculator.other")}
+                step={STEP_WATER_ML}
+                unit="mL"
+                value={input.waterMl}
+              />
+            </SettingRow>
+
+            <SettingRow
+              hint={mode === "forward" ? t("tools.peptide-calculator.step_4_hint") : t("tools.peptide-calculator.step_4_reverse_hint")}
+              number="04"
+              title={mode === "forward" ? t("tools.peptide-calculator.step_4_title") : t("tools.peptide-calculator.step_4_reverse_title")}
+            >
+              {mode === "forward" ? (
+                <DoseField
+                  doseMcg={input.doseMcg}
+                  legend={t("tools.peptide-calculator.step_4_title")}
+                  locale={locale}
+                  onChange={(doseMcg) => patch({ doseMcg })}
+                  otherLabel={t("tools.peptide-calculator.other")}
+                  unitLabel={t("tools.peptide-calculator.dose_unit")}
+                />
+              ) : (
+                <NumberField
+                  label={t("tools.peptide-calculator.step_4_reverse_title")}
+                  onChange={setDrawnUnits}
+                  step={STEP_UNITS}
+                  unit={t("tools.peptide-calculator.units")}
+                  value={drawnUnits}
+                />
+              )}
+            </SettingRow>
+          </div>
         </div>
+
+        {/* Right: Sticky Desktop Result Panel (never collides with bottom dock) */}
+        <aside className="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block">
+          <div className="space-y-4 rounded-2xl border border-black/[0.06] bg-white p-6 dark:border-white/[0.08] dark:bg-[#121417]">
+            {readout === null ? (
+              <p className={`py-8 text-center text-sm ${MUTED}`}>{labels.invalid}</p>
+            ) : (
+              <>
+                <ResultHeadline labels={labels} locale={locale} mode={mode} readout={readout} size="lg" />
+                <div className="pt-1">
+                  <SyringeGauge
+                    capacity={syringe.capacity}
+                    locale={locale}
+                    over={readout.over}
+                    units={readout.units}
+                    unitsLabel={labels.units}
+                  />
+                </div>
+                <StatTiles labels={labels} locale={locale} readout={readout} />
+                <ResultAlerts labels={labels} readout={readout} />
+              </>
+            )}
+
+            {recapValues && (
+              <RecapHint
+                sentence={t("tools.peptide-calculator.recap.sentence", {
+                  mg: recapValues.mg,
+                  ml: recapValues.ml,
+                  conc: recapValues.conc,
+                  doses: recapValues.doses,
+                  dose: recapValues.dose,
+                })}
+                waterMl={input.waterMl}
+              />
+            )}
+
+            <details
+              className={`rounded-xl border border-black/[0.06] bg-[#F2F4F7]/60 p-3 text-xs leading-relaxed dark:border-white/[0.06] dark:bg-black/40 ${MUTED}`}
+            >
+              <summary className="cursor-pointer font-semibold text-[#111518] dark:text-white">
+                {t("tools.peptide-calculator.disclaimer_summary")}
+              </summary>
+              <p className="mt-2">{disclaimer}</p>
+            </details>
+          </div>
+        </aside>
       </div>
 
-      <div className="">
-        <p className={`hidden text-[11px] uppercase tracking-[0.08em] ${MUTED}`}>{t("tools.peptide-calculator.settings")}</p>
-
-        <SettingRow hint={t("tools.peptide-calculator.step_1_hint")} number="01" title={t("tools.peptide-calculator.step_1_title")}>
-          <SyringeChoice
-            legend={t("tools.peptide-calculator.step_1_title")}
-            locale={locale}
-            onChange={(syringeCapacity) => patch({ syringeCapacity })}
-            unitsLabel={t("tools.peptide-calculator.units")}
-            value={input.syringeCapacity}
-          />
-        </SettingRow>
-
-        <SettingRow
-          hint={t("tools.peptide-calculator.step_2_hint")}
-          number="02"
-          title={t("tools.peptide-calculator.step_2_title")}
-          vial={<Vial className="w-full" variant="powder" />}
-        >
-          <ValueChips
-            legend={t("tools.peptide-calculator.step_2_title")}
-            locale={locale}
-            onChange={(vialMg) => patch({ vialMg })}
-            options={VIAL_MG_OPTIONS}
-            otherLabel={t("tools.peptide-calculator.other")}
-            step={STEP_VIAL_MG}
-            unit="mg"
-            value={input.vialMg}
-          />
-        </SettingRow>
-
-        <SettingRow
-          hint={t("tools.peptide-calculator.step_3_hint")}
-          number="03"
-          title={t("tools.peptide-calculator.step_3_title")}
-          vial={<Vial className="w-full" variant="water" waterMl={input.waterMl} />}
-        >
-          <ValueChips
-            legend={t("tools.peptide-calculator.step_3_title")}
-            locale={locale}
-            onChange={(waterMl) => patch({ waterMl })}
-            options={WATER_ML_OPTIONS}
-            otherLabel={t("tools.peptide-calculator.other")}
-            step={STEP_WATER_ML}
-            unit="mL"
-            value={input.waterMl}
-          />
-        </SettingRow>
-
-        <SettingRow
-          hint={mode === "forward" ? t("tools.peptide-calculator.step_4_hint") : t("tools.peptide-calculator.step_4_reverse_hint")}
-          number="04"
-          title={mode === "forward" ? t("tools.peptide-calculator.step_4_title") : t("tools.peptide-calculator.step_4_reverse_title")}
-        >
-          {mode === "forward" ? (
-            <DoseField
-              doseMcg={input.doseMcg}
-              legend={t("tools.peptide-calculator.step_4_title")}
-              locale={locale}
-              onChange={(doseMcg) => patch({ doseMcg })}
-              otherLabel={t("tools.peptide-calculator.other")}
-              unitLabel={t("tools.peptide-calculator.dose_unit")}
-            />
-          ) : (
-            <NumberField
-              label={t("tools.peptide-calculator.step_4_reverse_title")}
-              onChange={setDrawnUnits}
-              step={STEP_UNITS}
-              unit={t("tools.peptide-calculator.units")}
-              value={drawnUnits}
-            />
-          )}
-        </SettingRow>
-      </div>
-
-      {recapValues && (
-        <div>
+      {/* Mobile-only recap & disclaimer below settings */}
+      <div className="space-y-3 lg:hidden">
+        {recapValues && (
           <RecapHint
             sentence={t("tools.peptide-calculator.recap.sentence", {
               mg: recapValues.mg,
@@ -207,16 +233,19 @@ export function PeptideCalculatorClient({ defaultInput = DEFAULT_INPUT, disclaim
             })}
             waterMl={input.waterMl}
           />
-        </div>
-      )}
+        )}
 
-      <details
-        className={`mt-3.5 rounded-lg border border-base-200 bg-gray-200 p-2.5 text-[11px] leading-relaxed dark:border-slate-700 dark:bg-slate-800 ${MUTED}`}
-      >
-        <summary className="cursor-pointer font-semibold">{t("tools.peptide-calculator.disclaimer_summary")}</summary>
-        <p className="mt-2">{disclaimer}</p>
-      </details>
+        <details
+          className={`rounded-xl border border-black/[0.06] bg-[#F2F4F7]/60 p-3 text-xs leading-relaxed dark:border-white/[0.06] dark:bg-[#121417] ${MUTED}`}
+        >
+          <summary className="cursor-pointer font-semibold text-[#111518] dark:text-white">
+            {t("tools.peptide-calculator.disclaimer_summary")}
+          </summary>
+          <p className="mt-2">{disclaimer}</p>
+        </details>
+      </div>
 
+      {/* Mobile/Tablet Floating Sheet (hidden on desktop where sticky side panel renders) */}
       <ResultSheet
         capacity={syringe.capacity}
         labels={labels}

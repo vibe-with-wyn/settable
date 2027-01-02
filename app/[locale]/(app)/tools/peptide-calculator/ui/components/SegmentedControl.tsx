@@ -6,30 +6,20 @@ import { SPRING } from "../../lib/motion";
 import { MUTED } from "../../lib/classes";
 
 interface SegmentedControlProps<T extends string> {
-  /** Unique per instance: it namespaces the sliding thumb's shared layout animation. */
   id: string;
   legend: string;
   value: T;
   options: { value: T; label: string }[];
   onChange: (value: T) => void;
-  /** `sm` is the inline dose-unit toggle; `md` the calculation-direction switch. */
   size?: "sm" | "md";
-  /** Splits the track into two equal columns on mobile, where the mode switch is full width. */
   block?: boolean;
 }
 
 const SIZES = {
-  sm: { track: "p-0.5", button: "px-3 py-[5px] text-[11px] font-bold" },
-  md: { track: "p-[3px]", button: "px-3 py-[9px] text-xs font-semibold " },
+  sm: { track: "p-0.5", button: "px-3 py-[5px] text-[11px] font-semibold" },
+  md: { track: "p-1", button: "px-3 py-2 text-xs font-semibold" },
 };
 
-/**
- * The pill switch used for the calculation direction and the dose unit.
- *
- * The selected state is a white thumb that slides between the options rather than a
- * background that blinks on and off: with two options sitting side by side, the movement
- * is what says "same control, other side".
- */
 export function SegmentedControl<T extends string>({ id, legend, value, options, onChange, size = "md", block }: SegmentedControlProps<T>) {
   const reduced = useReducedMotion();
   const style = SIZES[size];
@@ -37,7 +27,7 @@ export function SegmentedControl<T extends string>({ id, legend, value, options,
   return (
     <div
       aria-label={legend}
-      className={`${block ? "grid grid-cols-2 " : "inline-flex"} gap-[3px] rounded-full bg-gray-300 dark:bg-slate-800 ${style.track}`}
+      className={`${block ? "grid grid-cols-2 " : "inline-flex"} gap-1 rounded-xl border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-black/60 ${style.track}`}
       role="group"
     >
       {options.map((option) => {
@@ -46,7 +36,11 @@ export function SegmentedControl<T extends string>({ id, legend, value, options,
         return (
           <button
             aria-pressed={selected}
-            className={`relative rounded-full transition-colors ${style.button} ${selected ? "text-primary" : `${MUTED} hover:text-base-content`}`}
+            className={`relative rounded-lg transition-colors ${style.button} ${
+              selected
+                ? "text-[#1B7A5E] dark:text-[#22A07B]"
+                : `${MUTED} hover:text-[#111518] dark:hover:text-white`
+            }`}
             key={option.value}
             onClick={() => onChange(option.value)}
             type="button"
@@ -54,7 +48,7 @@ export function SegmentedControl<T extends string>({ id, legend, value, options,
             {selected && (
               <motion.span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-base-100 shadow-3xl"
+                className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-[#1C2127]"
                 layoutId={`segmented-thumb-${id}`}
                 transition={reduced ? { duration: 0 } : SPRING}
               />

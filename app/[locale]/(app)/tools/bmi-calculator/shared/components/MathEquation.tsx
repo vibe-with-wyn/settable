@@ -10,9 +10,8 @@ export function MathEquation({ equation, display = false, className = "" }: Math
   return (
     <div className={`math-equation ${display ? "block" : "inline-block"} ${className}`}>
       <span
-        className="font-mono text-lg"
+        className="font-mono text-base tabular-nums"
         dangerouslySetInnerHTML={{ __html: equation }}
-        style={{ fontFamily: "KaTeX_Math, Times New Roman, serif" }}
       />
     </div>
   );
@@ -28,21 +27,23 @@ interface FormulaCardProps {
 
 export function FormulaCard({ title, equation, example, description, className = "" }: FormulaCardProps) {
   return (
-    <div className={`bg-base-200 p-6 rounded-lg space-y-4 ${className}`}>
-      <h4 className="text-lg font-semibold text-base-content text-center">{title}</h4>
+    <div
+      className={`space-y-4 rounded-2xl border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#121417] ${className}`}
+    >
+      <h4 className="font-display text-base font-bold text-[#111518] dark:text-white">{title}</h4>
 
-      <div className="text-center py-4">
-        <div className="text-xl font-mono" style={{ fontFamily: "KaTeX_Math, Times New Roman, serif" }}>
+      <div className="rounded-xl border border-black/[0.05] bg-[#F2F4F7]/70 px-4 py-5 text-center text-[#111518] dark:border-white/[0.06] dark:bg-black/50 dark:text-white">
+        <div className="font-mono text-base tabular-nums">
           <div dangerouslySetInnerHTML={{ __html: equation }} />
         </div>
       </div>
 
-      {description && <p className="text-sm text-base-content/70 text-center">{description}</p>}
+      {description && <p className="text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{description}</p>}
 
       {example && (
-        <div className="text-center border-t border-base-content/10 pt-4">
-          <p className="text-sm text-base-content/60 mb-2">Example:</p>
-          <div className="text-lg font-mono" style={{ fontFamily: "KaTeX_Math, Times New Roman, serif" }}>
+        <div className="border-t border-black/[0.06] pt-3.5 text-center dark:border-white/[0.08]">
+          <p className="mb-1.5 text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">Example</p>
+          <div className="font-mono text-sm tabular-nums text-[#111518] dark:text-white">
             <div dangerouslySetInnerHTML={{ __html: example }} />
           </div>
         </div>
@@ -51,7 +52,6 @@ export function FormulaCard({ title, equation, example, description, className =
   );
 }
 
-// Helper function to create fraction notation
 export function createFraction(numerator: string, denominator: string): string {
   return `
     <div style="display: inline-block; text-align: center; vertical-align: middle;">
@@ -61,12 +61,10 @@ export function createFraction(numerator: string, denominator: string): string {
   `;
 }
 
-// Helper function for superscript
 export function createSuperscript(base: string, exponent: string): string {
   return `${base}<sup style="font-size: 0.8em;">${exponent}</sup>`;
 }
 
-// Helper function for subscript
 export function createSubscript(base: string, subscript: string): string {
   return `${base}<sub style="font-size: 0.8em;">${subscript}</sub>`;
 }

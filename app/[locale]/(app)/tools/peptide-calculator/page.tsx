@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { Locale } from "locales/types";
 import { getI18n } from "locales/server";
 
@@ -10,6 +12,7 @@ import { DEFAULT_INPUT } from "./lib/presets";
 
 import { getServerUrl } from "@/shared/lib/server-url";
 import { env } from "@/env";
+import { ToolGuideSheet } from "@/components/tools/ToolGuideSheet";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { generateSEOMetadata, SEOScripts } from "@/components/seo/SEOHead";
 import { HorizontalBottomBanner, HorizontalTopBanner } from "@/components/ads";
@@ -90,7 +93,7 @@ export default async function PeptideCalculatorPage({ params }: { params: Promis
         type="application/ld+json"
       />
 
-      <div className="flex-1 bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
         {(env.NEXT_PUBLIC_TOP_PEPTIDE_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_TOP_PEPTIDE_PLACEMENT_ID) && (
           <HorizontalTopBanner
             adSlot={env.NEXT_PUBLIC_TOP_PEPTIDE_BANNER_AD_SLOT}
@@ -98,25 +101,44 @@ export default async function PeptideCalculatorPage({ params }: { params: Promis
           />
         )}
 
-        <div className="container relative z-10 mx-auto max-w-5xl px-2 py-6 sm:px-4">
-          <PeptideCalculatorClient
-            defaultInput={DEFAULT_INPUT}
-            disclaimer={content.disclaimer}
-            subtitle={content.heroSubtitle}
-            title={t("tools.peptide-calculator.title")}
-          />
+        <header className="space-y-2">
+          <Link
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white !no-underline"
+            href={`/${locale}/tools`}
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            {t("tools.title")}
+          </Link>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1.5">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">
+                {t("tools.peptide-calculator.title")}
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{content.heroSubtitle}</p>
+            </div>
+            <ToolGuideSheet
+              description="Step-by-step mixing instructions, reconstitution chart, unit conversions, and FAQs."
+              title="Reconstitution Guide & FAQ"
+              triggerLabel="Guide & charts"
+            >
+              <SEOContentServer content={content} />
+            </ToolGuideSheet>
+          </div>
+        </header>
 
-          <SEOContentServer content={content} />
+        <PeptideCalculatorClient
+          defaultInput={DEFAULT_INPUT}
+          disclaimer={content.disclaimer}
+        />
 
-          <RelatedTools
-            heading={t("tools.related_title")}
-            tools={[
-              { href: `/${locale}/tools/bmi-calculator`, label: t("tools.bmi-calculator.title") },
-              { href: `/${locale}/tools/calorie-calculator`, label: t("tools.calorie-calculator.title") },
-              { href: `/${locale}/tools/heart-rate-zones`, label: t("tools.heart-rate-calculator.title") },
-            ]}
-          />
-        </div>
+        <RelatedTools
+          heading={t("tools.related_title")}
+          tools={[
+            { href: `/${locale}/tools/calorie-calculator`, label: t("tools.calorie-calculator.title") },
+            { href: `/${locale}/tools/heart-rate-zones`, label: t("tools.heart-rate-calculator.title") },
+            { href: `/${locale}/tools/bmi-calculator`, label: t("tools.bmi-calculator.title") },
+          ]}
+        />
 
         {(env.NEXT_PUBLIC_BOTTOM_PEPTIDE_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_PEPTIDE_PLACEMENT_ID) && (
           <HorizontalBottomBanner

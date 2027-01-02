@@ -1,12 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDownIcon, HelpCircleIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useI18n } from "locales/client";
 
 export function FAQSection() {
   const t = useI18n();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
     {
@@ -28,35 +26,25 @@ export function FAQSection() {
   ];
 
   return (
-    <div className="mt-12 bg-base-200/30 dark:bg-base-200/20 rounded-2xl border border-base-content/10 dark:border-base-content/5 p-6 sm:p-8">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 rounded-lg bg-gradient-to-br from-[#4F8EF7]/20 to-[#238BE6]/10">
-          <HelpCircleIcon className="w-6 h-6 text-[#4F8EF7]" />
-        </div>
-        <h2 className="text-2xl font-bold text-base-content dark:text-base-content/90">{t("tools.calorie-calculator.faq.title")}</h2>
-      </div>
+    <section
+      aria-labelledby="calorie-faq-heading"
+      className="mt-8 rounded-[24px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none"
+    >
+      <h2 className="mb-4 text-lg font-bold text-[#111518] dark:text-white" id="calorie-faq-heading">
+        {t("tools.calorie-calculator.faq.title")}
+      </h2>
 
-      <div className="space-y-4">
+      <div className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
         {faqs.map((faq, index) => (
-          <div
-            className="border border-base-content/10 dark:border-base-content/5 rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/30 bg-base-100 dark:bg-base-400/20"
-            key={index}
-          >
-            <button
-              className="w-full p-4 text-left flex items-center justify-between gap-4 transition-colors hover:bg-base-200/50 dark:hover:bg-base-300/20"
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            >
-              <h3 className="font-semibold text-base-content dark:text-base-content/90">{faq.question}</h3>
-              <ChevronDownIcon
-                className={`w-5 h-5 text-base-content/60 transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""}`}
-              />
-            </button>
-            <div className={`px-4 transition-all duration-300 ${openIndex === index ? "pb-4" : "max-h-0 overflow-hidden"}`}>
-              <p className="text-sm text-base-content/70 dark:text-base-content/60 leading-relaxed">{faq.answer}</p>
-            </div>
-          </div>
+          <details className="group py-3.5 first:pt-1 last:pb-1" key={index}>
+            <summary className="flex cursor-pointer list-none items-center gap-2.5 text-sm font-semibold text-[#111518] transition-colors hover:text-[#1B7A5E] dark:text-white dark:hover:text-[#22A07B] [&::-webkit-details-marker]:hidden">
+              <ChevronDown className="h-4 w-4 shrink-0 text-[#8E98A3] transition-transform duration-150 group-open:rotate-180" />
+              <span>{faq.question}</span>
+            </summary>
+            <p className="mt-2.5 pl-6 text-sm leading-relaxed text-[#5C6670] dark:text-[#9CA6B0]">{faq.answer}</p>
+          </details>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

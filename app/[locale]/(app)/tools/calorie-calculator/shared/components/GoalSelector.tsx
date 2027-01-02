@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
-import { TrendingDownIcon, TrendingUpIcon, ScaleIcon, RocketIcon, ZapOffIcon } from "lucide-react";
+import { Check } from "lucide-react";
 import { useI18n } from "locales/client";
 import { Goal } from "app/[locale]/(app)/tools/calorie-calculator/calorie-calculator.utils";
+
+import { cn } from "@/shared/lib/utils";
 
 interface GoalSelectorProps {
   value: Goal;
@@ -15,75 +16,50 @@ const GOALS: Goal[] = ["lose_fast", "lose_slow", "maintain", "gain_slow", "gain_
 export function GoalSelector({ value, onChange }: GoalSelectorProps) {
   const t = useI18n();
 
-  const GOAL_ICONS: Record<Goal, React.ReactNode> = {
-    lose_fast: <ZapOffIcon className="w-5 h-5" />,
-    lose_slow: <TrendingDownIcon className="w-5 h-5" />,
-    maintain: <ScaleIcon className="w-5 h-5" />,
-    gain_slow: <TrendingUpIcon className="w-5 h-5" />,
-    gain_fast: <RocketIcon className="w-5 h-5" />,
-  };
-
-  const GOAL_COLORS: Record<Goal, { border: string; bg: string; text: string }> = {
-    lose_fast: { border: "border-red-500", bg: "from-red-500/20 to-red-600/10", text: "text-red-600" },
-    lose_slow: { border: "border-orange-500", bg: "from-orange-500/20 to-orange-600/10", text: "text-orange-600" },
-    maintain: { border: "border-blue-500", bg: "from-blue-500/20 to-blue-600/10", text: "text-blue-600" },
-    gain_slow: { border: "border-green-500", bg: "from-green-500/20 to-green-600/10", text: "text-green-600" },
-    gain_fast: { border: "border-purple-500", bg: "from-purple-500/20 to-purple-600/10", text: "text-purple-600" },
-  };
-
   return (
-    <div>
-      <label className="text-sm font-bold text-base-content/80 dark:text-base-content/70 uppercase tracking-wider mb-3 block">
+    <fieldset className="space-y-2">
+      <legend className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">
         {t("tools.calorie-calculator.goal")}
-      </label>
-      <div className="space-y-3">
+      </legend>
+      <div className="space-y-2">
         {GOALS.map((goal) => {
-          const colors = GOAL_COLORS[goal];
           const isSelected = value === goal;
 
           return (
             <button
-              className={`group w-full text-left p-4 rounded-2xl border-2 transition-all duration-300 ${
+              aria-pressed={isSelected}
+              className={cn(
+                "flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/40 dark:focus-visible:ring-[#22A07B]/45",
                 isSelected
-                  ? `${colors.border} bg-gradient-to-br ${colors.bg} scale-[1.02] dark:${colors.bg.replace("/20", "/15").replace("/10", "/5")}`
-                  : "border-base-content/15 dark:border-base-content/10 hover:border-base-content/30 bg-base-100 dark:bg-base-200/30 hover:bg-base-200/50"
-              }`}
+                  ? "border-[#1B7A5E] bg-[#1B7A5E]/[0.08] dark:border-[#22A07B] dark:bg-[#22A07B]/[0.12]"
+                  : "border-black/[0.07] bg-[#F2F4F7]/55 hover:border-black/[0.15] dark:border-white/[0.08] dark:bg-black/55 dark:hover:border-white/[0.16]",
+              )}
               key={goal}
               onClick={() => onChange(goal)}
+              type="button"
             >
-              <div className="flex items-start gap-4">
+              <div className="min-w-0">
                 <div
-                  className={`p-2 rounded-lg transition-all duration-300 ${
-                    isSelected
-                      ? `${colors.bg} dark:${colors.bg.replace("/20", "/15")}`
-                      : "bg-base-200 dark:bg-base-300/20 group-hover:bg-base-300/50"
-                  }`}
+                  className={cn(
+                    "text-sm font-semibold",
+                    isSelected ? "text-[#1B7A5E] dark:text-[#22A07B]" : "text-[#111518] dark:text-white",
+                  )}
                 >
-                  <div
-                    className={`transition-colors duration-300 ${
-                      isSelected ? colors.text : "text-base-content/60 group-hover:text-base-content/80"
-                    }`}
-                  >
-                    {GOAL_ICONS[goal]}
-                  </div>
+                  {t(`tools.calorie-calculator.goals.${goal}`)}
                 </div>
-                <div className="flex-1">
-                  <div
-                    className={`font-semibold transition-colors duration-300 ${
-                      isSelected ? colors.text : "text-base-content/80 dark:text-base-content/70"
-                    }`}
-                  >
-                    {t(`tools.calorie-calculator.goals.${goal}`)}
-                  </div>
-                  <div className="text-sm text-base-content/60 dark:text-base-content/50 mt-0.5">
-                    {t(`tools.calorie-calculator.goals.${goal}_desc`)}
-                  </div>
+                <div className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">
+                  {t(`tools.calorie-calculator.goals.${goal}_desc`)}
                 </div>
               </div>
+              {isSelected && (
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#05130e]">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-    </div>
+    </fieldset>
   );
 }

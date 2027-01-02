@@ -1,54 +1,66 @@
 "use client";
 
-import { CheckCircleIcon, AlertTriangleIcon, XCircleIcon, InfoIcon, TrendingUpIcon, TrendingDownIcon } from "lucide-react";
+import { AlertTriangleIcon, CheckCircleIcon, InfoIcon, XCircleIcon } from "lucide-react";
 import { useI18n } from "locales/client";
-import { BmiResult, BmiCategory, HealthRisk } from "app/[locale]/(app)/tools/bmi-calculator/bmi-calculator.utils";
+import {
+  BmiCategory,
+  BmiResult,
+  HealthRisk,
+  UnitSystem,
+  convertWeight,
+} from "app/[locale]/(app)/tools/bmi-calculator/bmi-calculator.utils";
+
+import { ToolGuideSheet } from "@/components/tools/ToolGuideSheet";
 
 interface BmiResultsDisplayProps {
   result: BmiResult;
+  unit?: UnitSystem;
 }
 
-export function BmiResultsDisplay({ result }: BmiResultsDisplayProps) {
+const SCALE_MIN = 14;
+const SCALE_MAX = 42;
+
+const WHO_ROWS: { category: BmiCategory; range: string; dotClass: string }[] = [
+  { category: "severe_thinness", range: "< 16.0", dotClass: "bg-rose-500" },
+  { category: "moderate_thinness", range: "16.0 - 16.9", dotClass: "bg-amber-500" },
+  { category: "mild_thinness", range: "17.0 - 18.4", dotClass: "bg-sky-500" },
+  { category: "normal", range: "18.5 - 24.9", dotClass: "bg-[#1B7A5E] dark:bg-[#22A07B]" },
+  { category: "overweight", range: "25.0 - 29.9", dotClass: "bg-amber-500" },
+  { category: "obese_class_1", range: "30.0 - 34.9", dotClass: "bg-orange-500" },
+  { category: "obese_class_2", range: "35.0 - 39.9", dotClass: "bg-rose-500" },
+  { category: "obese_class_3", range: ">= 40.0", dotClass: "bg-rose-600" },
+];
+
+export function BmiResultsDisplay({ result, unit = "metric" }: BmiResultsDisplayProps) {
   const t = useI18n();
 
-  const getCategoryColor = (category: BmiCategory) => {
+  const getBadgeStyle = (category: BmiCategory) => {
     switch (category) {
-      case "severe_thinness":
-        return "text-red-700 dark:text-red-500";
-      case "moderate_thinness":
-        return "text-red-600 dark:text-red-400";
-      case "mild_thinness":
-        return "text-blue-600 dark:text-blue-400";
       case "normal":
-        return "text-green-600 dark:text-green-400";
+        return "bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]";
+      case "mild_thinness":
+        return "bg-sky-500/[0.12] text-sky-700 dark:bg-sky-400/[0.15] dark:text-sky-300";
+      case "moderate_thinness":
       case "overweight":
-        return "text-yellow-600 dark:text-yellow-400";
+        return "bg-amber-500/[0.12] text-amber-700 dark:bg-amber-400/[0.15] dark:text-amber-300";
       case "obese_class_1":
-        return "text-orange-600 dark:text-orange-400";
-      case "obese_class_2":
-        return "text-red-600 dark:text-red-400";
-      case "obese_class_3":
-        return "text-red-700 dark:text-red-500";
+        return "bg-orange-500/[0.12] text-orange-700 dark:bg-orange-400/[0.15] dark:text-orange-300";
       default:
-        return "text-gray-600 dark:text-gray-400";
+        return "bg-rose-500/[0.12] text-rose-700 dark:bg-rose-400/[0.15] dark:text-rose-300";
     }
   };
 
-  const getRiskColor = (risk: HealthRisk) => {
+  const getRiskStyle = (risk: HealthRisk) => {
     switch (risk) {
       case "low":
       case "normal":
-        return "text-green-600 dark:text-green-400";
+        return "text-[#1B7A5E] dark:text-[#22A07B]";
       case "increased":
-        return "text-yellow-600 dark:text-yellow-400";
+        return "text-amber-700 dark:text-amber-400";
       case "high":
-        return "text-orange-600 dark:text-orange-400";
-      case "very_high":
-        return "text-red-600 dark:text-red-400";
-      case "extremely_high":
-        return "text-red-700 dark:text-red-500";
+        return "text-orange-700 dark:text-orange-400";
       default:
-        return "text-gray-600 dark:text-gray-400";
+        return "text-rose-700 dark:text-rose-400";
     }
   };
 
@@ -56,222 +68,187 @@ export function BmiResultsDisplay({ result }: BmiResultsDisplayProps) {
     switch (risk) {
       case "low":
       case "normal":
-        return <CheckCircleIcon className="w-5 h-5" />;
+        return <CheckCircleIcon className="h-4 w-4 shrink-0" />;
       case "increased":
       case "high":
-        return <AlertTriangleIcon className="w-5 h-5" />;
-      case "very_high":
-      case "extremely_high":
-        return <XCircleIcon className="w-5 h-5" />;
+        return <AlertTriangleIcon className="h-4 w-4 shrink-0" />;
       default:
-        return <CheckCircleIcon className="w-5 h-5" />;
+        return <XCircleIcon className="h-4 w-4 shrink-0" />;
     }
   };
 
-  const getBmiGradient = (category: BmiCategory) => {
-    switch (category) {
-      case "severe_thinness":
-        return "from-red-600 to-red-700";
-      case "moderate_thinness":
-        return "from-red-500 to-red-600";
-      case "mild_thinness":
-        return "from-blue-500 to-blue-600";
-      case "normal":
-        return "from-green-500 to-green-600";
-      case "overweight":
-        return "from-yellow-500 to-yellow-600";
-      case "obese_class_1":
-        return "from-orange-500 to-orange-600";
-      case "obese_class_2":
-        return "from-red-500 to-red-600";
-      case "obese_class_3":
-        return "from-red-600 to-red-700";
-      default:
-        return "from-gray-500 to-gray-600";
+  const formatWeightVal = (kg: number) => {
+    if (unit === "imperial") {
+      return `${(Math.round(convertWeight(kg, "metric", "imperial") * 10) / 10).toFixed(1)} ${t("bmi-calculator.lbs")}`;
     }
+    return `${(Math.round(kg * 10) / 10).toFixed(1)} ${t("bmi-calculator.kg")}`;
   };
+
+  const markerPct = Math.min(100, Math.max(0, ((result.bmi - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100));
 
   return (
     <div className="space-y-6">
-      {/* Main Results Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* BMI Value */}
-        <div className="text-center">
-          <div
-            className={`inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br ${getBmiGradient(result.category)} text-white shadow-lg`}
-          >
-            <div className="text-center">
-              <div className="text-3xl font-bold">{result.bmi}</div>
-              <div className="text-sm opacity-90">{t("bmi-calculator.your_bmi")}</div>
-            </div>
+      {/* Primary BMI Readout */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">{t("bmi-calculator.your_bmi")}</p>
+          <div className="mt-1 flex items-center gap-3">
+            <span className="font-display text-5xl font-bold tracking-tight tabular-nums text-[#111518] dark:text-white">
+              {result.bmi.toFixed(1)}
+            </span>
+            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getBadgeStyle(result.category)}`}>
+              {t(`bmi-calculator.category_${result.category}` as keyof typeof t)}
+            </span>
           </div>
         </div>
 
-        {/* BMI Prime */}
-        <div className="text-center">
-          <div className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-lg">
-            <div className="text-center">
-              <div className="text-3xl font-bold">{result.bmiPrime}</div>
-              <div className="text-sm opacity-90">{t("bmi-calculator.bmi_prime")}</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Ponderal Index */}
-        <div className="text-center">
-          <div className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 text-white shadow-lg">
-            <div className="text-center">
-              <div className="text-3xl font-bold">{result.ponderalIndex}</div>
-              <div className="text-sm opacity-90">{t("bmi-calculator.ponderal_index")}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Category and Risk */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-6 border border-base-content/10">
-          <h3 className="text-lg font-semibold mb-3 text-base-content dark:text-base-content/90">{t("bmi-calculator.bmi_category")}</h3>
-          <div className={`text-xl font-bold ${getCategoryColor(result.category)}`}>
-            {t(`bmi-calculator.category_${result.category}` as keyof typeof t)}
-          </div>
-          <div className="text-sm text-base-content/60 mt-2">
-            BMI: {result.detailedInfo.bmiRange.min} - {result.detailedInfo.bmiRange.max}
-          </div>
-        </div>
-
-        <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-6 border border-base-content/10">
-          <h3 className="text-lg font-semibold mb-3 text-base-content dark:text-base-content/90">{t("bmi-calculator.health_risk")}</h3>
-          <div className={`flex items-center gap-2 text-xl font-bold ${getRiskColor(result.healthRisk)}`}>
+        <div className="rounded-xl border border-black/[0.06] bg-[#F2F4F7]/70 px-3.5 py-2.5 dark:border-white/[0.06] dark:bg-black/50">
+          <p className="text-[11px] font-medium text-[#5C6670] dark:text-[#8E98A3]">{t("bmi-calculator.health_risk")}</p>
+          <div className={`mt-0.5 flex items-center gap-1.5 text-sm font-semibold ${getRiskStyle(result.healthRisk)}`}>
             {getRiskIcon(result.healthRisk)}
-            {t(`bmi-calculator.risk_${result.healthRisk}` as keyof typeof t)}
+            <span>{t(`bmi-calculator.risk_${result.healthRisk}` as keyof typeof t)}</span>
           </div>
         </div>
       </div>
 
-      {/* Ideal Weight and Weight Goals */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-6 border border-base-content/10">
-          <h3 className="text-lg font-semibold mb-3 text-base-content dark:text-base-content/90">{t("bmi-calculator.ideal_weight")}</h3>
-          <div className="text-lg font-bold text-green-600 dark:text-green-400">
-            {result.detailedInfo.idealWeight.min} - {result.detailedInfo.idealWeight.max} kg
+      {/* WHO Horizontal Scale Bar */}
+      <div className="space-y-2">
+        <div className="relative pt-2">
+          <div className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
+            <div className="h-full bg-sky-500/75" style={{ width: "16.07%" }} />
+            <div className="h-full bg-[#1B7A5E] dark:bg-[#22A07B]" style={{ width: "23.21%" }} />
+            <div className="h-full bg-amber-500/85" style={{ width: "17.86%" }} />
+            <div className="h-full bg-rose-500/80" style={{ width: "42.86%" }} />
           </div>
-          <div className="text-sm text-base-content/60 mt-1">{t("bmi-calculator.normal_range")}</div>
+          <div
+            aria-hidden="true"
+            className="absolute top-0.5 h-5 w-1 -translate-x-1/2 rounded-full bg-[#111518] ring-2 ring-white dark:bg-white dark:ring-[#121417]"
+            style={{ left: `${markerPct}%` }}
+          />
+        </div>
+        <div className="flex justify-between text-[11px] font-medium tabular-nums text-[#5C6670] dark:text-[#8E98A3]">
+          <span>14</span>
+          <span>18.5</span>
+          <span>25</span>
+          <span>30</span>
+          <span>42+</span>
+        </div>
+      </div>
+
+      {/* Key Summary Tiles */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-black/[0.05] bg-[#F2F4F7]/70 p-3.5 dark:border-white/[0.06] dark:bg-black/50">
+          <p className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">{t("bmi-calculator.ideal_weight")}</p>
+          <p className="mt-1 font-display text-base font-bold tabular-nums text-[#111518] dark:text-white">
+            {formatWeightVal(result.detailedInfo.idealWeight.min)} - {formatWeightVal(result.detailedInfo.idealWeight.max)}
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#5C6670] dark:text-[#8E98A3]">{t("bmi-calculator.normal_range")}</p>
         </div>
 
-        {(result.detailedInfo.weightToLose || result.detailedInfo.weightToGain) && (
-          <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-6 border border-base-content/10">
-            <h3 className="text-lg font-semibold mb-3 text-base-content dark:text-base-content/90">
-              {result.detailedInfo.weightToLose ? t("bmi-calculator.weight_to_lose") : t("bmi-calculator.weight_to_gain")}
-            </h3>
-            <div
-              className={`flex items-center gap-2 text-lg font-bold ${result.detailedInfo.weightToLose ? "text-red-600 dark:text-red-400" : "text-blue-600 dark:text-blue-400"}`}
-            >
-              {result.detailedInfo.weightToLose ? <TrendingDownIcon className="w-5 h-5" /> : <TrendingUpIcon className="w-5 h-5" />}
-              {result.detailedInfo.weightToLose || result.detailedInfo.weightToGain} kg
+        <div className="rounded-xl border border-black/[0.05] bg-[#F2F4F7]/70 p-3.5 dark:border-white/[0.06] dark:bg-black/50">
+          <p className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">
+            {result.detailedInfo.weightToLose
+              ? t("bmi-calculator.weight_to_lose")
+              : result.detailedInfo.weightToGain
+                ? t("bmi-calculator.weight_to_gain")
+                : t("bmi-calculator.bmi_category")}
+          </p>
+          <p className="mt-1 font-display text-base font-bold tabular-nums text-[#111518] dark:text-white">
+            {result.detailedInfo.weightToLose
+              ? formatWeightVal(result.detailedInfo.weightToLose)
+              : result.detailedInfo.weightToGain
+                ? formatWeightVal(result.detailedInfo.weightToGain)
+                : `${result.detailedInfo.bmiRange.min} - ${result.detailedInfo.bmiRange.max}`}
+          </p>
+          <p className="mt-0.5 text-[11px] text-[#5C6670] dark:text-[#8E98A3]">
+            {result.detailedInfo.weightToLose || result.detailedInfo.weightToGain
+              ? "To reach 18.5 to 24.9 BMI"
+              : "Inside healthy WHO range"}
+          </p>
+        </div>
+      </div>
+
+      {/* Progressive Disclosure: Full Breakdown & Recommendations Sheet */}
+      <ToolGuideSheet
+        description={`BMI ${result.bmi.toFixed(1)} (${t(`bmi-calculator.category_${result.category}` as keyof typeof t)})`}
+        title="BMI breakdown & recommendations"
+        triggerLabel="View breakdown & recommendations"
+        triggerVariant="inline"
+      >
+        <div className="space-y-6">
+          {/* Secondary Indices */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-black/[0.05] bg-[#F2F4F7]/70 p-3.5 dark:border-white/[0.06] dark:bg-black/50">
+              <p className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">{t("bmi-calculator.bmi_prime")}</p>
+              <p className="mt-1 font-display text-lg font-bold tabular-nums text-[#111518] dark:text-white">
+                {result.bmiPrime.toFixed(2)}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#5C6670] dark:text-[#8E98A3]">Healthy target: 0.74 to 1.00</p>
+            </div>
+
+            <div className="rounded-xl border border-black/[0.05] bg-[#F2F4F7]/70 p-3.5 dark:border-white/[0.06] dark:bg-black/50">
+              <p className="text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">{t("bmi-calculator.ponderal_index")}</p>
+              <p className="mt-1 font-display text-lg font-bold tabular-nums text-[#111518] dark:text-white">
+                {result.ponderalIndex.toFixed(1)}{" "}
+                <span className="font-sans text-xs font-medium text-[#5C6670] dark:text-[#8E98A3]">kg/m³</span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#5C6670] dark:text-[#8E98A3]">Typical range: 11 to 14</p>
             </div>
           </div>
-        )}
-      </div>
 
-      {/* Detailed BMI Range Reference */}
-      <div className="bg-gradient-to-br from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/5 rounded-2xl p-6 border border-primary/20">
-        <h3 className="text-lg font-semibold mb-3 text-base-content dark:text-base-content/90">
-          {t("bmi-calculator.bmi_range")} (WHO Classification)
-        </h3>
-        <div className="space-y-2 text-sm">
-          <div className="flex justify-between">
-            <span className="text-red-700 dark:text-red-500">{t("bmi-calculator.category_severe_thinness")}</span>
-            <span className="text-base-content/70">{"< 16"}</span>
+          {/* WHO Classification Reference */}
+          <div className="rounded-xl border border-black/[0.06] bg-[#F2F4F7]/50 p-4 dark:border-white/[0.06] dark:bg-black/40">
+            <h2 className="text-xs font-semibold text-[#111518] dark:text-white">{t("bmi-calculator.bmi_range")} (WHO)</h2>
+            <div className="mt-2.5 divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+              {WHO_ROWS.map((row) => {
+                const active = row.category === result.category;
+                return (
+                  <div
+                    className={`flex items-center justify-between py-2 text-xs ${
+                      active ? "font-semibold text-[#111518] dark:text-white" : "text-[#5C6670] dark:text-[#8E98A3]"
+                    }`}
+                    key={row.category}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className={`h-2 w-2 rounded-full ${row.dotClass}`} />
+                      {t(`bmi-calculator.category_${row.category}` as keyof typeof t)}
+                    </span>
+                    <span className="tabular-nums">{row.range}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex justify-between">
-            <span className="text-red-600 dark:text-red-400">{t("bmi-calculator.category_moderate_thinness")}</span>
-            <span className="text-base-content/70">16.0 - 16.9</span>
+
+          {/* Recommendations */}
+          <div className="space-y-2.5">
+            <h2 className="text-sm font-semibold text-[#111518] dark:text-white">{t("bmi-calculator.recommendations_label")}</h2>
+            <ul className="space-y-2">
+              {result.recommendations.map((recommendation, index) => (
+                <li className="flex items-start gap-2.5 text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]" key={index}>
+                  <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
+                  <span>{recommendation}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="flex justify-between">
-            <span className="text-blue-600 dark:text-blue-400">{t("bmi-calculator.category_mild_thinness")}</span>
-            <span className="text-base-content/70">17.0 - 18.4</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-green-600 dark:text-green-400">{t("bmi-calculator.category_normal")}</span>
-            <span className="text-base-content/70">18.5 - 24.9</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-yellow-600 dark:text-yellow-400">{t("bmi-calculator.category_overweight")}</span>
-            <span className="text-base-content/70">25.0 - 29.9</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-orange-600 dark:text-orange-400">{t("bmi-calculator.category_obese_class_1")}</span>
-            <span className="text-base-content/70">30.0 - 34.9</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-red-600 dark:text-red-400">{t("bmi-calculator.category_obese_class_2")}</span>
-            <span className="text-base-content/70">35.0 - 39.9</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-red-700 dark:text-red-500">{t("bmi-calculator.category_obese_class_3")}</span>
-            <span className="text-base-content/70">{"≥ 40.0"}</span>
+
+          {/* Limitations & Disclaimer */}
+          <div className="space-y-3 border-t border-black/[0.06] pt-4 text-xs leading-relaxed text-[#5C6670] dark:border-white/[0.08] dark:text-[#8E98A3]">
+            <div className="flex items-start gap-2.5">
+              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6670] dark:text-[#8E98A3]" />
+              <p>
+                <strong className="font-semibold text-[#111518] dark:text-white">{t("bmi-calculator.limitations_title")}:</strong>{" "}
+                {t("bmi-calculator.limitations_text")}
+              </p>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <p>{t("bmi-calculator.disclaimer")}</p>
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* BMI Prime Information */}
-      <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-6 border border-base-content/10">
-        <h3 className="text-lg font-semibold mb-3 text-base-content dark:text-base-content/90">{t("bmi-calculator.about_bmi_prime")}</h3>
-        <p className="text-sm text-base-content/70 dark:text-base-content/60 mb-3">{t("bmi-calculator.bmi_prime_explanation")}</p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-          <div className="text-center p-2 bg-base-200 dark:bg-base-300/20 rounded">
-            <div className="font-semibold">{"< 0.74"}</div>
-            <div className="text-blue-600">{t("bmi-calculator.underweight")}</div>
-          </div>
-          <div className="text-center p-2 bg-base-200 dark:bg-base-300/20 rounded">
-            <div className="font-semibold">0.74 - 1.0</div>
-            <div className="text-green-600">{t("bmi-calculator.normal")}</div>
-          </div>
-          <div className="text-center p-2 bg-base-200 dark:bg-base-300/20 rounded">
-            <div className="font-semibold">1.0 - 1.2</div>
-            <div className="text-yellow-600">{t("bmi-calculator.overweight")}</div>
-          </div>
-          <div className="text-center p-2 bg-base-200 dark:bg-base-300/20 rounded">
-            <div className="font-semibold">{"> 1.2"}</div>
-            <div className="text-red-600">{t("bmi-calculator.obese")}</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Recommendations */}
-      <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-6 border border-base-content/10">
-        <h3 className="text-lg font-semibold mb-4 text-base-content dark:text-base-content/90">
-          {t("bmi-calculator.recommendations_label")}
-        </h3>
-        <ul className="space-y-2">
-          {result.recommendations.map((recommendation, index) => (
-            <li className="flex items-start gap-3 text-sm text-base-content/70 dark:text-base-content/60" key={index}>
-              <CheckCircleIcon className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-              <span>{recommendation}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* BMI Limitations */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-4">
-        <div className="flex items-start gap-3">
-          <InfoIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
-          <div>
-            <h4 className="font-semibold text-blue-800 dark:text-blue-200 mb-2">{t("bmi-calculator.limitations_title")}</h4>
-            <p className="text-sm text-blue-800 dark:text-blue-200">{t("bmi-calculator.limitations_text")}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Disclaimer */}
-      <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-4">
-        <div className="flex items-start gap-3">
-          <AlertTriangleIcon className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5 flex-shrink-0" />
-          <p className="text-sm text-yellow-800 dark:text-yellow-200">{t("bmi-calculator.disclaimer")}</p>
-        </div>
-      </div>
+      </ToolGuideSheet>
     </div>
   );
 }

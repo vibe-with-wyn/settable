@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { Locale } from "locales/types";
 import { getI18n } from "locales/server";
 import { HeartRateZonesCalculatorClient } from "app/[locale]/(app)/tools/heart-rate-zones/ui/HeartRateZonesCalculatorClient";
@@ -10,6 +12,8 @@ import { calculateHeartRateZones } from "app/[locale]/(app)/tools/heart-rate-zon
 
 import { getServerUrl } from "@/shared/lib/server-url";
 import { env } from "@/env";
+import { ToolGuideSheet } from "@/components/tools/ToolGuideSheet";
+import { RelatedTools } from "@/components/tools/RelatedTools";
 import { generateSEOMetadata, SEOScripts } from "@/components/seo/SEOHead";
 import { HorizontalBottomBanner, HorizontalTopBanner } from "@/components/ads";
 
@@ -185,17 +189,44 @@ export default async function HeartRateZonesPage({ params }: { params: Promise<{
           />
         )}
 
-        <header className="space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">{seoContent.title}</h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{pageContent.heroSubtitle}</p>
+        <header className="space-y-2">
+          <Link
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white !no-underline"
+            href={`/${locale}/tools`}
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            {t("tools.title")}
+          </Link>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">
+                {t("tools.heart-rate-calculator.title")}
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">{pageContent.heroSubtitle}</p>
+            </div>
+            <ToolGuideSheet
+              description="Zone breakdowns, weekly training plan, age chart, and FAQs."
+              title="Heart Rate Training Guide"
+              triggerLabel="Guide & weekly plan"
+            >
+              <div className="space-y-8">
+                <EducationalContentServer />
+                <SEOOptimizedContentServer />
+              </div>
+            </ToolGuideSheet>
+          </div>
         </header>
 
         <HeartRateZonesCalculatorClient defaultAge={DEFAULT_AGE} defaultResults={defaultResults} />
 
-        <div className="space-y-8 pt-4">
-          <EducationalContentServer />
-          <SEOOptimizedContentServer />
-        </div>
+        <RelatedTools
+          heading={t("tools.related_title")}
+          tools={[
+            { href: `/${locale}/tools/calorie-calculator`, label: t("tools.calorie-calculator.title") },
+            { href: `/${locale}/tools/bmi-calculator`, label: t("tools.bmi-calculator.title") },
+            { href: `/${locale}/tools/peptide-calculator`, label: t("tools.peptide-calculator.title") },
+          ]}
+        />
 
         {(env.NEXT_PUBLIC_BOTTOM_HEART_ZONES_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_HEART_ZONES_PLACEMENT_ID) && (
           <HorizontalBottomBanner

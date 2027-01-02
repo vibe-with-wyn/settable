@@ -1,10 +1,13 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { getI18n } from "locales/server";
 import { BmiEducationalContent } from "app/[locale]/(app)/tools/bmi-calculator/shared/components/BmiEducationalContent";
 import { BmiCalculatorClient } from "app/[locale]/(app)/tools/bmi-calculator/shared/BmiCalculatorClient";
 
 import { getServerUrl } from "@/shared/lib/server-url";
 import { env } from "@/env";
+import { ToolGuideSheet } from "@/components/tools/ToolGuideSheet";
 import { RelatedTools } from "@/components/tools/RelatedTools";
 import { generateSEOMetadata, SEOScripts } from "@/components/seo/SEOHead";
 import { HorizontalBottomBanner, HorizontalTopBanner } from "@/components/ads";
@@ -90,37 +93,53 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
         }}
         title={t("tools.bmi-calculator-hub.meta.title")}
       />
-      <div className="light:bg-white dark:bg-base-200/20">
+
+      <div className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
         {(env.NEXT_PUBLIC_TOP_BMI_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_TOP_BMI_PLACEMENT_ID) && (
           <HorizontalTopBanner
             adSlot={env.NEXT_PUBLIC_TOP_BMI_BANNER_AD_SLOT}
             ezoicPlacementId={env.NEXT_PUBLIC_EZOIC_TOP_BMI_PLACEMENT_ID}
           />
         )}
-        <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-4xl">
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-8">
-            <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-base-content dark:text-base-content/90">
-              {t("tools.bmi-calculator-hub.standard.page_title")}
-            </h1>
-            <p className="text-lg text-base-content/70 dark:text-base-content/60">
-              {t("tools.bmi-calculator-hub.standard.page_description")}
-            </p>
+
+        <header className="space-y-2">
+          <Link
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white !no-underline"
+            href={`/${locale}/tools`}
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            {t("tools.title")}
+          </Link>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1.5">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">
+                {t("tools.bmi-calculator-hub.standard.page_title")}
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">
+                {t("tools.bmi-calculator-hub.standard.page_description")}
+              </p>
+            </div>
+            <ToolGuideSheet
+              description="WHO classifications, formulas, BMI Prime, and Ponderal Index."
+              title="BMI Guide & Reference"
+              triggerLabel="Guide & tables"
+            >
+              <BmiEducationalContent />
+            </ToolGuideSheet>
           </div>
+        </header>
 
-          {/* Calculator */}
-          <BmiCalculatorClient />
+        <BmiCalculatorClient />
 
-          {/* Educational Content */}
-          <div className="mt-16">
-            <BmiEducationalContent />
-          </div>
+        <RelatedTools
+          heading={t("tools.related_title")}
+          tools={[
+            { href: `/${locale}/tools/calorie-calculator`, label: t("tools.calorie-calculator.title") },
+            { href: `/${locale}/tools/heart-rate-zones`, label: t("tools.heart-rate-calculator.title") },
+            { href: `/${locale}/tools/peptide-calculator`, label: t("tools.peptide-calculator.title") },
+          ]}
+        />
 
-          <RelatedTools
-            heading={t("tools.related_title")}
-            tools={[{ href: `/${locale}/tools/peptide-calculator`, label: t("tools.peptide-calculator.title") }]}
-          />
-        </div>
         {(env.NEXT_PUBLIC_BOTTOM_BMI_BANNER_AD_SLOT || env.NEXT_PUBLIC_EZOIC_BOTTOM_BMI_PLACEMENT_ID) && (
           <HorizontalBottomBanner
             adSlot={env.NEXT_PUBLIC_BOTTOM_BMI_BANNER_AD_SLOT}

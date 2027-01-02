@@ -68,15 +68,17 @@ export default async function CalorieCalculatorPage({ params }: { params: Promis
         }}
         title={t("tools.calorie-calculator-hub.meta.title")}
       />
-      <div className="light:bg-white dark:bg-base-200/20">
-        <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-4xl">
-          <CalorieCalculatorHub />
+      <div className="mx-auto w-full max-w-4xl py-6 sm:py-10">
+        <CalorieCalculatorHub />
 
-          <RelatedTools
-            heading={t("tools.related_title")}
-            tools={[{ href: `/${locale}/tools/peptide-calculator`, label: t("tools.peptide-calculator.title") }]}
-          />
-        </div>
+        <RelatedTools
+          heading={t("tools.related_title")}
+          tools={[
+            { href: `/${locale}/tools/bmi-calculator`, label: t("tools.bmi-calculator.title") },
+            { href: `/${locale}/tools/heart-rate-zones`, label: t("tools.heart-rate-calculator.title") },
+            { href: `/${locale}/tools/peptide-calculator`, label: t("tools.peptide-calculator.title") },
+          ]}
+        />
       </div>
     </>
   );

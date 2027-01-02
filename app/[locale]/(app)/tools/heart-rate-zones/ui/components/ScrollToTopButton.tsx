@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useScrollToTop } from "@/shared/hooks/useScrollToTop";
 
 interface ScrollToTopButtonProps {
@@ -12,8 +11,9 @@ export function ScrollToTopButton({ text }: ScrollToTopButtonProps) {
 
   return (
     <button
-      className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white text-xl font-bold py-6 px-12 rounded-full transform transition-all hover:scale-105 active:scale-95 shadow-xl"
+      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#1B7A5E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#15634B] active:opacity-90 dark:bg-[#22A07B] dark:hover:bg-[#1B7A5E]"
       onClick={scrollToTop}
+      type="button"
     >
       {text}
     </button>
