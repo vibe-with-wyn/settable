@@ -13,7 +13,7 @@ import WorkoutStreakHeader from "@/features/layout/workout-streak-header";
 import { useLogout } from "@/features/auth/model/useLogout";
 import { useSession } from "@/features/auth/lib/auth-client";
 import { WorkoutImportModal } from "@/features/workout-import/ui/WorkoutImportModal";
-import { SparksIcon, UploadIcon, UserIcon } from "@/components/icons/iconoir";
+import { CrownIcon, UploadIcon, UserIcon } from "@/components/icons/iconoir";
 import { SettableLogo } from "@/components/brand/SettableLogo";
 
 const MENU_ITEM_CLASS =
@@ -157,7 +157,7 @@ export const Header = () => {
                       </>
                     ) : (
                       <>
-                        <SparksIcon className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
+                        <CrownIcon className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />
                         <span>Settable Pro</span>
                       </>
                     )}

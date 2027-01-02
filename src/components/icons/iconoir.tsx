@@ -45,19 +45,20 @@ export function GymIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT): Apple / Nutrition */
-export function AppleIcon(props: IconoirProps) {
+/** Iconoir (MIT): Utensils (Fork & Knife) / Nutrition */
+export function UtensilsIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
-      <path d="M12 20.5C10.2 21.3 8.1 21.1 6.7 19.5C4.8 17.3 4.2 13.7 5.2 10.8C6 8.5 8.1 7.2 10.1 7.6C11 7.8 11.6 8.2 12 8.2C12.4 8.2 13 7.8 13.9 7.6C15.9 7.2 18 8.5 18.8 10.8C19.8 13.7 19.2 17.3 17.3 19.5C15.9 21.1 13.8 21.3 12 20.5Z" />
-      <path d="M12 8C12 5.7 13.4 3.8 15.5 3" />
-      <path d="M12 6.8C10.8 5.2 9.2 4.5 7.8 4.8" />
+      <path d="M5.5 3v5.5a2.5 2.5 0 0 0 5 0V3" />
+      <path d="M8 3v18" />
+      <path d="M18.5 21V3c-2.4 1.1-4 3.6-4 6.5V14h4" />
     </IconBase>
   );
 }
 
-/** Backwards-compatible alias for Nutrition icon */
-export const CutleryIcon = AppleIcon;
+/** Backwards-compatible aliases for Nutrition icon */
+export const AppleIcon = UtensilsIcon;
+export const CutleryIcon = UtensilsIcon;
 
 /** Iconoir (MIT): View Grid / Programs */
 export function ViewGridIcon(props: IconoirProps) {
@@ -190,12 +191,12 @@ export function ArrowRightIcon(props: IconoirProps) {
   );
 }
 
-/** Iconoir (MIT): Sparks / AI & Pro */
-export function SparksIcon(props: IconoirProps) {
+/** Iconoir (MIT): Crown / Pro */
+export function CrownIcon(props: IconoirProps) {
   return (
     <IconBase {...props}>
-      <path d="M8 15C12.8747 15 15 12.949 15 8C15 12.949 17.1104 15 22 15C17.1104 15 15 17.1104 15 22C15 17.1104 12.8747 15 8 15Z" />
-      <path d="M2 6.5C5.13376 6.5 6.5 5.18153 6.5 2C6.5 5.18153 7.85669 6.5 11 6.5C7.85669 6.5 6.5 7.85669 6.5 11C6.5 7.85669 5.13376 6.5 2 6.5Z" />
+      <path d="M19.2 17L21 7L14.7 10L12 5L9.3 10L3 7L4.8 17H19.2Z" />
+      <path d="M5 20H19" />
     </IconBase>
   );
 }

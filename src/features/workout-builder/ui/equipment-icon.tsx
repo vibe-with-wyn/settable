@@ -14,13 +14,11 @@ export function EquipmentIcon({ equipment, className = "h-8 w-8" }: EquipmentIco
     case ExerciseAttributeValueEnum.BODY_ONLY:
       return (
         <svg className={className} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9" viewBox="0 0 32 32">
-          <circle cx="16" cy="7.5" r="3" />
-          <path d="M9 13.5h14" />
-          <path d="M16 13.5v7.5" />
-          <path d="M16 21l-4.5 6.5" />
-          <path d="M16 21l4.5 6.5" />
-          <path d="M9 13.5l-2.5 5" />
-          <path d="M23 13.5l2.5 5" />
+          <circle cx="16" cy="7" r="3" />
+          <path d="M9.5 19.5v-4.3a3.7 3.7 0 0 1 3.7-3.7h5.6a3.7 3.7 0 0 1 3.7 3.7v4.3" />
+          <path d="M13 15.5V27" />
+          <path d="M19 15.5V27" />
+          <path d="M16 20.5V27" />
         </svg>
       );
     case ExerciseAttributeValueEnum.DUMBBELL:

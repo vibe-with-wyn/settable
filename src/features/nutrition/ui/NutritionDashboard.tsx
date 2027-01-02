@@ -8,7 +8,7 @@ import { BarcodeScannerModal } from "./BarcodeScannerModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ScanBarcodeIcon, SparksIcon } from "@/components/icons/iconoir";
+import { ScanBarcodeIcon } from "@/components/icons/iconoir";
 
 type MealTypeKey = "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
 
@@ -372,7 +372,7 @@ export function NutritionDashboard() {
               value={aiInput}
             />
             <Button className="shrink-0" disabled={aiLoading || !aiInput.trim()} type="submit">
-              <SparksIcon className="h-4 w-4" />
+              <Plus className="h-4 w-4" />
               {aiLoading ? "Parsing..." : "Log"}
             </Button>
           </div>
