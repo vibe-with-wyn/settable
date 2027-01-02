@@ -12,6 +12,7 @@ import { paths } from "@/shared/constants/paths";
 import { ProviderButton } from "@/features/auth/ui/ProviderButton";
 import { useSignUp } from "@/features/auth/signup/model/useSignUp";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, useZodForm } from "@/components/ui/form";
 
 const AUTH_INPUT_CLASS =
@@ -29,6 +30,7 @@ export const SignUpForm = () => {
       lastName: "",
       email: "",
       password: "",
+      acceptPrivacy: false,
     },
   });
   const { signUp, isLoading } = useSignUp();
@@ -153,6 +155,37 @@ export const SignUpForm = () => {
           )}
         />
 
+        <FormField
+          control={form.control}
+          name="acceptPrivacy"
+          render={({ field, fieldState }) => (
+            <FormItem className="space-y-1 pt-0.5">
+              <div className="flex items-start gap-2.5">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    className="mt-[1px]"
+                    invalid={!!fieldState.error}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <FormLabel className="cursor-pointer select-none text-[12.5px] font-normal leading-[1.4] text-[#5C6670] dark:text-[#8E98A3]">
+                  {t("register_terms")}{" "}
+                  <Link
+                    className="font-medium text-[#111518] underline-offset-4 hover:underline dark:text-[#F5F7F9]"
+                    href={paths.privacy}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {t("register_privacy")}
+                  </Link>
+                  .
+                </FormLabel>
+              </div>
+              <FormMessage className="pl-[28px] text-xs text-[#DC2626] dark:text-[#F87171]" />
+            </FormItem>
+          )}
+        />
+
         <button
           className="mt-1 flex h-11 min-h-[44px] w-full items-center justify-center rounded-full bg-[#1B7A5E] text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#15634C] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2F4F7] disabled:opacity-50 dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B] dark:focus-visible:ring-[#22A07B] dark:focus-visible:ring-offset-black"
           disabled={isLoading || form.formState.isSubmitting}
@@ -170,27 +203,15 @@ export const SignUpForm = () => {
 
       <ProviderButton action="signup" className="w-full" providerId="google" variant="outline" />
 
-      <div className="mt-3 space-y-1 text-center">
-        <p className="text-[13px] text-[#5C6670] dark:text-[#8E98A3]">
-          {t("commons.already_have_account")}{" "}
-          <Link
-            className="font-semibold text-[#1B7A5E] hover:underline dark:text-[#22A07B]"
-            href={`/${paths.signIn}${redirectUrl ? `?redirect=${encodeURIComponent(redirectUrl)}` : ""}`}
-          >
-            {t("commons.login")}
-          </Link>
-        </p>
-        <p className="text-[12px] text-[#6B7682] dark:text-[#78828E]">
-          {t("register_terms")}{" "}
-          <Link
-            className="font-medium text-[#374151] underline-offset-4 hover:underline dark:text-[#B4BDC6]"
-            href={paths.privacy}
-          >
-            {t("register_privacy")}
-          </Link>
-          .
-        </p>
-      </div>
+      <p className="mt-3 text-center text-[13px] text-[#5C6670] dark:text-[#8E98A3]">
+        {t("commons.already_have_account")}{" "}
+        <Link
+          className="font-semibold text-[#1B7A5E] hover:underline dark:text-[#22A07B]"
+          href={`/${paths.signIn}${redirectUrl ? `?redirect=${encodeURIComponent(redirectUrl)}` : ""}`}
+        >
+          {t("commons.login")}
+        </Link>
+      </p>
     </div>
   );
 };

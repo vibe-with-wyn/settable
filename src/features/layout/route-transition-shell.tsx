@@ -5,6 +5,10 @@ import { usePathname } from "next/navigation";
 
 import {
   AppPageSkeleton,
+  AuthForgotPasswordSkeleton,
+  AuthResetPasswordSkeleton,
+  AuthSignInSkeleton,
+  AuthSignUpSkeleton,
   CalorieHubSkeleton,
   HeartRateZonesSkeleton,
   NutritionPageSkeleton,
@@ -53,6 +57,18 @@ function renderSkeletonForPath(normalizedPath: string): ReactNode {
   }
   if (normalizedPath === "/profile" || normalizedPath.startsWith("/profile/")) {
     return <ProfilePageSkeleton />;
+  }
+  if (normalizedPath === "/auth/signin" || normalizedPath === "/auth/login") {
+    return <AuthSignInSkeleton />;
+  }
+  if (normalizedPath === "/auth/signup") {
+    return <AuthSignUpSkeleton />;
+  }
+  if (normalizedPath === "/auth/forgot-password") {
+    return <AuthForgotPasswordSkeleton />;
+  }
+  if (normalizedPath === "/auth/reset-password") {
+    return <AuthResetPasswordSkeleton />;
   }
   return <AppPageSkeleton />;
 }
