@@ -8,8 +8,11 @@ import { useCurrentLocale, useI18n } from "locales/client";
 import { useQuery } from "@tanstack/react-query";
 import { ExerciseAttributeValueEnum } from "@prisma/client";
 
+import { EQUIPMENT_CONFIG } from "../model/equipment-config";
 import { useWorkoutBuilderStore } from "../model/workout-builder.store";
 import { getExercisesByMuscleAction } from "../actions/get-exercises-by-muscle.action";
+
+import type { ExerciseWithAttributes as FullExerciseWithAttributes } from "@/entities/exercise/types/exercise.types";
 
 import { FavoriteButton } from "@/features/workout-builder/ui/favorite-button";
 import { useFavoritesModal } from "@/features/workout-builder/hooks/use-favorites-modal";
@@ -23,6 +26,8 @@ interface AddExerciseModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedEquipment: ExerciseAttributeValueEnum[];
+  /** Optional override when adding an exercise directly to an active workout session. */
+  onSelectExercise?: (exercise: FullExerciseWithAttributes) => void;
 }
 
 interface ExerciseWithAttributes {
@@ -41,23 +46,26 @@ interface MuscleGroup {
   exercises: ExerciseWithAttributes[];
 }
 
-export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExerciseModalProps) => {
+export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment, onSelectExercise }: AddExerciseModalProps) => {
   const t = useI18n();
   const locale = useCurrentLocale();
   const [expandedMuscle, setExpandedMuscle] = useState<string | null>(null);
   const { value: isFavoritesExpanded, setTrue: openFavorites, setFalse: closeFavorites } = useBoolean(false);
 
+  const effectiveEquipment =
+    selectedEquipment.length > 0 ? selectedEquipment : EQUIPMENT_CONFIG.map((item) => item.value);
+
   const { exercisesByMuscle, setExercisesByMuscle, setExercisesOrder, exercisesOrder } = useWorkoutBuilderStore();
   const { data: muscleGroups, isLoading } = useQuery({
-    queryKey: ["exercises-by-muscle", selectedEquipment],
+    queryKey: ["exercises-by-muscle", effectiveEquipment],
     queryFn: async () => {
-      const result = await getExercisesByMuscleAction({ equipment: selectedEquipment });
+      const result = await getExercisesByMuscleAction({ equipment: effectiveEquipment });
       if (result?.serverError) {
         throw new Error(result.serverError);
       }
       return result?.data as MuscleGroup[];
     },
-    enabled: isOpen && selectedEquipment.length > 0,
+    enabled: isOpen && effectiveEquipment.length > 0,
   });
 
   const { favoriteExercises, isFavorite, handleToggleFavorite } = useFavoritesModal({
@@ -66,6 +74,11 @@ export const AddExerciseModal = ({ isOpen, onClose, selectedEquipment }: AddExer
   });
 
   const handleAddExercise = (exercise: ExerciseWithAttributes, muscle: ExerciseAttributeValueEnum) => {
+    if (onSelectExercise) {
+      onSelectExercise(exercise as unknown as FullExerciseWithAttributes);
+      onClose();
+      return;
+    }
     const muscleGroupIndex = exercisesByMuscle.findIndex((group) => group.muscle === muscle);
 
     if (muscleGroupIndex === -1) {

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { ArrowRight, Check, Info, Play, Plus, Trophy as TrophyIcon } from "lucide-react";
+import { ArrowRight, Check, History, Info, MoreHorizontal, Play, Plus, Trash2, Trophy as TrophyIcon } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 import confetti from "canvas-confetti";
 
@@ -15,13 +15,27 @@ const ShareWorkoutButton = dynamic(() => import("./share-workout-button").then((
   ssr: false,
 });
 
+const AddExerciseModal = dynamic(
+  () => import("@/features/workout-builder/ui/add-exercise-modal").then((m) => m.AddExerciseModal),
+  { ssr: false },
+);
+
+import { type WeightUnit } from "@/shared/lib/weight-conversion";
 import { cn } from "@/shared/lib/utils";
 import { useWorkoutFeedback } from "@/shared/hooks/use-workout-feedback";
 import { useWorkoutSession } from "@/features/workout-session/model/use-workout-session";
 import { useSyncWorkoutSessions } from "@/features/workout-session/model/use-sync-workout-sessions";
 import { ExerciseVideoModal } from "@/features/workout-builder/ui/exercise-video-modal";
+import { useWorkoutBuilderStore } from "@/features/workout-builder/model/workout-builder.store";
 import { useSyncFavoriteExercises } from "@/features/workout-builder/hooks/use-sync-favorite-exercises";
 import { env } from "@/env";
+import { brandedToast } from "@/components/ui/toast";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { HorizontalBottomBanner } from "@/components/ads";
 
@@ -49,12 +63,32 @@ export function WorkoutSessionSets({
     completeWorkout,
     getExercisesCompleted,
     getTotalExercises,
+    getExerciseVolumeInUnit,
+    getLastPerformanceForExercise,
+    addExerciseToSession,
+    removeExerciseFromSession,
   } = useWorkoutSession();
+  const selectedEquipment = useWorkoutBuilderStore((s) => s.selectedEquipment);
   const [videoModal, setVideoModal] = useState<{ open: boolean; exerciseId?: string }>({ open: false });
+  const [showAddExerciseModal, setShowAddExerciseModal] = useState(false);
+  const [volumeUnit, setVolumeUnit] = useState<WeightUnit>("kg");
   const { syncSessions } = useSyncWorkoutSessions();
   const prevExerciseIndexRef = useRef<number>(currentExerciseIndex);
   const { syncFavoriteExercises } = useSyncFavoriteExercises();
   const feedback = useWorkoutFeedback();
+
+  // Keep per-exercise volume unit synced with header toggle
+  useEffect(() => {
+    const saved = localStorage.getItem("volumeUnit");
+    if (saved === "kg" || saved === "lbs") setVolumeUnit(saved);
+
+    const handleUnitChange = (e: Event) => {
+      const next = (e as CustomEvent<WeightUnit>).detail;
+      if (next === "kg" || next === "lbs") setVolumeUnit(next);
+    };
+    window.addEventListener("settable:volumeUnitChange", handleUnitChange);
+    return () => window.removeEventListener("settable:volumeUnitChange", handleUnitChange);
+  }, []);
 
   // Smoothly scroll to the active exercise when advancing
   useEffect(() => {
@@ -151,6 +185,8 @@ export function WorkoutSessionSets({
           const isCurrent = idx === currentExerciseIndex;
           const isLastExercise = idx >= session.exercises.length - 1;
           const exerciseName = locale === "fr" ? ex.name : ex.nameEn;
+          const exerciseVolume = isCurrent ? getExerciseVolumeInUnit(idx, volumeUnit) : 0;
+          const lastPerf = isCurrent ? getLastPerformanceForExercise(ex.id) : null;
 
           return (
             <li className="relative mb-5 last:mb-0" id={`exercise-${idx}`} key={ex.id}>
@@ -204,7 +240,14 @@ export function WorkoutSessionSets({
                           </span>
                           <span className="rounded-full bg-[#1B7A5E]/[0.1] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#1B7A5E] dark:bg-[#22A07B]/[0.16] dark:text-[#22A07B]">
                             {completedSets}/{ex.sets.length} sets
+                            {exerciseVolume > 0 ? ` · ${exerciseVolume.toFixed(volumeUnit === "lbs" ? 1 : 0)} ${volumeUnit}` : ""}
                           </span>
+                          {lastPerf && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#F2F4F7] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[#5C6670] dark:bg-white/[0.07] dark:text-[#8E98A3]">
+                              <History className="h-3 w-3" />
+                              Last: {lastPerf.label}
+                            </span>
+                          )}
                         </div>
                         <h2 className="mt-0.5 truncate font-display text-xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-2xl">
                           {exerciseName}
@@ -222,7 +265,36 @@ export function WorkoutSessionSets({
                       </div>
                     </div>
 
-                    <FavoriteExerciseButton compact exerciseId={ex.id} />
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <FavoriteExerciseButton compact exerciseId={ex.id} />
+
+                      {session.exercises.length > 1 && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              aria-label="Exercise options"
+                              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-[#F2F4F7]/70 text-[#5C6670] transition-colors hover:border-black/[0.16] hover:text-[#111518] dark:border-white/[0.09] dark:bg-black/50 dark:text-[#8E98A3] dark:hover:border-white/[0.18] dark:hover:text-white"
+                              type="button"
+                            >
+                              <MoreHorizontal className="h-4 w-4" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="min-w-[170px]">
+                            <DropdownMenuItem
+                              className="text-rose-600 focus:text-rose-600 dark:text-rose-400 dark:focus:text-rose-400"
+                              onSelect={() => {
+                                feedback.onDelete();
+                                removeExerciseFromSession(idx);
+                                brandedToast({ title: `Removed ${exerciseName}`, variant: "info" });
+                              }}
+                            >
+                              <Trash2 className="mr-2 h-3.5 w-3.5" />
+                              Remove exercise
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </div>
                   </div>
 
                   {/* Sets List */}
@@ -321,13 +393,22 @@ export function WorkoutSessionSets({
         })}
       </ol>
 
-      {/* Bottom Finish Workout CTA */}
+      {/* Bottom Controls: Mid-session Add Exercise + Finish Workout */}
       {isWorkoutActive && (
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-black/[0.08] bg-white px-5 text-sm font-semibold text-[#111518] transition-colors hover:border-[#1B7A5E]/40 hover:text-[#1B7A5E] dark:border-white/[0.1] dark:bg-[#121417] dark:text-[#E6ECF1] dark:hover:border-[#22A07B]/50 dark:hover:text-[#22A07B]"
+            onClick={() => setShowAddExerciseModal(true)}
+            type="button"
+          >
+            <Plus className="h-4 w-4" />
+            <span>{t("workout_builder.addExercise")}</span>
+          </button>
+
           <button
             aria-label={t("workout_builder.session.finish_session")}
             className={cn(
-              "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-7 text-sm font-semibold transition-colors",
+              "inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-7 text-sm font-semibold transition-colors",
               allExercisesDone
                 ? "bg-[#1B7A5E] text-white hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
                 : "border border-black/[0.08] bg-white text-[#111518] hover:border-[#1B7A5E]/40 hover:text-[#1B7A5E] dark:border-white/[0.1] dark:bg-[#121417] dark:text-[#E6ECF1] dark:hover:border-[#22A07B]/50 dark:hover:text-[#22A07B]",
@@ -339,6 +420,24 @@ export function WorkoutSessionSets({
             <span>{t("workout_builder.session.finish_session")}</span>
           </button>
         </div>
+      )}
+
+      {/* Mid-session Add Exercise Modal */}
+      {showAddExerciseModal && (
+        <AddExerciseModal
+          isOpen={showAddExerciseModal}
+          onClose={() => setShowAddExerciseModal(false)}
+          onSelectExercise={(exercise) => {
+            const status = addExerciseToSession(exercise);
+            const name = locale === "fr" ? exercise.name : exercise.nameEn || exercise.name;
+            if (status === "added") {
+              brandedToast({ title: `Added ${name}`, variant: "success" });
+            } else {
+              brandedToast({ title: `${name} is already in this workout`, variant: "info" });
+            }
+          }}
+          selectedEquipment={selectedEquipment}
+        />
       )}
 
       {/* Exercise Demo Video Modal */}

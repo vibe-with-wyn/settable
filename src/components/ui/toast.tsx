@@ -7,7 +7,6 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as ToastPrimitives from "@radix-ui/react-toast";
 
 import { cn } from "@/shared/lib/utils";
-import { SettableLogo } from "@/components/brand/SettableLogo";
 
 const ToastProvider = ToastPrimitives.Provider;
 
@@ -105,26 +104,21 @@ type ToastActionElement = React.ReactElement<typeof ToastAction>;
 
 type BrandedToastVariant = "default" | "success" | "error" | "info" | "warning";
 
-const variantStyles: Record<BrandedToastVariant, { icon: React.ReactNode; color: string }> = {
+const variantStyles: Record<BrandedToastVariant, { icon: React.ReactNode }> = {
   default: {
-    icon: <Info className="h-4 w-4 text-primary" />,
-    color: "bg-primary/5 border-primary",
+    icon: <Info className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />,
   },
   success: {
-    icon: <CheckCircle2 className="h-4 w-4 text-green-600" />,
-    color: "bg-green-50 border-green-600",
+    icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />,
   },
   error: {
-    icon: <XCircle className="h-4 w-4 text-danger" />,
-    color: "bg-danger/10 border-danger",
+    icon: <XCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />,
   },
   info: {
-    icon: <Info className="h-4 w-4 text-blue-600" />,
-    color: "bg-blue-50 border-blue-600",
+    icon: <Info className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />,
   },
   warning: {
-    icon: <AlertTriangle className="h-4 w-4 text-yellow-600" />,
-    color: "bg-yellow-50 border-yellow-600",
+    icon: <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />,
   },
 };
 
@@ -135,19 +129,16 @@ interface BrandedToastOptions {
 }
 
 const BrandedToastContent = ({ title, subtitle, variant = "default" }: BrandedToastOptions) => {
-  const { icon, color } = variantStyles[variant];
+  const { icon } = variantStyles[variant];
 
   return (
-    <ToastDescription className={"dark:bg-black-dark dark:text-white"}>
-      <div className={`-mt-0.5 flex items-center gap-2 border-b px-4 py-3 ${color}`}>
-        <SettableLogo size={24} />
+    <div className="flex w-full items-center gap-2.5 px-4 py-3">
+      {icon}
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold leading-snug text-[#111518] dark:text-white">{title}</p>
+        {subtitle && <p className="mt-0.5 text-xs leading-snug text-[#5C6670] dark:text-[#8E98A3]">{subtitle}</p>}
       </div>
-      <div className="flex items-center p-4">
-        {icon}
-        <p className="text-1sm pl-2 font-sans text-black dark:text-white">{title}</p>
-      </div>
-      {subtitle && <p className="!text-xs/20 p-4 pt-0 font-sans text-black/50 dark:text-white">{subtitle}</p>}
-    </ToastDescription>
+    </div>
   );
 };
 
