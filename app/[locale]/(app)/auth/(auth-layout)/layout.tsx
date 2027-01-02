@@ -23,19 +23,16 @@ export default async function AuthLayout(props: LayoutParams<{}>) {
   }
 
   return (
-    <>
-      <div className="h-full flex">
+    <div className="flex w-full flex-1 flex-col items-center justify-center py-3 sm:py-4">
+      <div className="w-full max-w-[368px]">
         {searchParams.error && (
           <Alert className="mb-4" variant="error">
             <AlertTitle>{translatedError}</AlertTitle>
             <AlertDescription>{t("signin_error_subtitle")}</AlertDescription>
           </Alert>
         )}
-
-        <div className="flex flex-1 items-center justify-center">
-          <div className="w-full max-w-md">{props.children}</div>
-        </div>
+        {props.children}
       </div>
-    </>
+    </div>
   );
 }

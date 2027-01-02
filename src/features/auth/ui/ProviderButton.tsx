@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import type { ReactNode } from "react";
 
+import { cn } from "@/shared/lib/utils";
 import { getServerUrl } from "@/shared/lib/server-url";
 import { authClient } from "@/features/auth/lib/auth-client";
 import { Loader } from "@/components/ui/loader";
@@ -53,15 +54,19 @@ export const ProviderButton = (props: ProviderButtonProps) => {
 
   return (
     <Button
-      className={props.className}
+      className={cn(
+        "h-11 min-h-[44px] rounded-full border border-black/[0.1] bg-white px-4 text-sm font-medium text-[#111518] shadow-[0_1px_2px_rgba(16,24,40,0.03)] hover:bg-black/[0.03] dark:border-white/[0.12] dark:bg-[#121519] dark:text-[#F5F7F9] dark:shadow-none dark:hover:bg-[#1A1E24]",
+        props.className,
+      )}
+      disabled={authMutation.isPending}
       onClick={() => {
         authMutation.mutate();
       }}
-      size="large"
-      variant="outline"
+      type="button"
+      variant={props.variant === "outline" ? "ghost" : props.variant}
     >
       {authMutation.isPending ? <Loader size={16} /> : data.icon}
-      <span className="ml-2 text-base">{traduction}</span>
+      <span className="ml-2 text-sm font-medium">{traduction}</span>
     </Button>
   );
 };

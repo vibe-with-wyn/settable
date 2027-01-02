@@ -11,139 +11,167 @@ import type { SignUpSchema } from "../schema/signup.schema";
 import { paths } from "@/shared/constants/paths";
 import { ProviderButton } from "@/features/auth/ui/ProviderButton";
 import { useSignUp } from "@/features/auth/signup/model/useSignUp";
-import { SettableLogo } from "@/components/brand/SettableLogo";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, useZodForm } from "@/components/ui/form";
+
+const AUTH_INPUT_CLASS =
+  "h-11 min-h-[44px] rounded-xl border-black/[0.1] bg-white px-3.5 text-[15px] text-[#111518] shadow-[0_1px_2px_rgba(16,24,40,0.03)] placeholder:text-[#8E98A3] focus-visible:border-[#1B7A5E] focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/20 dark:border-white/[0.12] dark:bg-[#121519] dark:text-[#F5F7F9] dark:shadow-none dark:placeholder:text-[#66707B] dark:focus-visible:border-[#22A07B] dark:focus-visible:bg-[#15191F] dark:focus-visible:ring-[#22A07B]/25 sm:text-[14px]";
 
 export const SignUpForm = () => {
   const t = useI18n();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get("redirect");
 
-  const form = useZodForm({ schema: signUpSchema });
-  const { signUp } = useSignUp();
+  const form = useZodForm({
+    schema: signUpSchema,
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+    },
+  });
+  const { signUp, isLoading } = useSignUp();
 
   async function onSubmit(values: SignUpSchema) {
-    if (values.password !== values.verifyPassword) {
-      form.setError("verifyPassword", {
-        message: "Password does not match",
-      });
-      return;
-    }
-
     return signUp(values);
   }
 
-  const inputClass =
-    "min-h-[44px] rounded-xl border-black/[0.09] bg-[#F2F4F7] text-[#111518] focus-visible:ring-[#1B7A5E] dark:border-white/[0.1] dark:bg-black dark:text-white dark:focus-visible:ring-[#22A07B]";
-
   return (
-    <div className="mx-auto w-full max-w-md py-8 sm:py-12">
-      <div className="space-y-6 rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:p-8">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1B7A5E]/12 dark:bg-[#22A07B]/18">
-            <SettableLogo className="h-7 w-7" size={28} />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-white">Create your account</h1>
-          <p className="text-sm text-[#5C6670] dark:text-[#8E98A3]">Sync workouts, macros, and CSV imports across devices.</p>
+    <div className="mx-auto w-full max-w-[368px]">
+      <div className="mb-3.5 space-y-0.5">
+        <h1 className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] text-[#111518] dark:text-white">
+          {t("register_title")}
+        </h1>
+        <p className="text-[13px] leading-snug text-[#5C6670] dark:text-[#8E98A3]">
+          Sync workouts, macros, and CSV imports across devices.
+        </p>
+      </div>
+
+      <Form
+        className="space-y-2.5"
+        form={form}
+        onSubmit={async (values) => {
+          return onSubmit(values);
+        }}
+      >
+        <div className="grid grid-cols-2 gap-3">
+          <FormField
+            control={form.control}
+            name="firstName"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-[13px] font-medium text-[#374151] dark:text-[#B4BDC6]">
+                  {t("commons.first_name")}
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    autoComplete="given-name"
+                    className={AUTH_INPUT_CLASS}
+                    enterKeyHint="next"
+                    placeholder="Alex"
+                    required
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-xs text-[#DC2626] dark:text-[#F87171]" />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="lastName"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-[13px] font-medium text-[#374151] dark:text-[#B4BDC6]">
+                  {t("commons.last_name")}
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    autoComplete="family-name"
+                    className={AUTH_INPUT_CLASS}
+                    enterKeyHint="next"
+                    placeholder="Morgan"
+                    required
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-xs text-[#DC2626] dark:text-[#F87171]" />
+              </FormItem>
+            )}
+          />
         </div>
 
-        <Form
-          className="space-y-4"
-          form={form}
-          onSubmit={async (values) => {
-            return onSubmit(values);
-          }}
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem className="space-y-1.5">
+              <FormLabel className="text-[13px] font-medium text-[#374151] dark:text-[#B4BDC6]">
+                {t("commons.email")}
+              </FormLabel>
+              <FormControl>
+                <Input
+                  autoComplete="username"
+                  className={AUTH_INPUT_CLASS}
+                  enterKeyHint="next"
+                  placeholder="you@example.com"
+                  required
+                  spellCheck={false}
+                  type="email"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage className="text-xs text-[#DC2626] dark:text-[#F87171]" />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem className="space-y-1.5">
+              <FormLabel className="text-[13px] font-medium text-[#374151] dark:text-[#B4BDC6]">
+                {t("commons.password")}
+              </FormLabel>
+              <FormControl>
+                <Input
+                  autoComplete="new-password"
+                  className={AUTH_INPUT_CLASS}
+                  enterKeyHint="done"
+                  minLength={8}
+                  placeholder="At least 8 characters"
+                  required
+                  type="password"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage className="text-xs text-[#DC2626] dark:text-[#F87171]" />
+            </FormItem>
+          )}
+        />
+
+        <button
+          className="mt-1 flex h-11 min-h-[44px] w-full items-center justify-center rounded-full bg-[#1B7A5E] text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#15634C] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2F4F7] disabled:opacity-50 dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B] dark:focus-visible:ring-[#22A07B] dark:focus-visible:ring-offset-black"
+          disabled={isLoading || form.formState.isSubmitting}
+          type="submit"
         >
-          <div className="grid grid-cols-2 gap-3">
-            <FormField
-              control={form.control}
-              name="firstName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">{t("commons.first_name")}</FormLabel>
-                  <FormControl>
-                    <Input className={inputClass} placeholder="Alex" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          {isLoading || form.formState.isSubmitting ? t("commons.connecting") : t("register_title")}
+        </button>
+      </Form>
 
-            <FormField
-              control={form.control}
-              name="lastName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">{t("commons.last_name")}</FormLabel>
-                  <FormControl>
-                    <Input className={inputClass} placeholder="Morgan" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
+      <div className="my-3 flex items-center gap-3">
+        <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
+        <span className="text-xs font-medium text-[#8E98A3]">{t("commons.or").toLowerCase()}</span>
+        <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
+      </div>
 
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">{t("commons.email")}</FormLabel>
-                <FormControl>
-                  <Input className={inputClass} placeholder="you@example.com" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+      <ProviderButton action="signup" className="w-full" providerId="google" variant="outline" />
 
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">{t("commons.password")}</FormLabel>
-                <FormControl>
-                  <Input className={inputClass} type="password" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="verifyPassword"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">{t("commons.verify_password")}</FormLabel>
-                <FormControl>
-                  <Input className={inputClass} type="password" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <button
-            className="mt-1 min-h-[46px] w-full rounded-full bg-[#1B7A5E] text-sm font-semibold text-white transition-colors hover:bg-[#15634C] dark:bg-[#22A07B] dark:text-[#05130e] dark:hover:bg-[#1D8C6B]"
-            type="submit"
-          >
-            {t("commons.submit")}
-          </button>
-        </Form>
-
-        <div className="flex items-center gap-3">
-          <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
-          <span className="text-xs font-medium uppercase text-[#8E98A3]">{t("commons.or")}</span>
-          <div className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.09]" />
-        </div>
-
-        <ProviderButton action="signup" className="min-h-[44px] w-full rounded-full" providerId="google" variant="outline" />
-
-        <div className="text-center text-sm text-[#5C6670] dark:text-[#8E98A3]">
+      <div className="mt-3 space-y-1 text-center">
+        <p className="text-[13px] text-[#5C6670] dark:text-[#8E98A3]">
           {t("commons.already_have_account")}{" "}
           <Link
             className="font-semibold text-[#1B7A5E] hover:underline dark:text-[#22A07B]"
@@ -151,7 +179,17 @@ export const SignUpForm = () => {
           >
             {t("commons.login")}
           </Link>
-        </div>
+        </p>
+        <p className="text-[12px] text-[#6B7682] dark:text-[#78828E]">
+          {t("register_terms")}{" "}
+          <Link
+            className="font-medium text-[#374151] underline-offset-4 hover:underline dark:text-[#B4BDC6]"
+            href={paths.privacy}
+          >
+            {t("register_privacy")}
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );
