@@ -15,8 +15,10 @@ export function useWorkoutStepper() {
     setStep,
     nextStep,
     prevStep,
+    setEquipment,
     toggleEquipment,
     clearEquipment,
+    setMuscles,
     toggleMuscle,
     clearMuscles,
     fetchExercises,
@@ -47,10 +49,12 @@ export function useWorkoutStepper() {
     prevStep,
 
     // equipment
+    setEquipment,
     toggleEquipment,
     clearEquipment,
 
     // muscles
+    setMuscles,
     toggleMuscle,
     clearMuscles,
 

@@ -6,14 +6,25 @@ import { shuffleExerciseAction } from "../actions/shuffle-exercise.action";
 import { pickExerciseAction } from "../actions/pick-exercise.action";
 import { getExercisesAction } from "../actions/get-exercises.action";
 
+export const LAST_EQUIPMENT_STORAGE_KEY = "settable:lastEquipment";
+
+function persistEquipment(equipment: ExerciseAttributeValueEnum[]) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(LAST_EQUIPMENT_STORAGE_KEY, JSON.stringify(equipment));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 interface WorkoutBuilderState {
   currentStep: WorkoutBuilderStep;
   selectedEquipment: ExerciseAttributeValueEnum[];
   selectedMuscles: ExerciseAttributeValueEnum[];
 
-  exercisesByMuscle: any[]; //TODO: type this
+  exercisesByMuscle: any[];
   isLoadingExercises: boolean;
-  exercisesError: any; //TODO: type this
+  exercisesError: any;
   exercisesOrder: string[];
   shufflingExerciseId: string | null;
 
@@ -21,8 +32,10 @@ interface WorkoutBuilderState {
   setStep: (step: WorkoutBuilderStep) => void;
   nextStep: () => void;
   prevStep: () => void;
+  setEquipment: (equipment: ExerciseAttributeValueEnum[]) => void;
   toggleEquipment: (equipment: ExerciseAttributeValueEnum) => void;
   clearEquipment: () => void;
+  setMuscles: (muscles: ExerciseAttributeValueEnum[]) => void;
   toggleMuscle: (muscle: ExerciseAttributeValueEnum) => void;
   clearMuscles: () => void;
   fetchExercises: () => Promise<void>;
@@ -56,13 +69,26 @@ export const useWorkoutBuilderStore = create<WorkoutBuilderState>((set, get) => 
   nextStep: () => set((state) => ({ currentStep: Math.min(state.currentStep + 1, 3) as WorkoutBuilderStep })),
   prevStep: () => set((state) => ({ currentStep: Math.max(state.currentStep - 1, 1) as WorkoutBuilderStep })),
 
+  setEquipment: (equipment) => {
+    persistEquipment(equipment);
+    set({ selectedEquipment: equipment });
+  },
+
   toggleEquipment: (equipment) =>
-    set((state) => ({
-      selectedEquipment: state.selectedEquipment.includes(equipment)
+    set((state) => {
+      const next = state.selectedEquipment.includes(equipment)
         ? state.selectedEquipment.filter((e) => e !== equipment)
-        : [...state.selectedEquipment, equipment],
-    })),
-  clearEquipment: () => set({ selectedEquipment: [] }),
+        : [...state.selectedEquipment, equipment];
+      persistEquipment(next);
+      return { selectedEquipment: next };
+    }),
+
+  clearEquipment: () => {
+    persistEquipment([]);
+    set({ selectedEquipment: [] });
+  },
+
+  setMuscles: (muscles) => set({ selectedMuscles: muscles }),
 
   toggleMuscle: (muscle) =>
     set((state) => ({
@@ -70,6 +96,7 @@ export const useWorkoutBuilderStore = create<WorkoutBuilderState>((set, get) => 
         ? state.selectedMuscles.filter((m) => m !== muscle)
         : [...state.selectedMuscles, muscle],
     })),
+
   clearMuscles: () => set({ selectedMuscles: [] }),
 
   fetchExercises: async () => {
@@ -99,11 +126,9 @@ export const useWorkoutBuilderStore = create<WorkoutBuilderState>((set, get) => 
       exercisesByMuscle: state.exercisesByMuscle
         .map((group) => {
           const filteredExercises = group.exercises.filter((ex: any) => ex.id !== exerciseId);
-
           if (filteredExercises.length === group.exercises.length) {
             return group;
           }
-
           return { ...group, exercises: filteredExercises };
         })
         .filter((group) => group.exercises.length > 0),
@@ -114,11 +139,10 @@ export const useWorkoutBuilderStore = create<WorkoutBuilderState>((set, get) => 
     set({ shufflingExerciseId: exerciseId });
     try {
       const { selectedEquipment, exercisesByMuscle } = get();
-
       const allExerciseIds = exercisesByMuscle.flatMap((group) => group.exercises.map((ex: any) => ex.id));
 
       const result = await shuffleExerciseAction({
-        muscle: muscle,
+        muscle,
         equipment: selectedEquipment,
         excludeExerciseIds: allExerciseIds,
       });
@@ -154,18 +178,8 @@ export const useWorkoutBuilderStore = create<WorkoutBuilderState>((set, get) => 
   pickExercise: async (exerciseId) => {
     try {
       const result = await pickExerciseAction({ exerciseId });
-
       if (result?.serverError) {
         throw new Error(result.serverError);
-      }
-
-      if (result?.data?.success) {
-        // Pour l'instant, on affiche juste un message de succès
-        // Plus tard, on pourra ajouter de la logique pour marquer visuellement l'exercice
-        console.log("Exercise picked successfully:", exerciseId);
-
-        // Optionnel: on pourrait ajouter une propriété "picked" aux exercices
-        // ou maintenir une liste des exercices "picked"
       }
     } catch (error) {
       console.error("Error picking exercise:", error);
@@ -174,6 +188,7 @@ export const useWorkoutBuilderStore = create<WorkoutBuilderState>((set, get) => 
   },
 
   loadFromSession: ({ equipment, muscles, exercisesByMuscle, exercisesOrder }) => {
+    persistEquipment(equipment);
     set({
       selectedEquipment: equipment,
       selectedMuscles: muscles,

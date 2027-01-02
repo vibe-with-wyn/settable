@@ -56,13 +56,12 @@ export const ExercisesSelection = ({
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        distance: 0,
+        distance: 6,
       },
     }),
     useSensor(MouseSensor, {
       activationConstraint: {
-        delay: 0,
-        distance: 0,
+        distance: 6,
       },
     }),
   );

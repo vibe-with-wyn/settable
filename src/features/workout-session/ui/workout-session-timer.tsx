@@ -1,32 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pause, Play, RotateCcw, Timer as TimerIcon } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
 import { useWorkoutSession } from "@/features/workout-session/model/use-workout-session";
-import { Timer } from "@/components/ui/timer";
 
 interface WorkoutSessionTimerProps {
   className?: string;
+  compact?: boolean;
+}
+
+function formatTimerSeconds(totalSeconds: number): string {
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  if (h > 0) {
+    return `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+  }
+  return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
 }
 
 /**
- * Inline Apple HIG rest timer pill integrated directly into the session header,
- * so it never obscures set controls or collides with the bottom navigation dock.
+ * Timestamp-backed rest timer pill that survives tab/page switches and supports
+ * optional auto-start on set completion.
  */
-export function WorkoutSessionTimer({ className }: WorkoutSessionTimerProps) {
-  const { isWorkoutActive, isTimerRunning, toggleTimer, resetTimer } = useWorkoutSession();
-  const [resetCount, setResetCount] = useState(0);
+export function WorkoutSessionTimer({ className, compact = false }: WorkoutSessionTimerProps) {
+  const {
+    isWorkoutActive,
+    isTimerRunning,
+    timerStartedAt,
+    timerAccumulatedMs,
+    autoStartRest,
+    toggleTimer,
+    resetTimer,
+    setAutoStartRest,
+    getTimerElapsedSeconds,
+  } = useWorkoutSession();
+
+  const [displaySeconds, setDisplaySeconds] = useState(() => getTimerElapsedSeconds());
+
+  useEffect(() => {
+    setDisplaySeconds(getTimerElapsedSeconds());
+    if (!isTimerRunning) return;
+
+    const id = setInterval(() => {
+      setDisplaySeconds(getTimerElapsedSeconds());
+    }, 250);
+
+    return () => clearInterval(id);
+  }, [isTimerRunning, timerStartedAt, timerAccumulatedMs, getTimerElapsedSeconds]);
 
   if (!isWorkoutActive) {
     return null;
   }
-
-  const handleReset = () => {
-    resetTimer();
-    setResetCount((c) => c + 1);
-  };
 
   return (
     <div
@@ -43,9 +70,9 @@ export function WorkoutSessionTimer({ className }: WorkoutSessionTimerProps) {
         )}
       />
 
-      <div className="min-w-[44px] font-display text-sm font-bold tabular-nums tracking-tight text-[#111518] dark:text-white">
-        <Timer initialSeconds={0} isRunning={isTimerRunning} key={resetCount} />
-      </div>
+      <span className="min-w-[44px] font-display text-sm font-bold tabular-nums tracking-tight text-[#111518] dark:text-white">
+        {formatTimerSeconds(displaySeconds)}
+      </span>
 
       <div className="flex items-center gap-1">
         <button
@@ -65,11 +92,29 @@ export function WorkoutSessionTimer({ className }: WorkoutSessionTimerProps) {
         <button
           aria-label="Reset rest timer"
           className="flex h-7 w-7 items-center justify-center rounded-full text-[#5C6670] transition-colors hover:bg-black/[0.06] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.1] dark:hover:text-white"
-          onClick={handleReset}
+          onClick={resetTimer}
           type="button"
         >
           <RotateCcw className="h-3.5 w-3.5" />
         </button>
+
+        {!compact && (
+          <button
+            aria-label="Auto-start rest timer when finishing a set"
+            aria-pressed={autoStartRest}
+            className={cn(
+              "ml-0.5 hidden rounded-full px-2 py-1 text-[10px] font-semibold transition-colors sm:inline-flex",
+              autoStartRest
+                ? "bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]"
+                : "text-[#5C6670] hover:bg-black/[0.05] dark:text-[#8E98A3] dark:hover:bg-white/[0.08]",
+            )}
+            onClick={() => setAutoStartRest(!autoStartRest)}
+            title={autoStartRest ? "Auto-rest is on" : "Auto-rest is off"}
+            type="button"
+          >
+            Auto
+          </button>
+        )}
       </div>
     </div>
   );

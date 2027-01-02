@@ -10,10 +10,11 @@ import { cn } from "@/shared/lib/utils";
 interface StepperHeaderProps {
   steps: StepperStepProps[];
   currentStep: number;
+  canNavigateToStep?: (stepNumber: number) => boolean;
   onStepClick?: (stepNumber: number) => void;
 }
 
-export function StepperHeader({ steps, currentStep, onStepClick }: StepperHeaderProps) {
+export function StepperHeader({ steps, currentStep, canNavigateToStep, onStepClick }: StepperHeaderProps) {
   const activeStep = steps.find((s) => s.stepNumber === currentStep) ?? steps[0];
 
   return (
@@ -21,7 +22,9 @@ export function StepperHeader({ steps, currentStep, onStepClick }: StepperHeader
       {/* Compact horizontal step indicator */}
       <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
         {steps.map((step, index) => {
-          const canClick = step.stepNumber < currentStep || step.isCompleted;
+          const canClick =
+            step.stepNumber !== currentStep &&
+            (canNavigateToStep ? canNavigateToStep(step.stepNumber) : step.stepNumber < currentStep || step.isCompleted);
 
           return (
             <React.Fragment key={step.stepNumber}>

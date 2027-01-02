@@ -57,18 +57,17 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
   const equipment = getExerciseAttributesValueOf(exercise, ExerciseAttributeNameEnum.EQUIPMENT);
   const mechanics = getExerciseAttributesValueOf(exercise, ExerciseAttributeNameEnum.MECHANICS_TYPE);
 
-  // Couleurs pour les badges
   const badgeColors: Record<string, string> = {
-    TYPE: "bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-100",
-    PRIMARY_MUSCLE: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100",
-    SECONDARY_MUSCLE: "bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-100",
-    EQUIPMENT: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100",
-    MECHANICS_TYPE: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100",
+    TYPE: "bg-[#F2F4F7] text-[#424B54] dark:bg-white/[0.08] dark:text-[#C8D0D8]",
+    PRIMARY_MUSCLE: "bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]",
+    SECONDARY_MUSCLE: "bg-[#F2F4F7] text-[#5C6670] dark:bg-white/[0.06] dark:text-[#8E98A3]",
+    EQUIPMENT: "bg-[#F2F4F7] text-[#424B54] dark:bg-white/[0.08] dark:text-[#C8D0D8]",
+    MECHANICS_TYPE: "bg-[#F2F4F7] text-[#5C6670] dark:bg-white/[0.06] dark:text-[#8E98A3]",
   };
 
   const renderBadge = (value: ExerciseAttributeValueEnum, color: string) => {
     return (
-      <span className={`px-2 py-0.5 rounded text-xs font-medium ${color}`} key={value}>
+      <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${color}`} key={value}>
         {getAttributeValueLabel(value, t)}
       </span>
     );
@@ -133,7 +132,7 @@ export function ExerciseVideoModal({ open, onOpenChange, exercise, defaultTab = 
                     title={title ?? ""}
                   />
                 ) : (
-                  <video autoPlay className="h-full w-full bg-black object-contain" controls poster="" src={videoUrl} />
+                  <video className="h-full w-full bg-black object-contain" controls playsInline preload="metadata" src={videoUrl} />
                 )
               ) : (
                 <div className="p-8 text-center text-sm text-white/75">{t("workout_builder.exercise.no_video_available")}</div>

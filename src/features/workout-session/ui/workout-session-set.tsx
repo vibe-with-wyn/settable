@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronDown, MoreHorizontal, Plus, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Minus, MoreHorizontal, Plus, Trash2 } from "lucide-react";
 import { useI18n } from "locales/client";
 
 import { cn } from "@/shared/lib/utils";
@@ -25,10 +25,10 @@ interface WorkoutSetRowProps {
 }
 
 /**
- * Clean SmartGym / Apple HIG active set row:
- * - Compact set badge + clean labeled metric fields (type switcher tucked inside column menu)
- * - Single 44x44 check toggle button on the right to complete or reopen a set in one tap
- * - Secondary actions (+ Add metric, Remove set) tucked into a quiet row menu
+ * Effortless gym-floor active set row:
+ * - Select-on-focus inputs + inline -/+ steppers (+/-1 rep, +/-2.5 kg or +/-5 lbs)
+ * - Pressing Enter in any field checks off the set immediately
+ * - Column type switch tucked inside clickable column labels
  */
 export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove }: WorkoutSetRowProps) {
   const t = useI18n();
@@ -41,21 +41,25 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
     onChange(setIndex, { types: newTypes });
   };
 
-  const handleValueIntChange = (columnIndex: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const setIntValue = (columnIndex: number, nextVal: number) => {
     const newValuesInt = Array.isArray(set.valuesInt) ? [...set.valuesInt] : [];
-    newValuesInt[columnIndex] = e.target.value ? parseInt(e.target.value, 10) : 0;
+    newValuesInt[columnIndex] = Math.max(0, nextVal);
     onChange(setIndex, { valuesInt: newValuesInt });
+  };
+
+  const handleValueIntChange = (columnIndex: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setIntValue(columnIndex, e.target.value ? parseInt(e.target.value, 10) : 0);
   };
 
   const handleValueWeightChange = (columnIndex: number) => (value: number) => {
     const newValuesInt = Array.isArray(set.valuesInt) ? [...set.valuesInt] : [];
-    newValuesInt[columnIndex] = value;
+    newValuesInt[columnIndex] = Math.max(0, Math.round(value * 10) / 10);
     onChange(setIndex, { valuesInt: newValuesInt });
   };
 
   const handleValueSecChange = (columnIndex: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValuesSec = Array.isArray(set.valuesSec) ? [...set.valuesSec] : [];
-    newValuesSec[columnIndex] = e.target.value ? parseInt(e.target.value, 10) : 0;
+    newValuesSec[columnIndex] = e.target.value ? Math.max(0, Math.min(59, parseInt(e.target.value, 10))) : 0;
     onChange(setIndex, { valuesSec: newValuesSec });
   };
 
@@ -91,14 +95,28 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
     }
   };
 
+  const handleEnterFinish = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && !set.completed) {
+      e.preventDefault();
+      onFinish();
+    }
+  };
+
   const renderInputForType = (type: WorkoutSetType, columnIndex: number) => {
     const valuesInt = set.valuesInt || [];
     const valuesSec = set.valuesSec || [];
     const units = set.units || [];
     const activeUnit = (units[columnIndex] ?? "kg") as WorkoutSetUnit;
+    const weightStep = activeUnit === "lbs" ? 5 : 2.5;
 
-    const inputClasses =
+    const bareInputClasses =
       "h-11 w-full min-w-0 rounded-xl border border-black/[0.1] bg-white px-3 text-center font-display text-base font-bold tabular-nums text-[#111518] placeholder:text-[#8E98A3] transition-colors focus:border-[#1B7A5E] focus:outline-none focus:ring-2 focus:ring-[#1B7A5E]/20 disabled:opacity-60 dark:border-white/[0.09] dark:bg-black/60 dark:text-white dark:placeholder:text-[#5C6670] dark:focus:border-[#22A07B] dark:focus:bg-[#0B0D0F] dark:focus:ring-[#22A07B]/20";
+
+    const stepperShellClasses =
+      "flex h-11 w-full items-center overflow-hidden rounded-xl border border-black/[0.1] bg-white transition-colors focus-within:border-[#1B7A5E] focus-within:ring-2 focus-within:ring-[#1B7A5E]/20 dark:border-white/[0.09] dark:bg-black/60 dark:focus-within:border-[#22A07B] dark:focus-within:bg-[#0B0D0F] dark:focus-within:ring-[#22A07B]/20";
+
+    const nudgeBtnClasses =
+      "flex h-full w-8 shrink-0 items-center justify-center text-[#5C6670] transition-colors hover:bg-black/[0.04] hover:text-[#111518] disabled:pointer-events-none disabled:opacity-35 dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-white";
 
     switch (type) {
       case "TIME":
@@ -106,38 +124,64 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
           <div className="flex w-full gap-1.5">
             <input
               aria-label="Minutes"
-              className={inputClasses}
+              className={bareInputClasses}
               disabled={set.completed}
               inputMode="numeric"
               min={0}
               onChange={handleValueIntChange(columnIndex)}
+              onFocus={(e) => e.currentTarget.select()}
+              onKeyDown={handleEnterFinish}
               placeholder="min"
               type="number"
               value={valuesInt[columnIndex] ?? ""}
             />
             <input
               aria-label="Seconds"
-              className={inputClasses}
+              className={bareInputClasses}
               disabled={set.completed}
               inputMode="numeric"
               max={59}
               min={0}
               onChange={handleValueSecChange(columnIndex)}
+              onFocus={(e) => e.currentTarget.select()}
+              onKeyDown={handleEnterFinish}
               placeholder="sec"
               type="number"
               value={valuesSec[columnIndex] ?? ""}
             />
           </div>
         );
-      case "WEIGHT":
+      case "WEIGHT": {
+        const currentWeight = valuesInt[columnIndex] ?? 0;
         return (
           <div className="flex w-full items-center gap-1.5">
-            <WeightInput
-              className={inputClasses}
-              disabled={set.completed}
-              onValueChange={handleValueWeightChange(columnIndex)}
-              value={valuesInt[columnIndex]}
-            />
+            <div className={stepperShellClasses}>
+              <button
+                aria-label={`Decrease weight by ${weightStep} ${activeUnit}`}
+                className={nudgeBtnClasses}
+                disabled={set.completed || currentWeight <= 0}
+                onClick={() => handleValueWeightChange(columnIndex)(currentWeight - weightStep)}
+                type="button"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <WeightInput
+                className="h-full min-w-0 flex-1 bg-transparent px-1 text-center font-display text-base font-bold tabular-nums text-[#111518] placeholder:text-[#8E98A3] focus:outline-none disabled:opacity-60 dark:text-white dark:placeholder:text-[#5C6670]"
+                disabled={set.completed}
+                onEnter={handleEnterFinish}
+                onValueChange={handleValueWeightChange(columnIndex)}
+                value={valuesInt[columnIndex]}
+              />
+              <button
+                aria-label={`Increase weight by ${weightStep} ${activeUnit}`}
+                className={nudgeBtnClasses}
+                disabled={set.completed}
+                onClick={() => handleValueWeightChange(columnIndex)(currentWeight + weightStep)}
+                type="button"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
             <div className="inline-flex h-11 shrink-0 items-center rounded-xl border border-black/[0.08] bg-[#F2F4F7]/70 p-1 dark:border-white/[0.09] dark:bg-black/60">
               {(["kg", "lbs"] as WorkoutSetUnit[]).map((u) => (
                 <button
@@ -159,20 +203,45 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
             </div>
           </div>
         );
-      case "REPS":
+      }
+      case "REPS": {
+        const currentReps = valuesInt[columnIndex] ?? 0;
         return (
-          <input
-            aria-label="Reps"
-            className={inputClasses}
-            disabled={set.completed}
-            inputMode="numeric"
-            min={0}
-            onChange={handleValueIntChange(columnIndex)}
-            placeholder="0"
-            type="number"
-            value={valuesInt[columnIndex] ?? ""}
-          />
+          <div className={stepperShellClasses}>
+            <button
+              aria-label="Decrease reps by 1"
+              className={nudgeBtnClasses}
+              disabled={set.completed || currentReps <= 0}
+              onClick={() => setIntValue(columnIndex, currentReps - 1)}
+              type="button"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+            <input
+              aria-label="Reps"
+              className="h-full min-w-0 flex-1 bg-transparent px-1 text-center font-display text-base font-bold tabular-nums text-[#111518] placeholder:text-[#8E98A3] focus:outline-none disabled:opacity-60 dark:text-white dark:placeholder:text-[#5C6670] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              disabled={set.completed}
+              inputMode="numeric"
+              min={0}
+              onChange={handleValueIntChange(columnIndex)}
+              onFocus={(e) => e.currentTarget.select()}
+              onKeyDown={handleEnterFinish}
+              placeholder="0"
+              type="number"
+              value={valuesInt[columnIndex] ?? ""}
+            />
+            <button
+              aria-label="Increase reps by 1"
+              className={nudgeBtnClasses}
+              disabled={set.completed}
+              onClick={() => setIntValue(columnIndex, currentReps + 1)}
+              type="button"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
+          </div>
         );
+      }
       case "BODYWEIGHT":
         return (
           <div className="flex h-11 w-full items-center justify-center rounded-xl border border-black/[0.06] bg-[#F2F4F7]/70 text-xs font-semibold text-[#1B7A5E] dark:border-white/[0.08] dark:bg-black/60 dark:text-[#22A07B]">
@@ -206,12 +275,9 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
           >
             {setIndex + 1}
           </span>
-          <span className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3] sm:hidden">
-            Set {setIndex + 1}
-          </span>
+          <span className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3] sm:hidden">Set {setIndex + 1}</span>
         </div>
 
-        {/* Mobile menu button */}
         <div className="sm:hidden">
           <SetRowMenu
             canAddColumn={types.length < MAX_WORKOUT_SET_COLUMNS && !set.completed}
@@ -226,7 +292,7 @@ export function WorkoutSessionSet({ set, setIndex, onChange, onFinish, onRemove 
       <div
         className={cn(
           "grid min-w-0 flex-1 gap-2.5",
-          types.length >= 3 ? "grid-cols-1 sm:grid-cols-3" : types.length === 2 ? "grid-cols-2" : "grid-cols-1",
+          types.length >= 3 ? "grid-cols-1 sm:grid-cols-3" : types.length === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1",
         )}
       >
         {types.map((type, columnIndex) => {
@@ -365,11 +431,13 @@ function WeightInput({
   disabled,
   className,
   onValueChange,
+  onEnter,
 }: {
   value: number | undefined;
   disabled: boolean;
   className: string;
   onValueChange: (value: number) => void;
+  onEnter: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }) {
   const [draft, setDraft] = useState(value ? String(value) : "");
   const draftValue = Number.parseFloat(draft.replace(",", ".")) || 0;
@@ -387,6 +455,8 @@ function WeightInput({
         setDraft(next);
         onValueChange(Number.parseFloat(next.replace(",", ".")) || 0);
       }}
+      onFocus={(e) => e.currentTarget.select()}
+      onKeyDown={onEnter}
       placeholder="0"
       type="text"
       value={shown}

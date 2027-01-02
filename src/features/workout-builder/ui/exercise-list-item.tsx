@@ -12,47 +12,37 @@ import type { ExerciseWithAttributes } from "../types";
 import useBoolean from "@/shared/hooks/useBoolean";
 import { Button } from "@/components/ui/button";
 
-const MUSCLE_CONFIGS: Record<string, string> = {
-  ABDOMINALS: "bg-red-500",
-  BICEPS: "bg-purple-500",
-  BACK: "bg-blue-500",
-  CHEST: "bg-green-500",
-  SHOULDERS: "bg-orange-500",
-  OBLIQUES: "bg-pink-500",
-};
-
 /**
  * Lightweight overlay shown inside DragOverlay while dragging.
  * No drag hooks, no interactivity — pure visual clone.
  */
 export function ExerciseListItemOverlay({ exercise, muscle }: { exercise: ExerciseWithAttributes; muscle: string }) {
+  const t = useI18n();
   const locale = useCurrentLocale();
   const exerciseName = locale === "fr" ? exercise.name : exercise.nameEn;
-  const muscleColor = MUSCLE_CONFIGS[muscle] || "bg-gray-500";
+  const muscleTitle = t(("workout_builder.muscles." + muscle.toLowerCase()) as keyof typeof t);
 
   return (
     <div
-      className="flex items-center gap-2 sm:gap-3 rounded-2xl border border-[#1B7A5E]/40 bg-white p-3 shadow-xl select-none dark:border-[#22A07B]/50 dark:bg-[#15181C]"
+      className="flex items-center gap-2.5 sm:gap-3 rounded-2xl border border-[#1B7A5E]/40 bg-white p-3 shadow-xl select-none dark:border-[#22A07B]/50 dark:bg-[#15181C]"
       style={{ scale: "1.02", opacity: 0.96 }}
     >
       <GripVertical className="h-4 w-4 sm:h-5 sm:w-5 text-[#1B7A5E] dark:text-[#22A07B]" />
       {exercise.fullVideoImageUrl && (
-        <div className="relative h-8 w-8 sm:h-10 sm:w-10 rounded overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50">
+        <div className="relative h-9 w-12 shrink-0 overflow-hidden rounded-lg border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-black">
           <Image
             alt={exerciseName ?? ""}
-            className="w-full h-full object-cover scale-[1.5]"
-            height={32}
+            className="h-full w-full object-cover"
+            height={36}
             loading="lazy"
             src={exercise.fullVideoImageUrl}
-            width={32}
+            width={48}
           />
         </div>
       )}
-      <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded text-white text-[10px] sm:text-xs font-bold flex items-center justify-center shrink-0 ${muscleColor}`}>
-        {muscle.charAt(0)}
-      </div>
       <div className="flex-1 min-w-0">
-        <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 block truncate">{exerciseName}</span>
+        <span className="block truncate text-sm font-semibold text-[#111518] dark:text-white">{exerciseName}</span>
+        <span className="text-[11px] font-medium text-[#5C6670] dark:text-[#8E98A3]">{muscleTitle}</span>
       </div>
     </div>
   );
@@ -97,7 +87,6 @@ export const ExerciseListItem = React.memo(function ExerciseListItem({
   const isGhost = isDragging;
 
   const exerciseName = locale === "fr" ? exercise.name : exercise.nameEn;
-  const muscleColor = MUSCLE_CONFIGS[muscle] || "bg-gray-500";
   const muscleTitle = t(("workout_builder.muscles." + muscle.toLowerCase()) as keyof typeof t);
 
   const handleShuffle = useCallback(() => {
@@ -142,33 +131,31 @@ export const ExerciseListItem = React.memo(function ExerciseListItem({
           </div>
 
           {exercise.fullVideoImageUrl && (
-            <div
-              className="relative h-8 w-8 sm:h-10 sm:w-10 rounded overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-800 cursor-pointer border border-slate-200 dark:border-slate-700/50"
+            <button
+              aria-label={`Watch ${exerciseName} preview`}
+              className="group relative h-10 w-14 shrink-0 overflow-hidden rounded-lg border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.08] dark:bg-black"
               onClick={() => { setModalTab("video"); playVideo.setTrue(); }}
+              type="button"
             >
               <Image
                 alt={exerciseName ?? ""}
-                className="w-full h-full object-cover scale-[1.5]"
-                height={32}
+                className="h-full w-full object-cover"
+                height={40}
                 loading="lazy"
                 src={exercise.fullVideoImageUrl}
-                width={32}
+                width={56}
               />
-              <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                <Play className="h-3 w-3 text-white fill-current" />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+                <Play className="h-3.5 w-3.5 fill-current text-white" />
               </div>
-            </div>
+            </button>
           )}
 
-          <div
-            className={`tooltip tooltip-bottom w-4 h-4 sm:w-5 sm:h-5 rounded text-white text-[10px] sm:text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer ${muscleColor}`}
-            data-tip={muscleTitle}
-          >
-            {muscle.charAt(0)}
-          </div>
-
-          <div className="flex-1 min-w-0">
-            <span className="text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 block truncate">{exerciseName}</span>
+          <div className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold text-[#111518] dark:text-white">{exerciseName}</span>
+            <span className="mt-0.5 inline-block rounded-full bg-[#F2F4F7] px-2 py-0.5 text-[11px] font-medium text-[#5C6670] dark:bg-white/[0.07] dark:text-[#8E98A3]">
+              {muscleTitle}
+            </span>
           </div>
 
           <Button

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
 
@@ -19,6 +19,8 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
   const t = useI18n();
   const [showQuitDialog, setShowQuitDialog] = useState(false);
   const [volumeUnit, setVolumeUnit] = useState<WeightUnit>("kg");
+  const [isHeaderOutOfView, setIsHeaderOutOfView] = useState(false);
+  const headerRef = useRef<HTMLDivElement>(null);
   const locale = useCurrentLocale();
   const { getExercisesCompleted, getTotalExercises, session, getTotalVolumeInUnit } = useWorkoutSession();
   const exercisesCompleted = getExercisesCompleted();
@@ -38,9 +40,26 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
     }
   }, []);
 
+  // Show a slim sticky telemetry bar at the top only once the main header scrolls out of view
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsHeaderOutOfView(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-64px 0px 0px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const handleVolumeUnitChange = (unit: WeightUnit) => {
     setVolumeUnit(unit);
     localStorage.setItem("volumeUnit", unit);
+    window.dispatchEvent(new CustomEvent("settable:volumeUnitChange", { detail: unit }));
   };
 
   const handleQuitWithoutSave = () => {
@@ -50,7 +69,28 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
 
   return (
     <>
-      <div className="mx-auto mb-6 mt-3 w-full max-w-3xl">
+      {/* Slim sticky top bar shown only when scrolled past the main header */}
+      {isHeaderOutOfView && (
+        <div className="fixed inset-x-0 top-[68px] z-sticky px-3 sm:px-4">
+          <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-white/95 px-3.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-white/[0.11] dark:bg-[#121417]/95 dark:shadow-[0_10px_28px_rgba(0,0,0,0.6)]">
+            <div className="flex items-center gap-3 text-xs font-semibold tabular-nums text-[#111518] dark:text-white">
+              <span>
+                {exercisesCompleted}/{totalExercises}
+                <span className="ml-1 hidden font-normal text-[#5C6670] dark:text-[#8E98A3] sm:inline">done</span>
+              </span>
+              <span className="h-3.5 w-px bg-black/[0.1] dark:bg-white/[0.12]" />
+              <span>
+                {totalVolume.toFixed(volumeUnit === "lbs" ? 1 : 0)}{" "}
+                <span className="font-normal text-[#5C6670] dark:text-[#8E98A3]">{volumeUnit}</span>
+              </span>
+            </div>
+
+            <WorkoutSessionTimer compact />
+          </div>
+        </div>
+      )}
+
+      <div className="mx-auto mb-6 mt-3 w-full max-w-3xl" ref={headerRef}>
         <div className="rounded-[24px] border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-white/[0.08] dark:bg-[#121417] dark:shadow-none sm:p-5">
           {/* Top control strip: status + inline rest timer + quiet quit */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -61,7 +101,7 @@ export function WorkoutSessionHeader({ onQuitWorkout }: WorkoutSessionHeaderProp
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <WorkoutSessionTimer />
 
               <button
