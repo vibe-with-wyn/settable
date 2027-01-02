@@ -48,7 +48,7 @@ export function ExercisePickModal({ exercise, muscle, isOpen, onClose, onConfirm
         <DialogHeader>
           <DialogTitle>{exerciseName}</DialogTitle>
           <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-            <span className="rounded-full bg-[#1B7A5E]/12 px-2.5 py-0.5 text-xs font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+            <span className="rounded-full bg-[#1B7A5E]/[0.12] px-2.5 py-0.5 text-xs font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
               {t(`workout_builder.muscles.${muscle.toLowerCase()}` as keyof typeof t)}
             </span>
             {mechanicsTypeValue?.map((value) => (
@@ -73,7 +73,7 @@ export function ExercisePickModal({ exercise, muscle, isOpen, onClose, onConfirm
             />
             {exercise.fullVideoUrl && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/25">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-semibold text-[#111518] shadow-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#111518] shadow-sm">
                   <Play className="h-3.5 w-3.5 fill-current" />
                   {t("workout_builder.exercise.watch_video")}
                 </span>
@@ -84,7 +84,7 @@ export function ExercisePickModal({ exercise, muscle, isOpen, onClose, onConfirm
 
         {exerciseDescription && (
           <div className="space-y-1">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5C6670] dark:text-[#8E98A3]">Description</h4>
+            <h4 className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">Description</h4>
             <p className="text-sm leading-relaxed text-[#5C6670] dark:text-[#9CA6B0]">{exerciseDescription}</p>
           </div>
         )}
@@ -92,11 +92,11 @@ export function ExercisePickModal({ exercise, muscle, isOpen, onClose, onConfirm
         <div className="space-y-3">
           {equipmentAttributes.length > 0 && (
             <div className="space-y-1.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5C6670] dark:text-[#8E98A3]">Equipment</h4>
+              <h4 className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">Equipment</h4>
               <div className="flex flex-wrap gap-1.5">
                 {equipmentAttributes.map((equipment, index) => (
                   <span
-                    className="rounded-full border border-black/[0.08] bg-[#F2F4F7] px-2.5 py-0.5 text-xs font-medium text-[#111518] dark:border-white/[0.09] dark:bg-black dark:text-[#F5F7F9]"
+                    className="rounded-full border border-black/[0.08] bg-[#F2F4F7] px-2.5 py-0.5 text-xs font-medium text-[#111518] dark:border-white/[0.09] dark:bg-black/50 dark:text-[#F5F7F9]"
                     key={index}
                   >
                     {equipment.replace("_", " ")}
@@ -108,11 +108,11 @@ export function ExercisePickModal({ exercise, muscle, isOpen, onClose, onConfirm
 
           {typeAttributes.length > 0 && (
             <div className="space-y-1.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5C6670] dark:text-[#8E98A3]">Exercise Types</h4>
+              <h4 className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">Exercise types</h4>
               <div className="flex flex-wrap gap-1.5">
                 {typeAttributes.map((type, index) => (
                   <span
-                    className="rounded-full bg-[#1B7A5E]/12 px-2.5 py-0.5 text-xs font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]"
+                    className="rounded-full bg-[#1B7A5E]/[0.12] px-2.5 py-0.5 text-xs font-semibold text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]"
                     key={index}
                   >
                     {type}

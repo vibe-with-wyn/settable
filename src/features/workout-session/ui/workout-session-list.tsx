@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Play, Repeat2, Trash2 } from "lucide-react";
 import { useCurrentLocale, useI18n } from "locales/client";
@@ -8,7 +9,9 @@ import { useWorkoutFeedback } from "@/shared/hooks/use-workout-feedback";
 import { useWorkoutSessions } from "@/features/workout-session/model/use-workout-sessions";
 import { useWorkoutBuilderStore } from "@/features/workout-builder/model/workout-builder.store";
 import { getExerciseAttributesValueOf, getPrimaryMuscle, getAttributeValue } from "@/entities/exercise/shared/muscles";
+import { brandedToast } from "@/components/ui/toast";
 import { Link } from "@/components/ui/link";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
 const BADGE_COLORS = [
@@ -30,19 +33,19 @@ export function WorkoutSessionList() {
 
   const { data: sessions = [], refetch } = useWorkoutSessions();
   const activeSession = sessions.find((s) => s.status === "active");
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
-  const handleDelete = async (id: string) => {
-    const confirmed = window.confirm(t("workout_builder.confirm_delete"));
-
-    if (!confirmed) return;
-
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
     try {
       feedback.onDelete();
-      await remove(id);
+      await remove(deleteTargetId);
+      setDeleteTargetId(null);
+      brandedToast({ title: "Workout deleted", variant: "success" });
       refetch();
     } catch (error) {
       console.error("Error deleting session:", error);
-      alert("Error deleting session");
+      brandedToast({ title: "Could not delete workout", variant: "error" });
     }
   };
 
@@ -190,23 +193,43 @@ export function WorkoutSessionList() {
                 )}
 
                 {!isActive && (
-                  <div className="tooltip" data-tip={t("workout_builder.session.delete")}>
-                    <Button
-                      aria-label={t("workout_builder.session.delete")}
-                      onClick={() => handleDelete(session.id)}
-                      size="icon"
-                      variant="ghost"
-                    >
-                      <Trash2 className="w-7 h-7 text-red-500 dark:text-red-400" />
-                    </Button>
-                  </div>
+                  <Button
+                    aria-label={t("workout_builder.session.delete")}
+                    onClick={() => setDeleteTargetId(session.id)}
+                    size="icon"
+                    title={t("workout_builder.session.delete")}
+                    variant="destructive-subtle"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 )}
               </div>
             </li>
           );
         })}
       </ul>
-      {/* TODO: create a new workout */}
+
+      <Dialog
+        onOpenChange={(open) => {
+          if (!open) setDeleteTargetId(null);
+        }}
+        open={Boolean(deleteTargetId)}
+      >
+        <DialogContent className="max-w-[400px]">
+          <DialogHeader>
+            <DialogTitle>{t("workout_builder.session.delete")}?</DialogTitle>
+            <DialogDescription>{t("workout_builder.confirm_delete")}</DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-2 pt-1">
+            <Button autoFocus className="w-full" onClick={() => setDeleteTargetId(null)} size="large" type="button" variant="secondary">
+              Cancel
+            </Button>
+            <Button className="w-full" onClick={confirmDelete} size="large" type="button" variant="destructive">
+              {t("workout_builder.session.delete")}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

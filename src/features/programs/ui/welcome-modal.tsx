@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Calendar, Target, Trophy, Zap } from "lucide-react";
+import { Calendar, Target, Zap } from "lucide-react";
 import { useI18n } from "locales/client";
 import confetti from "canvas-confetti";
 
@@ -64,11 +64,8 @@ export function WelcomeModal({
     >
       <DialogContent className="max-w-md">
         <div className="flex flex-col items-center pt-1 text-center">
-          <div className="relative mb-4 flex h-20 w-20 items-center justify-center rounded-[24px] border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.09] dark:bg-black">
-            <SettableLogo className="h-11 w-11" size={44} />
-            <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow-sm">
-              <Trophy className="h-3.5 w-3.5" />
-            </span>
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-[20px] border border-black/[0.06] bg-[#F2F4F7] dark:border-white/[0.09] dark:bg-black/50">
+            <SettableLogo className="h-9 w-9" size={36} />
           </div>
 
           <DialogHeader className="items-center pr-0 text-center">
@@ -78,9 +75,9 @@ export function WelcomeModal({
         </div>
 
         {/* Program quick info */}
-        <div className="space-y-3 rounded-2xl border border-black/[0.06] bg-[#F2F4F7] p-4 dark:border-white/[0.08] dark:bg-black/70">
+        <div className="space-y-3 rounded-2xl border border-black/[0.06] bg-[#F2F4F7]/80 p-4 dark:border-white/[0.08] dark:bg-black/45">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/14 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
               <Zap className="h-4 w-4" />
             </div>
             <div>
@@ -90,7 +87,7 @@ export function WelcomeModal({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/14 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
               <Calendar className="h-4 w-4" />
             </div>
             <div>
@@ -100,7 +97,7 @@ export function WelcomeModal({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/14 text-[#1B7A5E] dark:bg-[#22A07B]/20 dark:text-[#22A07B]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.18] dark:text-[#22A07B]">
               <Target className="h-4 w-4" />
             </div>
             <div>
