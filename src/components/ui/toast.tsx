@@ -104,21 +104,26 @@ type ToastActionElement = React.ReactElement<typeof ToastAction>;
 
 type BrandedToastVariant = "default" | "success" | "error" | "info" | "warning";
 
-const variantStyles: Record<BrandedToastVariant, { icon: React.ReactNode }> = {
+const variantStyles: Record<BrandedToastVariant, { icon: React.ReactNode; badge: string }> = {
   default: {
-    icon: <Info className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />,
+    icon: <Info className="h-3.5 w-3.5" strokeWidth={2.4} />,
+    badge: "bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.2] dark:text-[#22A07B]",
   },
   success: {
-    icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />,
+    icon: <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.4} />,
+    badge: "bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.2] dark:text-[#22A07B]",
   },
   error: {
-    icon: <XCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />,
+    icon: <XCircle className="h-3.5 w-3.5" strokeWidth={2.4} />,
+    badge: "bg-rose-500/[0.12] text-rose-600 dark:bg-rose-400/[0.18] dark:text-rose-400",
   },
   info: {
-    icon: <Info className="h-4 w-4 shrink-0 text-[#1B7A5E] dark:text-[#22A07B]" />,
+    icon: <Info className="h-3.5 w-3.5" strokeWidth={2.4} />,
+    badge: "bg-[#1B7A5E]/[0.12] text-[#1B7A5E] dark:bg-[#22A07B]/[0.2] dark:text-[#22A07B]",
   },
   warning: {
-    icon: <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />,
+    icon: <AlertTriangle className="h-3.5 w-3.5" strokeWidth={2.4} />,
+    badge: "bg-amber-500/[0.14] text-amber-600 dark:bg-amber-400/[0.18] dark:text-amber-400",
   },
 };
 
@@ -129,21 +134,25 @@ interface BrandedToastOptions {
 }
 
 const BrandedToastContent = ({ title, subtitle, variant = "default" }: BrandedToastOptions) => {
-  const { icon } = variantStyles[variant];
+  const { icon, badge } = variantStyles[variant];
 
   return (
-    <div className="flex w-full items-center gap-2.5 px-4 py-3">
-      {icon}
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold leading-snug text-[#111518] dark:text-white">{title}</p>
-        {subtitle && <p className="mt-0.5 text-xs leading-snug text-[#5C6670] dark:text-[#8E98A3]">{subtitle}</p>}
+    <div className="mx-auto flex w-fit max-w-[min(420px,92vw)] items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/95 py-2 pl-2.5 pr-4 text-[#111518] shadow-[0_8px_28px_rgba(16,24,40,0.14)] backdrop-blur-xl dark:border-white/[0.12] dark:bg-[#161A1E]/95 dark:text-white dark:shadow-[0_12px_36px_rgba(0,0,0,0.7)]">
+      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full", badge)}>{icon}</span>
+      <div className="min-w-0">
+        <p className="whitespace-nowrap text-[13px] font-semibold leading-tight tracking-tight text-[#111518] dark:text-white">
+          {title}
+        </p>
+        {subtitle && <p className="mt-0.5 text-[11px] leading-snug text-[#5C6670] dark:text-[#8E98A3]">{subtitle}</p>}
       </div>
     </div>
   );
 };
 
 function brandedToast(options: BrandedToastOptions) {
-  toast(<BrandedToastContent {...options} />);
+  toast.custom(() => <BrandedToastContent {...options} />, {
+    className: "!border-0 !bg-transparent !p-0 !shadow-none !backdrop-blur-none",
+  });
 }
 
 export {
