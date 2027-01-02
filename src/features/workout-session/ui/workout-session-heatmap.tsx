@@ -32,9 +32,10 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
   const [hovered, setHovered] = useState<null | {
     i: number;
     j: number;
-    tooltip: React.ReactNode;
-    mouseX: number;
-    mouseY: number;
+    date: string;
+    workoutCount: number;
+    anchorX: number;
+    anchorY: number;
   }>(null);
 
   // Create a locale-specific date formatter for tooltips
@@ -127,30 +128,32 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
         .subtract((columns - i - 1) * 7 + (6 - j), "day");
       const dateStr = formatDate(d);
 
-      // Create tooltip content based on workout count
-      const createTooltip = (workoutCount: number, date: string) => (
-        <div className="text-xs text-slate-50">
-          {date} : <br />
-          {workoutCount} {t("heatmap.workout", { count: workoutCount })}
-        </div>
-      );
-
-      const tooltip = createTooltip(contribution.value, dateStr);
+      const isHovered = hovered?.i === i && hovered?.j === j;
       innerDom.push(
         <rect
           fill={color}
           height={PANEL_SIZE}
           key={`panel_${i}_${j}`}
-          onMouseEnter={(e) => setHovered({ i, j, tooltip, mouseX: e.clientX, mouseY: e.clientY })}
+          onMouseEnter={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const clampedX = Math.max(96, Math.min(window.innerWidth - 96, rect.left + rect.width / 2));
+            setHovered({
+              i,
+              j,
+              date: dateStr,
+              workoutCount: contribution.value,
+              anchorX: clampedX,
+              anchorY: rect.top,
+            });
+          }}
           onMouseLeave={() => setHovered(null)}
-          onMouseMove={(e) => setHovered((prev) => prev && { ...prev, mouseX: e.clientX, mouseY: e.clientY })}
-          rx={3}
+          rx={4}
           style={{
             cursor: "pointer",
-            stroke: hovered && hovered.i === i && hovered.j === j ? "#059669" : "transparent",
-            strokeWidth: hovered && hovered.i === i && hovered.j === j ? 2 : 0,
-            opacity: hovered && hovered.i === i && hovered.j === j ? 0.85 : 1,
-            transition: "stroke 0.1s, opacity 0.1s",
+            stroke: isHovered ? "#22A07B" : "transparent",
+            strokeWidth: isHovered ? 1.5 : 0,
+            opacity: isHovered ? 0.9 : 1,
+            transition: "stroke 120ms ease, opacity 120ms ease",
           }}
           width={PANEL_SIZE}
           x={x}
@@ -207,32 +210,43 @@ export const WorkoutSessionHeatmap: React.FC<Props> = ({ panelColors = DEFAULT_P
 
   const tooltipNode = hovered ? (
     <div
+      className="pointer-events-none fixed z-[60] select-none rounded-[10px] border border-black/[0.08] bg-white/95 px-3 py-1.5 text-[12px] font-medium leading-[1.3] tracking-[-0.005em] text-[#111518] shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12),0_2px_6px_-1px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/[0.11] dark:bg-[#16191D]/95 dark:text-[#F5F7F9] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65),0_2px_8px_rgba(0,0,0,0.4)]"
+      role="tooltip"
       style={{
-        position: "fixed",
-        left: hovered.mouseX - 100,
-        top: hovered.mouseY - 8,
-        pointerEvents: "none",
-        zIndex: 9999,
-        background: "rgba(33,33,33,0.97)",
-        color: "#fff",
-        padding: "6px 12px",
-        borderRadius: 6,
-        fontSize: 13,
-        boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-        whiteSpace: "nowrap",
-        maxWidth: 220,
-        border: "1px solid var(--color-base-300)",
+        left: hovered.anchorX,
+        top: hovered.anchorY,
+        transform: "translate(-50%, calc(-100% - 10px))",
       }}
     >
-      {hovered.tooltip}
+      <div className="flex items-center gap-2 whitespace-nowrap">
+        <span
+          aria-hidden="true"
+          className={
+            hovered.workoutCount > 0
+              ? "h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B7A5E] dark:bg-[#22A07B]"
+              : "h-1.5 w-1.5 shrink-0 rounded-full bg-black/25 dark:bg-white/30"
+          }
+        />
+        <span className="font-semibold text-[#111518] dark:text-[#F5F7F9]">{hovered.date}</span>
+        <span aria-hidden="true" className="h-3 w-px bg-black/[0.08] dark:bg-white/[0.12]" />
+        <span
+          className={
+            hovered.workoutCount > 0
+              ? "font-medium text-[#1B7A5E] dark:text-[#22A07B]"
+              : "text-[#5C6670] dark:text-[#8E98A3]"
+          }
+        >
+          {hovered.workoutCount} {t("heatmap.workout", { count: hovered.workoutCount })}
+        </span>
+      </div>
     </div>
   ) : null;
 
   return (
     <div ref={containerRef} style={{ width: "100%", position: "relative" }}>
       <svg
+        className="block w-full font-sans"
         height={MONTH_LABEL_HEIGHT + (PANEL_SIZE + PANEL_MARGIN) * 7}
-        style={{ fontFamily: "Helvetica, Arial, sans-serif", width: "100%", display: "block" }}
       >
         {innerDom}
       </svg>

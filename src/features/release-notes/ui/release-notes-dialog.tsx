@@ -8,6 +8,7 @@ import { useChangelogNotification } from "../hooks/use-changelog-notification";
 import { ChangelogNotificationBadge } from "./changelog-notification-badge";
 
 import { formatDate } from "@/shared/lib/date";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -45,21 +46,26 @@ export function ReleaseNotesDialog({ onOpen, onClose, showNotificationBadge = tr
 
   return (
     <Dialog onOpenChange={handleOpenChange} open={open}>
-      <DialogTrigger asChild>
-        <div className="tooltip tooltip-bottom z-10" data-tip={t("commons.changelog")}>
-          <div className="relative">
-            <Button
-              aria-label={t("release_notes.release_notes")}
-              className="h-9 w-9 rounded-full p-0 text-[#5C6670] hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-[#F3F5F7]"
-              size="small"
-              variant="ghost"
-            >
-              <BellIcon className="h-[18px] w-[18px]" />
-            </Button>
-            {showNotificationBadge && <ChangelogNotificationBadge show={showBadge} size="small" variant="primary" />}
-          </div>
-        </div>
-      </DialogTrigger>
+      <div className="relative z-10">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
+              <Button
+                aria-label={t("release_notes.release_notes")}
+                className="h-9 w-9 rounded-full p-0 text-[#5C6670] hover:bg-black/[0.05] hover:text-[#111518] dark:text-[#8E98A3] dark:hover:bg-white/[0.07] dark:hover:text-[#F3F5F7]"
+                size="small"
+                variant="ghost"
+              >
+                <BellIcon className="h-[18px] w-[18px]" />
+              </Button>
+            </DialogTrigger>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={10}>
+            {t("commons.changelog")}
+          </TooltipContent>
+        </Tooltip>
+        {showNotificationBadge && <ChangelogNotificationBadge show={showBadge} size="small" variant="primary" />}
+      </div>
       <DialogContent className="flex max-h-[82dvh] max-w-lg flex-col gap-0 overflow-hidden p-0 sm:p-0">
         <DialogHeader className="shrink-0 border-b border-black/[0.06] px-6 py-5 pr-14 dark:border-white/[0.08] sm:px-7">
           <DialogTitle>{t("release_notes.title")}</DialogTitle>

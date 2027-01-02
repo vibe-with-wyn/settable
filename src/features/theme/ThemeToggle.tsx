@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
+import { InlineTooltip } from "@/components/ui/tooltip";
 import { HalfMoonIcon, SunLightIcon } from "@/components/icons/iconoir";
 
 export function ThemeToggle() {
@@ -24,7 +25,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <div className="tooltip tooltip-bottom" data-tip={resolvedTheme === "light" ? "Dark mode" : "Light mode"}>
+    <InlineTooltip side="bottom" sideOffset={10} title={resolvedTheme === "light" ? "Dark mode" : "Light mode"}>
       <button
         aria-label={resolvedTheme === "light" ? "Switch to dark mode" : "Switch to light mode"}
         className={buttonClass}
@@ -33,6 +34,6 @@ export function ThemeToggle() {
       >
         {resolvedTheme === "light" ? <HalfMoonIcon className={iconClass} /> : <SunLightIcon className={iconClass} />}
       </button>
-    </div>
+    </InlineTooltip>
   );
 }

@@ -79,9 +79,11 @@ export function ShareButton({
 
       {/* Feedback tooltip */}
       {shareMessage && (
-        <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap z-10">
+        <div
+          className="pointer-events-none absolute -top-11 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-[10px] border border-black/[0.08] bg-white/95 px-2.5 py-1.5 text-[12px] font-medium leading-[1.3] text-[#111518] shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/[0.11] dark:bg-[#16191D]/95 dark:text-[#F5F7F9] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65)]"
+          role="status"
+        >
           {shareMessage}
-          <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-black"></div>
         </div>
       )}
     </div>
