@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Crown, Download, Lock, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Crown, Download, Lock, RefreshCw, ShieldCheck } from "lucide-react";
 import { useI18n, useCurrentLocale } from "locales/client";
 import { useMutation } from "@tanstack/react-query";
 
@@ -241,7 +241,7 @@ export function PremiumUpgradeCard() {
             <div className="relative flex flex-col justify-between rounded-[24px] border-2 border-[#1B7A5E] bg-white p-6 shadow-sm dark:border-[#22A07B] dark:bg-[#15181C] md:p-8">
               <div>
                 <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#1B7A5E] px-3 py-1 text-xs font-semibold text-white dark:bg-[#22A07B] dark:text-[#0B1210]">
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Crown className="h-3.5 w-3.5" />
                   {proCheckoutEnabled ? "Best Value" : "Launching Soon (Planned Pricing)"}
                 </div>
 

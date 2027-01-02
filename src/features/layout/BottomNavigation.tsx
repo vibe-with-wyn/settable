@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useCurrentLocale, useI18n } from "locales/client";
 
 import { cn } from "@/shared/lib/utils";
-import { AppleIcon, GymIcon, StatsUpSquareIcon, ViewGridIcon, WrenchIcon } from "@/components/icons/iconoir";
+import { GymIcon, StatsUpSquareIcon, UtensilsIcon, ViewGridIcon, WrenchIcon } from "@/components/icons/iconoir";
 
 /**
  * Unified Bottom Navigation:
@@ -36,7 +36,7 @@ export function BottomNavigation() {
       id: "nutrition",
       label: "Nutrition",
       href: `/${locale}/nutrition`,
-      icon: AppleIcon,
+      icon: UtensilsIcon,
       isRouteActive: pathname.includes("/nutrition"),
     },
     {

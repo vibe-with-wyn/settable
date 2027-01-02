@@ -5,7 +5,7 @@ import { getI18n } from "locales/server";
 import { getPublicPrograms } from "../actions/get-public-programs.action";
 import { ProgramCard } from "./program-card";
 
-import { AppleIcon, GymIcon } from "@/components/icons/iconoir";
+import { GymIcon, UtensilsIcon } from "@/components/icons/iconoir";
 
 interface ProgramsPageProps {
   locale: Locale;
@@ -47,7 +47,7 @@ export async function ProgramsPage({ locale }: ProgramsPageProps) {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.09] bg-[#F2F4F7] px-5 text-sm font-semibold text-[#111518] transition-colors hover:border-[#1B7A5E]/40 dark:border-white/[0.1] dark:bg-black dark:text-white dark:hover:border-[#22A07B]/40 !no-underline"
               href={`/${locale}/nutrition`}
             >
-              <AppleIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
+              <UtensilsIcon className="h-4 w-4 text-[#1B7A5E] dark:text-[#22A07B]" />
               <span>Open nutrition</span>
             </Link>
           </div>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Crown, Sparkles } from "lucide-react";
+import { Crown } from "lucide-react";
 import { useI18n } from "locales/client";
 
 import { cn } from "@/shared/lib/utils";
@@ -103,7 +103,7 @@ function PremiumUpgradePrompt({ feature, message, onUpgradePress, className }: P
       <CardContent className="text-center">
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Sparkles className="h-4 w-4" />
+            <Crown className="h-4 w-4" />
             <span>{t("premium.unlock_all_features")}</span>
           </div>
 
