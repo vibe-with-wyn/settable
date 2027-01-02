@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
-import { ActivityIcon, BedIcon, BedDoubleIcon, BikeIcon, ZapIcon } from "lucide-react";
+import { Check } from "lucide-react";
 import { useI18n } from "locales/client";
 import { ActivityLevel } from "app/[locale]/(app)/tools/calorie-calculator/calorie-calculator.utils";
+
+import { cn } from "@/shared/lib/utils";
 
 interface ActivityLevelSelectorProps {
   value: ActivityLevel;
@@ -15,75 +16,50 @@ const ACTIVITY_LEVELS: ActivityLevel[] = ["sedentary", "light", "moderate", "act
 export function ActivityLevelSelector({ value, onChange }: ActivityLevelSelectorProps) {
   const t = useI18n();
 
-  const ACTIVITY_ICONS: Record<ActivityLevel, React.ReactNode> = {
-    sedentary: <BedIcon className="w-5 h-5" />,
-    light: <BedDoubleIcon className="w-5 h-5" />,
-    moderate: <ActivityIcon className="w-5 h-5" />,
-    active: <BikeIcon className="w-5 h-5" />,
-    very_active: <ZapIcon className="w-5 h-5" />,
-  };
-
-  const ACTIVITY_COLORS: Record<ActivityLevel, { border: string; bg: string; text: string }> = {
-    sedentary: { border: "border-gray-400", bg: "from-gray-400/20 to-gray-500/10", text: "text-gray-600" },
-    light: { border: "border-blue-400", bg: "from-blue-400/20 to-blue-500/10", text: "text-blue-600" },
-    moderate: { border: "border-green-500", bg: "from-green-500/20 to-green-600/10", text: "text-green-600" },
-    active: { border: "border-orange-500", bg: "from-orange-500/20 to-orange-600/10", text: "text-orange-600" },
-    very_active: { border: "border-red-500", bg: "from-red-500/20 to-red-600/10", text: "text-red-600" },
-  };
-
   return (
-    <div>
-      <label className="text-sm font-bold text-base-content/80 dark:text-base-content/70 uppercase tracking-wider mb-3 block">
+    <fieldset className="space-y-2">
+      <legend className="text-xs font-semibold text-[#5C6670] dark:text-[#8E98A3]">
         {t("tools.calorie-calculator.activity_level")}
-      </label>
-      <div className="space-y-3">
+      </legend>
+      <div className="space-y-2">
         {ACTIVITY_LEVELS.map((level) => {
-          const colors = ACTIVITY_COLORS[level];
           const isSelected = value === level;
 
           return (
             <button
-              className={`group w-full text-left p-3 sm:p-4 rounded-2xl border-2 transition-all duration-300 touch-manipulation ${
+              aria-pressed={isSelected}
+              className={cn(
+                "flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B7A5E]/40 dark:focus-visible:ring-[#22A07B]/45",
                 isSelected
-                  ? `${colors.border} bg-gradient-to-br ${colors.bg} scale-[1.02] dark:${colors.bg.replace("/20", "/15").replace("/10", "/5")}`
-                  : "border-base-content/15 dark:border-base-content/10 hover:border-base-content/30 bg-base-100 dark:bg-base-200/30 hover:bg-base-200/50 active:bg-base-200/70 active:scale-[0.98]"
-              }`}
+                  ? "border-[#1B7A5E] bg-[#1B7A5E]/[0.08] dark:border-[#22A07B] dark:bg-[#22A07B]/[0.12]"
+                  : "border-black/[0.07] bg-[#F2F4F7]/55 hover:border-black/[0.15] dark:border-white/[0.08] dark:bg-black/55 dark:hover:border-white/[0.16]",
+              )}
               key={level}
               onClick={() => onChange(level)}
+              type="button"
             >
-              <div className="flex items-start gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <div
-                  className={`p-2 rounded-lg transition-all duration-300 ${
-                    isSelected
-                      ? `${colors.bg} dark:${colors.bg.replace("/20", "/15")}`
-                      : "bg-base-200 dark:bg-base-300/20 group-hover:bg-base-300/50"
-                  }`}
+                  className={cn(
+                    "text-sm font-semibold",
+                    isSelected ? "text-[#1B7A5E] dark:text-[#22A07B]" : "text-[#111518] dark:text-white",
+                  )}
                 >
-                  <div
-                    className={`transition-colors duration-300 ${
-                      isSelected ? colors.text : "text-base-content/60 group-hover:text-base-content/80"
-                    }`}
-                  >
-                    {ACTIVITY_ICONS[level]}
-                  </div>
+                  {t(`tools.calorie-calculator.activity.${level}`)}
                 </div>
-                <div className="flex-1">
-                  <div
-                    className={`font-semibold transition-colors duration-300 ${
-                      isSelected ? colors.text : "text-base-content/80 dark:text-base-content/70"
-                    }`}
-                  >
-                    {t(`tools.calorie-calculator.activity.${level}`)}
-                  </div>
-                  <div className="text-sm text-base-content/60 dark:text-base-content/50 mt-0.5">
-                    {t(`tools.calorie-calculator.activity.${level}_desc`)}
-                  </div>
+                <div className="mt-0.5 text-xs text-[#5C6670] dark:text-[#8E98A3]">
+                  {t(`tools.calorie-calculator.activity.${level}_desc`)}
                 </div>
               </div>
+              {isSelected && (
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1B7A5E] text-white dark:bg-[#22A07B] dark:text-[#05130e]">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-    </div>
+    </fieldset>
   );
 }

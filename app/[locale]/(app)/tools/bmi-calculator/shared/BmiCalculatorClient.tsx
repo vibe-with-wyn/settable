@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { useI18n } from "locales/client";
 import {
   BmiData,
-  BmiResult,
   UnitSystem,
   calculateBmi,
   convertHeight,
@@ -19,62 +18,46 @@ import { BmiHeightInput } from "./components/BmiHeightInput";
 export function BmiCalculatorClient() {
   const t = useI18n();
   const [unit, setUnit] = useState<UnitSystem>("metric");
-  const [height, setHeight] = useState<number>(170); // cm for metric, inches for imperial
-  const [weight, setWeight] = useState<number>(70); // kg for metric, lbs for imperial
-  const [result, setResult] = useState<BmiResult | null>(null);
-  const [isInitialized, setIsInitialized] = useState<boolean>(false);
+  const [height, setHeight] = useState<number>(170);
+  const [weight, setWeight] = useState<number>(70);
 
-  // Convert values when unit system changes (but not on first render)
-  useEffect(() => {
-    if (!isInitialized) {
-      setIsInitialized(true);
-      return;
-    }
+  const handleUnitChange = (nextUnit: UnitSystem) => {
+    if (nextUnit === unit) return;
+    setHeight((prev) => Math.round(convertHeight(prev, unit, nextUnit)));
+    setWeight((prev) => Math.round(convertWeight(prev, unit, nextUnit) * 10) / 10);
+    setUnit(nextUnit);
+  };
 
-    if (unit === "imperial") {
-      // Convert from metric to imperial
-      setHeight(Math.round(convertHeight(height, "metric", "imperial")));
-      setWeight(Math.round(convertWeight(weight, "metric", "imperial") * 10) / 10);
-    } else {
-      // Convert from imperial to metric
-      setHeight(Math.round(convertHeight(height, "imperial", "metric")));
-      setWeight(Math.round(convertWeight(weight, "imperial", "metric") * 10) / 10);
-    }
-  }, [unit]);
-
-  // Calculate BMI whenever inputs change
-  useEffect(() => {
-    if (height > 0 && weight > 0) {
-      const bmiData: BmiData = { height, weight, unit };
-      const bmiResult = calculateBmi(bmiData, t);
-      setResult(bmiResult);
-    } else {
-      setResult(null);
-    }
-  }, [height, weight, unit]);
+  const result = useMemo(() => {
+    if (height <= 0 || weight <= 0) return null;
+    const bmiData: BmiData = { height, weight, unit };
+    return calculateBmi(bmiData, t);
+  }, [height, weight, unit, t]);
 
   return (
-    <div className="space-y-8">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       {/* Input Form */}
-      <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-4 sm:p-8 border border-base-content/10">
-        <div className="space-y-6">
-          {/* Unit Selector */}
-          <BmiUnitSelector onChange={setUnit} value={unit} />
-
-          {/* Height and Weight Inputs */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <BmiHeightInput onChange={setHeight} unit={unit} value={height} />
-            <BmiWeightInput onChange={setWeight} unit={unit} value={weight} />
-          </div>
+      <form
+        className="rounded-2xl border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#121417] lg:sticky lg:top-24 lg:col-span-5"
+        onSubmit={(e) => e.preventDefault()}
+      >
+        <div className="space-y-5">
+          <BmiUnitSelector onChange={handleUnitChange} value={unit} />
+          <BmiHeightInput onChange={setHeight} unit={unit} value={height} />
+          <BmiWeightInput onChange={setWeight} unit={unit} value={weight} />
         </div>
+      </form>
+
+      {/* Live Results */}
+      <div className="rounded-2xl border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#121417] lg:col-span-7">
+        {result ? (
+          <BmiResultsDisplay result={result} unit={unit} />
+        ) : (
+          <p className="py-12 text-center text-sm text-[#5C6670] dark:text-[#8E98A3]">
+            Enter a valid height and weight to see your BMI.
+          </p>
+        )}
       </div>
-
-      {/* Results */}
-      {result && (
-        <div className="bg-base-100 dark:bg-base-200/30 rounded-2xl p-4 sm:p-8 border border-base-content/10">
-          <BmiResultsDisplay result={result} />
-        </div>
-      )}
     </div>
   );
 }

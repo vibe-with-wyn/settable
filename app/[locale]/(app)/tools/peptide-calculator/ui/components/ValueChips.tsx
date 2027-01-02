@@ -21,21 +21,11 @@ interface ValueChipsProps {
   step: number;
   otherLabel: string;
   locale: Locale;
-  /** Same quantity in the other unit, shown beside the free-entry field. */
   conversion?: string;
-  /** Forces the free-entry field open — the dose unit switch uses it when the value has no matching preset. */
   custom?: boolean;
   onCustomChange?: (custom: boolean) => void;
 }
 
-/**
- * A row of preset values plus an "Other…" escape hatch.
- *
- * Three columns on mobile so the touch targets stay 44px tall without a horizontal
- * scroll; a plain wrap from `sm` up, where the options sit next to their label.
- * "Other…" is dashed and quiet until it is the selected one: it is a way out, not a
- * fifth value competing with the presets.
- */
 export function ValueChips({
   legend,
   options,
@@ -60,7 +50,7 @@ export function ValueChips({
   };
 
   return (
-    <fieldset className="grid grid-cols-3 gap-1.5">
+    <fieldset className="grid grid-cols-3 gap-2">
       <legend className="sr-only">{legend}</legend>
 
       {options.map((option) => {
@@ -69,10 +59,10 @@ export function ValueChips({
         return (
           <motion.button
             aria-pressed={selected}
-            className={`min-h-11 rounded-lg px-1 py-[11px] text-center text-xs font-semibold transition-colors ${
+            className={`min-h-11 rounded-xl px-2 py-2.5 text-center text-xs font-semibold tabular-nums transition-colors ${
               selected
-                ? "border-2 border-primary bg-light-blue text-primary dark:bg-primary/15"
-                : "border border-slate-400 bg-base-100 text-slate-700 shadow-3xl hover:border-primary/50 dark:border-slate-600 dark:text-slate-200"
+                ? "border border-[#1B7A5E] bg-[#1B7A5E]/10 text-[#1B7A5E] dark:border-[#22A07B] dark:bg-[#22A07B]/15 dark:text-[#22A07B]"
+                : "border border-black/[0.08] bg-[#F2F4F7]/50 text-[#111518] hover:border-black/[0.18] dark:border-white/[0.09] dark:bg-black/40 dark:text-[#E6ECF1] dark:hover:border-white/[0.2]"
             }`}
             key={option}
             onClick={() => {
@@ -81,7 +71,7 @@ export function ValueChips({
             }}
             transition={PRESS}
             type="button"
-            whileTap={reduced ? undefined : { scale: 0.95 }}
+            whileTap={reduced ? undefined : { scale: 0.97 }}
           >
             {formatLocaleNumber(option, 2, locale)} {unit}
           </motion.button>
@@ -90,15 +80,15 @@ export function ValueChips({
 
       <motion.button
         aria-pressed={isCustom}
-        className={`min-h-11 rounded-lg px-1 py-[11px] text-center text-xs font-semibold transition-colors ${
+        className={`min-h-11 rounded-xl px-2 py-2.5 text-center text-xs font-semibold transition-colors ${
           isCustom
-            ? "border-2 border-primary bg-light-blue text-primary dark:bg-primary/15"
-            : `border border-dashed border-slate-400 font-medium hover:border-primary/50 dark:border-slate-600 ${MUTED}`
+            ? "border border-[#1B7A5E] bg-[#1B7A5E]/10 text-[#1B7A5E] dark:border-[#22A07B] dark:bg-[#22A07B]/15 dark:text-[#22A07B]"
+            : `border border-dashed border-black/[0.16] font-medium hover:border-black/[0.28] dark:border-white/[0.16] dark:hover:border-white/[0.28] ${MUTED}`
         }`}
         onClick={() => setCustom(true)}
         transition={PRESS}
         type="button"
-        whileTap={reduced ? undefined : { scale: 0.95 }}
+        whileTap={reduced ? undefined : { scale: 0.97 }}
       >
         {otherLabel}
       </motion.button>

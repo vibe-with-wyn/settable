@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         outputFields: ["BMR comparison", "TDEE comparison", "accuracy analysis", "formula recommendations"],
         formula: "Multi-Formula Comparison Tool",
         accuracy: "Comprehensive accuracy analysis across 5 formulas",
-        targetAudience: ["fitness professionals", "researchers", "health enthusiasts", "Cal the Chef users"],
+        targetAudience: ["fitness professionals", "researchers", "health enthusiasts"],
         relatedCalculators: [
           "calorie-calculator",
           "mifflin-st-jeor-calculator",
@@ -60,7 +60,7 @@ export default async function CalorieCalculatorComparisonPage({ params }: { para
             outputFields: ["BMR comparison", "TDEE comparison", "accuracy analysis", "formula recommendations"],
             formula: "Multi-Formula Comparison Tool",
             accuracy: "Comprehensive accuracy analysis across 5 formulas",
-            targetAudience: ["fitness professionals", "researchers", "health enthusiasts", "Cal the Chef users"],
+            targetAudience: ["fitness professionals", "researchers", "health enthusiasts"],
             relatedCalculators: [
               "calorie-calculator",
               "mifflin-st-jeor-calculator",
@@ -73,47 +73,31 @@ export default async function CalorieCalculatorComparisonPage({ params }: { para
         }}
         title={t("tools.calorie-calculator-comparison.meta.title")}
       />
-      <div className="light:bg-white dark:bg-base-200/20">
-        <div className="container mx-auto px-2 sm:px-4 py-8 sm:py-12 max-w-6xl">
-          {env.NEXT_PUBLIC_TOP_CALORIE_CALCULATOR_COMPARISON_AD_SLOT && (
-            <HorizontalTopBanner adSlot={env.NEXT_PUBLIC_TOP_CALORIE_CALCULATOR_COMPARISON_AD_SLOT} />
-          )}
-          {/* Back to hub */}
+      <div className="mx-auto w-full max-w-4xl space-y-6 py-6 sm:py-10">
+        {env.NEXT_PUBLIC_TOP_CALORIE_CALCULATOR_COMPARISON_AD_SLOT && (
+          <HorizontalTopBanner adSlot={env.NEXT_PUBLIC_TOP_CALORIE_CALCULATOR_COMPARISON_AD_SLOT} />
+        )}
+
+        <div className="space-y-3">
           <Link
-            className="inline-flex items-center gap-2 text-sm text-base-content/60 hover:text-primary transition-colors mb-6"
-            href="/tools/calorie-calculator"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C6670] transition-colors hover:text-[#111518] dark:text-[#8E98A3] dark:hover:text-white !no-underline"
+            href={`/${locale}/tools/calorie-calculator`}
           >
-            <ChevronLeftIcon className="w-4 h-4" />
-            {t("tools.back_to_calculators")}
+            <ChevronLeftIcon className="h-3.5 w-3.5" />
+            <span>{t("tools.back_to_calculators")}</span>
           </Link>
 
-          <div className="mb-8 text-center">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-[#06B6D4] to-[#3B82F6] bg-clip-text text-transparent animate-fadeIn">
+          <header className="space-y-1.5">
+            <h1 className="text-2xl font-bold tracking-tight text-[#111518] dark:text-white sm:text-3xl">
               {t("tools.calorie-calculator-comparison.title")}
             </h1>
-            <p
-              className="text-lg text-base-content/70 dark:text-base-content/60 max-w-3xl mx-auto animate-fadeIn"
-              style={{ animationDelay: "0.1s" }}
-            >
+            <p className="max-w-2xl text-sm leading-relaxed text-[#5C6670] dark:text-[#8E98A3]">
               {t("tools.calorie-calculator-comparison.subtitle")}
             </p>
-          </div>
-
-          {/* Educational Section */}
-          <div
-            className="mb-8 bg-gradient-to-br from-[#06B6D4]/5 to-[#3B82F6]/5 dark:from-[#06B6D4]/10 dark:to-[#3B82F6]/10 rounded-2xl border border-[#06B6D4]/20 dark:border-[#06B6D4]/30 p-6 animate-fadeIn"
-            style={{ animationDelay: "0.2s" }}
-          >
-            <h2 className="text-xl font-bold mb-3 text-base-content dark:text-base-content/90">
-              {t("tools.calorie-calculator-comparison.how_it_works")}
-            </h2>
-            <div className="space-y-2 text-base-content/70 dark:text-base-content/60">
-              <p className="text-sm leading-relaxed">{t("tools.calorie-calculator-comparison.how_it_works_description")}</p>
-            </div>
-          </div>
-
-          <CalorieCalculatorComparison />
+          </header>
         </div>
+
+        <CalorieCalculatorComparison />
       </div>
     </>
   );

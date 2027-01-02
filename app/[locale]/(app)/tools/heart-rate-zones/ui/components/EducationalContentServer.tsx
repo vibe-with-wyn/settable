@@ -1,5 +1,4 @@
 import { getI18n } from "locales/server";
-import { ScrollToTopButton } from "app/[locale]/(app)/tools/heart-rate-zones/ui/components/ScrollToTopButton";
 
 export async function EducationalContentServer() {
   const t = await getI18n();
@@ -174,7 +173,7 @@ export async function EducationalContentServer() {
         <h2 className="text-xl font-bold text-[#111518] dark:text-white">{t("tools.heart-rate-zones.weekly_plan.title")}</h2>
         <p className="mt-1 text-sm text-[#5C6670] dark:text-[#8E98A3]">{t("tools.heart-rate-zones.weekly_plan.description")}</p>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {weekDays.map((item) => (
             <div
               className="rounded-2xl border border-black/[0.05] bg-[#F2F4F7]/60 p-4 dark:border-white/[0.07] dark:bg-black/45"
@@ -194,10 +193,6 @@ export async function EducationalContentServer() {
 
         <p className="mt-4 text-xs text-[#5C6670] dark:text-[#8E98A3]">{t("tools.heart-rate-zones.weekly_plan.tips")}</p>
       </section>
-
-      <div className="text-center">
-        <ScrollToTopButton text={t("tools.heart-rate-zones.weekly_plan.cta")} />
-      </div>
     </div>
   );
 }

@@ -15,15 +15,15 @@ export function InfoButton({ onClick, tooltip }: InfoButtonProps) {
 
   return (
     <div className="relative">
-      <button aria-label="More information" className="touch-manipulation p-1 -m-1" onClick={onClick}>
+      <button aria-label="More information" className="-m-1 touch-manipulation p-1" onClick={onClick} type="button">
         <InfoIcon
-          className={`w-4 h-4 cursor-help transition-colors ${
-            isMobile ? "text-primary animate-pulse" : "text-base-content/40 hover:text-primary"
+          className={`h-4 w-4 cursor-help transition-colors ${
+            isMobile ? "text-[#1B7A5E] dark:text-[#22A07B]" : "text-[#5C6670] hover:text-[#1B7A5E] dark:text-[#8E98A3] dark:hover:text-[#22A07B]"
           }`}
         />
       </button>
       {!isMobile && tooltip && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-base-100 dark:bg-base-200 rounded-lg shadow-lg border border-base-content/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10 pointer-events-none">
+        <div className="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-2 w-64 -translate-x-1/2 rounded-xl border border-black/[0.08] bg-white p-3 opacity-0 shadow-lg transition-opacity duration-200 group-hover:visible group-hover:opacity-100 dark:border-white/[0.11] dark:bg-[#121417]">
           {tooltip}
         </div>
       )}
